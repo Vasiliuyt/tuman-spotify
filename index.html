@@ -27,6 +27,7 @@ button{font:inherit;color:inherit}
 .stats>div{display:grid;justify-items:center;align-content:center;gap:10px;padding:22px 8px;border-left:1px solid var(--line);min-height:150px}
 .stats>div:first-child{border-left:0}
 .stats .big{font-weight:800;font-size:clamp(34px,5vw,52px);line-height:1;letter-spacing:-.03em}
+.stats .big small{font-size:.4em;font-weight:600;color:var(--mute);margin-left:2px}
 .stats .lab{font-size:13px;letter-spacing:.16em;color:var(--mute);font-weight:600}
 .ring{width:88px;height:88px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(closest-side,#1e1e22 76%,transparent 77%),conic-gradient(var(--lime) calc(var(--p)*1%),#34343a 0)}
 .ring b{font-weight:800;font-size:22px}.ring b small{font-size:13px;color:var(--mute);font-weight:600}
@@ -67,6 +68,7 @@ button{font:inherit;color:inherit}
 .start .btn,.start .ghost{min-width:300px;min-height:54px;font-size:17px;border-radius:27px}
 #authMsg{min-height:1.5em;color:#e9e9ec}
 .beacon{color:var(--lime)!important}
+/* карта */
 .top{position:absolute;left:0;right:0;top:96px;z-index:6;padding:12px max(3vw,16px);display:flex;align-items:flex-start;justify-content:space-between;gap:16px;pointer-events:none;max-width:1140px;margin:0 auto}
 .top>*{pointer-events:auto}
 .top h1{margin:0;font-weight:800;font-size:clamp(28px,3.4vw,40px);letter-spacing:-.02em;line-height:1.05;text-shadow:0 2px 16px #000}
@@ -74,7 +76,19 @@ button{font:inherit;color:inherit}
 .cam{position:relative;height:100vh;overflow:hidden;cursor:grab;touch-action:none}
 .cam.drag{cursor:grabbing}
 .world{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;z-index:2}
-.sfog{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.cam,.cityv{background:#121417;--green:#d99b52}
+.glow{position:absolute;inset:0;z-index:1;pointer-events:none}
+.mist{position:absolute;inset:0;z-index:4;pointer-events:none;-webkit-mask-composite:source-in;mask-composite:intersect}
+.paths{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+.paths path{fill:none;stroke-width:1.6;stroke-dasharray:2 9;stroke-linecap:round;animation:trail 5s linear infinite}
+@keyframes trail{to{stroke-dashoffset:-22}}
+.cityn.off .c,.cityn.off b{filter:blur(1px);opacity:.55}
+.node .disc{width:var(--sz,70px);margin-bottom:8px}
+.node.fogged{filter:blur(1px);opacity:.42;transition:filter .3s,opacity .3s,left .6s cubic-bezier(.3,.8,.2,1),top .6s cubic-bezier(.3,.8,.2,1)}
+.node.fogged:hover,.node.fogged:focus-visible{filter:none;opacity:1}
+.node.fogged small{color:#e8c9a0}
+.cityv .depth b{background:#d99b52}
+@media(prefers-reduced-motion:reduce){.paths path{animation:none}}
 .cityn{all:unset;position:absolute;z-index:3;transform:translate(-50%,-50%);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
 .cityn .c{width:var(--d);height:var(--d);border-radius:50%;display:grid;place-items:center;position:relative;background:radial-gradient(circle at 35% 30%,#4a4a52,#1c1c20 72%);box-shadow:0 0 0 5px var(--green),0 20px 50px -10px rgba(0,0,0,.8);font:800 calc(var(--d)*.36) Inter,sans-serif;transition:transform .2s}
 .cityn .c .ok{width:44px;height:44px;border-width:5px}.cityn .c .ok svg{width:20px;height:20px}
@@ -90,16 +104,15 @@ button{font:inherit;color:inherit}
 .zoom button:hover{border-color:#66666e}
 .hint{position:absolute;left:max(3vw,16px);bottom:18px;z-index:6;color:#a0a0a8;font-size:13px;pointer-events:none;text-shadow:0 1px 8px #000}
 .cityv{position:relative;height:100vh;overflow:hidden}
-.cityv canvas{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
 .field{position:absolute;inset:0;z-index:3;pointer-events:none}
 .node{all:unset;position:absolute;transform:translate(-50%,-50%);pointer-events:auto;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;transition:left .6s cubic-bezier(.3,.8,.2,1),top .6s cubic-bezier(.3,.8,.2,1)}
-.node .ph{width:var(--sz,96px);margin-bottom:8px;box-shadow:0 0 0 calc(2px + 3px*var(--r)) rgba(79,174,99,calc(.45 + .55*var(--r))),0 0 calc(14px + 40px*var(--r)) calc(1px + 8px*var(--r)) rgba(79,174,99,calc(.08 + .3*var(--r))),0 10px 24px -8px rgba(0,0,0,.8)}
+.node .ph{width:var(--sz,96px);margin-bottom:8px;box-shadow:0 0 0 calc(2px + 3px*var(--r)) rgba(217,155,82,calc(.45 + .55*var(--r))),0 0 calc(14px + 40px*var(--r)) calc(1px + 8px*var(--r)) rgba(217,155,82,calc(.08 + .3*var(--r))),0 10px 24px -8px rgba(0,0,0,.8)}
 .node .ph em{font-size:calc(var(--sz,96px)*.27)}
 .node .ok{transform:scale(var(--okk,0));transition:transform .25s}
 .node b{font-weight:700;font-size:16px;text-shadow:0 1px 10px #000}
 .node small{color:#bdbdc4;font-size:13px;text-shadow:0 1px 8px #000}
 .dense .node small{display:none}.dense .node b{font-size:14px}
-.node.sel .ph{box-shadow:0 0 0 4px var(--lime),0 0 60px 12px rgba(205,242,107,.25)}
+.node.sel .ph{box-shadow:0 0 0 4px #f2c48c,0 0 60px 14px rgba(217,155,82,.35)}
 .node:focus-visible,.cityn:focus-visible{outline:2px solid var(--lime);outline-offset:6px;border-radius:12px}
 .side{position:absolute;right:12px;top:96px;bottom:12px;width:min(420px,calc(100% - 24px));z-index:8;background:#1b1b1f;border:1px solid var(--line);border-radius:22px;transform:translateX(110%);transition:transform .45s cubic-bezier(.3,.8,.2,1);overflow:auto;padding:24px 22px 34px;box-shadow:0 20px 60px -20px #000}
 .side.on{transform:none}
@@ -112,7 +125,8 @@ button{font:inherit;color:inherit}
 .alb{all:unset;cursor:pointer;display:grid;justify-items:center;gap:4px;text-align:center}
 .alb .cv{width:100%;aspect-ratio:1;border-radius:50%;position:relative;display:grid;place-items:center;transition:transform .2s;background:radial-gradient(circle,#0e0e10 0 9%,#4a4a50 9.5% 14%,transparent 15%),conic-gradient(from 20deg,#76777c,#b9b9c0,#6c6e74,#a9a5b8,#7d8087,#c7c7ce,#6f7277,#76777c);box-shadow:0 8px 18px -8px rgba(0,0,0,.8)}
 .alb.on .cv{background:radial-gradient(circle at 35% 30%,#4a4a52,#1c1c20 72%);box-shadow:0 0 0 3px var(--green)}
-.alb .cv i{display:none}
+.alb .cv i{font-style:normal;font-weight:800;font-size:11px;line-height:1.1;color:#ececf0;padding:0 12%;display:none}
+.alb.on .cv i{display:none}
 .alb .ok{width:22px;height:22px;border-width:2px;transform:scale(0);transition:transform .2s}.alb.on .ok{transform:scale(1)}
 .alb b{font-size:12px;font-weight:700;line-height:1.2}
 .alb span{font-size:12px;color:var(--mute)}
@@ -152,7 +166,7 @@ button{font:inherit;color:inherit}
 
 <section class="view" id="vWorld">
   <div class="cam" id="cam">
-    <canvas id="wfog" class="sfog"></canvas><div class="world" id="world"><div id="cities"></div></div>
+    <div class="glow" id="wfogg"></div><div class="world" id="world"><svg class="paths" id="wpaths"></svg><div id="cities"></div></div><div class="mist" id="wfog"></div>
     <div class="top"><div><h1>Моя карта</h1><p id="wstat"></p></div><div class="acts"><button class="ghost" id="more" type="button">Добавить исполнителей</button></div></div>
     <div class="zoom"><button type="button" id="zin" aria-label="Приблизить">+</button><button type="button" id="zout" aria-label="Отдалить">−</button><button type="button" id="zfit" aria-label="Показать всё" style="font-size:16px">⤢</button></div>
     <p class="hint">Колёсико или щипок — масштаб, перетаскивание — сдвиг. Нажми на город.</p>
@@ -161,8 +175,8 @@ button{font:inherit;color:inherit}
 
 <section class="view" id="vCity">
   <div class="cityv" id="cityv">
-    <canvas id="cfog"></canvas>
-    <div class="field" id="field"></div>
+    <div class="glow" id="cfogg"></div>
+    <div class="field" id="field"></div><div class="mist" id="cfog"></div>
     <div class="top"><div><button class="ghost" id="back" type="button">← Все города</button><h1 id="cname" style="margin-top:16px"></h1><p id="cstat"></p></div></div>
     <aside class="side" id="side" aria-live="polite"></aside>
   </div>
@@ -247,6 +261,7 @@ let st={sel:[],shown:[...BASE],from:{},added:{},dep:{},boost:{},step:'start',cit
 try{const s=JSON.parse(localStorage.getItem('tuman-map')||'null');if(s&&Array.isArray(s.sel))st=Object.assign(st,s)}catch(e){}
 st.sel=st.sel.filter(id=>by[id]);st.shown=[...new Set([...st.shown.filter(id=>by[id]),...BASE])];
 const save=()=>{try{localStorage.setItem('tuman-map',JSON.stringify(st))}catch(e){}};
+const rel2=id=>by[id].rel.slice(0,2);
 const depth=id=>{const d=st.dep[id]||{a:[],s:[]},a=by[id],tot=a.al.length+a.s.length;return Math.max((st.boost||{})[id]||0,tot?(d.a.length+d.s.length)/tot:0)};
 const plural=(n,a,b,c)=>n%10===1&&n%100!==11?a:n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?b:c;
 
@@ -291,32 +306,41 @@ $('grid').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(
 $('q').addEventListener('input',grid);
 $('done').addEventListener('click',()=>{st.step='world';save();go()});
 
-/* ---------- туман ---------- */
-function tex(w,h,seed){const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');let k=seed;const r=()=>(k=(k*16807)%2147483647)/2147483647;
-  for(const [n,a,bl] of [[5,.75,60],[9,.6,40],[17,.45,22],[33,.3,12],[65,.18,6]]){const s=document.createElement('canvas');s.width=n;s.height=Math.max(2,Math.round(n*h/w));const sg=s.getContext('2d'),d=sg.createImageData(s.width,s.height);
-    for(let i=0;i<d.data.length;i+=4){d.data[i]=d.data[i+1]=d.data[i+2]=112;d.data[i+3]=Math.pow(r(),1.6)*255*a}
-    sg.putImageData(d,0,0);g.filter=`blur(${bl}px)`;g.drawImage(s,-w*.05,-h*.05,w*1.1,h*1.1)}
-  g.filter='none';return c}
-const T1=tex(1100,700,12345),T2=tex(1100,700,98765);
-function Fog(cv){this.cv=cv;this.cx=cv.getContext('2d');this.holes=[];this.W=1;this.H=1}
-Fog.prototype.size=function(w,h,d=1){this.W=w;this.H=h;this.cv.width=Math.round(w*d);this.cv.height=Math.round(h*d);this.cx.setTransform(d,0,0,d,0,0);this.M=document.createElement('canvas');this.M.width=Math.max(1,Math.round(w/2));this.M.height=Math.max(1,Math.round(h/2));this.mx=this.M.getContext('2d');this.mask()};
-Fog.prototype.mask=function(){if(!this.mx)return;this.mx.clearRect(0,0,this.M.width,this.M.height);for(const h of this.holes){let k=[...h.k].reduce((a,c)=>(a*31+c.charCodeAt(0))%99991,11)+1;const r=()=>(k=(k*16807)%2147483647)/2147483647,base=h.r/2;
-  for(let i=0;i<26;i++){const a=r()*Math.PI*2,dd=i===0?0:.2+r()*.75,rr=i===0?1:.35+r()*.5,al=i===0?.75:.2+r()*.25,x=h.x/2+Math.cos(a)*dd*base,y=h.y/2+Math.sin(a)*dd*.85*base,R=rr*base;if(R<1)continue;
-    const g=this.mx.createRadialGradient(x,y,0,x,y,R);g.addColorStop(0,`rgba(0,0,0,${al})`);g.addColorStop(.5,`rgba(0,0,0,${al*.55})`);g.addColorStop(1,'rgba(0,0,0,0)');this.mx.fillStyle=g;this.mx.beginPath();this.mx.arc(x,y,R,0,7);this.mx.fill()}}};
-Fog.prototype.draw=function(t){const cx=this.cx,W=this.W,H=this.H,tt=reduce?0:t;
-  cx.globalCompositeOperation='source-over';cx.clearRect(0,0,W,H);cx.fillStyle='rgba(26,26,26,.6)';cx.fillRect(0,0,W,H);
-  for(const [img,s,amp,sp,ph,al] of [[T1,1.5,.06,1/11000,0,.7],[T2,1.9,.09,1/16000,2,.55],[T1,2.6,.12,1/23000,4,.35]]){const w=W*s,h=H*s;cx.globalAlpha=al;cx.drawImage(img,-(w-W)/2+Math.sin(tt*sp+ph)*amp*W,-(h-H)/2+Math.cos(tt*sp*.8+ph)*amp*.5*H,w,h)}
-  cx.globalAlpha=1;cx.globalCompositeOperation='destination-out';cx.drawImage(this.M,0,0,W,H);
-  cx.globalCompositeOperation='source-over';cx.globalAlpha=.12;{const w=W*2.2,h=H*2.2;cx.drawImage(T2,-(w-W)/2+Math.sin(tt/19000+1)*.1*W,-(h-H)/2,w,h)}cx.globalAlpha=1};
-const wfog=new Fog($('wfog')),cfog=new Fog($('cfog'));let active=null;
+/* ---------- туман (Frostland) ---------- */
+const HAZE='rgba(214,220,219,',AMB='rgba(217,155,82,';
+function Fog(id){this.el=$(id);this.gl=$(id+'g');this.holes=[];this.puffs=[];this.rad={};this.cur=null;this.cl=null;this.cr=0;this.dirty=true;
+  const host=this.el.parentNode;
+  host.addEventListener('pointermove',e=>{const r=host.getBoundingClientRect();this.cur=this.cl=[e.clientX-r.left,e.clientY-r.top];this.dirty=true});
+  host.addEventListener('pointerleave',()=>{this.cur=null;this.dirty=true})}
+Fog.prototype.size=Fog.prototype.mask=function(){this.dirty=true};
+Fog.prototype.draw=function(){let moving=false;const seen={};
+  for(const h of this.holes){const c=this.rad[h.k]||0,n=reduce?h.r:c+(h.r-c)*.08;this.rad[h.k]=Math.abs(h.r-n)<.5?h.r:n;if(this.rad[h.k]!==h.r)moving=true;seen[h.k]=1}
+  for(const k in this.rad)if(!seen[k])delete this.rad[k];
+  const ct=this.cur?140:0,nc=reduce?ct:this.cr+(ct-this.cr)*.1;this.cr=Math.abs(ct-nc)<.5?ct:nc;if(this.cr!==ct)moving=true;
+  if(!this.dirty&&!moving)return;this.dirty=false;
+  const rg=(r,x,y,s)=>`radial-gradient(circle ${Math.max(1,Math.round(r))}px at ${Math.round(x)}px ${Math.round(y)}px,${s})`,m=[],g=[],b=[];
+  for(const h of this.holes){const r=this.rad[h.k]*1.15;if(r<2)continue;const a=.2+.3*(h.d||.5);
+    m.push(rg(r,h.x,h.y,'transparent 0,transparent 38%,rgba(0,0,0,.6) 74%,#000 100%'));
+    g.push(rg(r,h.x,h.y,`${AMB}${a.toFixed(2)}),${AMB}${(a*.35).toFixed(2)}) 42%,transparent 74%`))}
+  if(this.cr>2&&this.cl){m.push(rg(this.cr,this.cl[0],this.cl[1],'transparent 0,rgba(0,0,0,.65) 62%,#000 100%'));g.push(rg(this.cr,this.cl[0],this.cl[1],`${AMB}.08),transparent 78%`))}
+  for(const p of this.puffs)b.push(rg(p.r,p.x,p.y,`${HAZE}.26),${HAZE}.1) 50%,transparent 76%`));
+  b.push(`radial-gradient(ellipse 78% 72% at 50% 52%,${HAZE}.03) 0%,${HAZE}.07) 50%,${HAZE}.34) 100%)`);
+  this.el.style.backgroundImage=b.join(',');
+  this.el.style.webkitMaskImage=this.el.style.maskImage=m.length?m.join(','):'none';this.gl.style.backgroundImage=g.length?g.join(','):'none'};
+const wfog=new Fog('wfog'),cfog=new Fog('cfog');let active=null;
+const trail=(pre,i,x1,y1,x2,y2,o1,o2)=>{const L=Math.hypot(x2-x1,y2-y1)||1,ux=(x2-x1)/L,uy=(y2-y1)/L;x1+=ux*o1;y1+=uy*o1;x2-=ux*o2;y2-=uy*o2;
+  const dx=x2-x1,dy=y2-y1,cx=(x1+x2)/2-dy*.12,cy=(y1+y2)/2+dx*.12,f=v=>v.toFixed(1);
+  return `<linearGradient id="${pre}${i}" gradientUnits="userSpaceOnUse" x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}"><stop offset="0" stop-color="#d99b52" stop-opacity=".8"/><stop offset=".55" stop-color="#d99b52" stop-opacity=".35"/><stop offset="1" stop-color="#d6dcdb" stop-opacity="0"/></linearGradient><path d="M${f(x1)} ${f(y1)}Q${f(cx)} ${f(cy)} ${f(x2)} ${f(y2)}" stroke="url(#${pre}${i})" vector-effect="non-scaling-stroke"/>`};
 (function loop(t){if(active)active.draw(t);requestAnimationFrame(loop)})(0);
 
 /* ---------- общая карта ---------- */
 const cam={x:0,y:0,k:.5},world=$('world'),camEl=$('cam');
 world.style.width=WW+'px';world.style.height=WH+'px';
 const count=c=>st.sel.filter(id=>by[id].c===c);
-function apply(){world.style.transform=`translate(${cam.x}px,${cam.y}px) scale(${cam.k})`;wfog.holes=Object.entries(CITIES).filter(([c])=>count(c).length).map(([c,[n,x,y]])=>({k:c,x:x*cam.k+cam.x,y:y*cam.k+cam.y,r:(300+40*Math.min(count(c).length,8))*cam.k}));wfog.mask()}
-function fit(){const vw=camEl.clientWidth,vh=camEl.clientHeight,xs=[],ys=[];for(const c in CITIES){xs.push(CITIES[c][1]);ys.push(CITIES[c][2])}
+function apply(){world.style.transform=`translate(${cam.x}px,${cam.y}px) scale(${cam.k})`;wfog.holes=[];wfog.puffs=[];
+  for(const c in CITIES){const n=count(c).length,x=CITIES[c][1]*cam.k+cam.x,y=CITIES[c][2]*cam.k+cam.y;if(n)wfog.holes.push({k:c,x,y,r:(300+40*Math.min(n,8))*cam.k,d:Math.min(1,.3+n/8)});else wfog.puffs.push({x,y,r:230*cam.k})}
+  wfog.mask()}
+function fit(){const vw=camEl.clientWidth,vh=camEl.clientHeight,xs=[],ys=[];for(const c in CITIES){if(count(c).length||true){xs.push(CITIES[c][1]);ys.push(CITIES[c][2])}}
   const x0=Math.min(...xs)-260,x1=Math.max(...xs)+260,y0=Math.min(...ys)-300,y1=Math.max(...ys)+220;cam.k=Math.min(vw/(x1-x0),vh/(y1-y0),1.4);cam.x=(vw-(x1-x0)*cam.k)/2-x0*cam.k;cam.y=(vh-(y1-y0)*cam.k)/2-y0*cam.k+30;apply()}
 function zoomAt(px,py,f){const k=Math.min(2.6,Math.max(.25,cam.k*f));cam.x=px-(px-cam.x)*(k/cam.k);cam.y=py-(py-cam.y)*(k/cam.k);cam.k=k;apply()}
 function worldView(){
@@ -324,6 +348,9 @@ function worldView(){
   $('cities').innerHTML=Object.entries(CITIES).map(([c,[n,x,y]])=>{const ids=count(c);if(!ids.length)return `<div class="cityn off" style="left:${x}px;top:${y}px"><span class="c"></span><b>${n}</b></div>`;
     const names=ids.slice(0,3).map(id=>by[id].n).join(', ')+(ids.length>3?` и ещё ${ids.length-3}`:'');
     return `<button class="cityn" data-c="${c}" style="left:${x}px;top:${y}px;--d:${110+22*Math.min(ids.length,8)}px"><span class="c">${ids.length}${OK}</span><b>${n}</b><small>${names}</small></button>`}).join('');
+  const pairs={};for(const id of st.sel)for(const r of by[id].rel){const a=by[id].c,b=by[r].c;if(a!==b&&!st.sel.includes(r)&&!count(b).length)pairs[a+'>'+b]=[a,b]}
+  const sv=$('wpaths');sv.setAttribute('width',WW);sv.setAttribute('height',WH);
+  sv.innerHTML=Object.values(pairs).map(([a,b],i)=>trail('wt',i,CITIES[a][1],CITIES[a][2],CITIES[b][1],CITIES[b][2],(110+22*Math.min(count(a).length,8))/2+14,46)).join('');
   wfog.size(camEl.clientWidth,camEl.clientHeight,Math.min(2,devicePixelRatio||1));active=wfog;
 }
 {const ptr=new Map();let start=null,moved=0,pinch=null;
@@ -344,19 +371,25 @@ $('zfit').onclick=fit;
 $('more').onclick=()=>{st.step='pick';save();go()};
 
 /* ---------- страница города ---------- */
-let cur=null,pos={},nk=1;
-function place(){const el=$('cityv'),W=el.clientWidth,H=el.clientHeight,ids=count(st.city),n=ids.length,narrow=W<700;
+let cur=null,pos={},nk=1,fogIds=[];
+function place(){const el=$('cityv'),W=el.clientWidth,H=el.clientHeight,ids=count(st.city),narrow=W<700;
+  fogIds=[...new Set(ids.flatMap(id=>by[id].rel))].filter(r=>by[r].c===st.city&&!st.sel.includes(r)).slice(0,8);const n=ids.length+fogIds.length;
   const cxp=W/2-(cur&&!narrow?190:0),cyp=narrow&&cur?H*.3:H/2+40,s=Math.min(W/900,H/700,1.25);
   const R=108*s*Math.sqrt(Math.max(n-.6,.4)),ax=(narrow||!cur?W:W-380)/2-80,ay=narrow&&cur?H*.25:H/2-170,k=n>1?Math.min(1,ax/(R*1.25),ay/R):1;nk=Math.max(.5,k);
   pos={};ids.forEach((id,i)=>{const a=i*2.39996+.9,rr=n===1?0:108*Math.sqrt(i+.4)*s*k;pos[id]=[cxp+Math.cos(a)*rr*1.25,cyp+Math.sin(a)*rr]});
-  cfog.holes=ids.map(id=>({k:id,x:pos[id][0],y:pos[id][1],r:(150+150*depth(id))*nk}));cfog.mask()}
-function nodes(){const ids=count(st.city);
-  $('field').innerHTML=ids.map(id=>{const a=by[id],p=pos[id],r=depth(id),d=st.dep[id]||{a:[],s:[]};
+  cfog.holes=ids.map(id=>({k:id,x:pos[id][0],y:pos[id][1],r:(170+150*depth(id))*Math.max(nk,.8),d:depth(id)}));
+  const sib={},D=185*s*Math.max(k,.6),OFF=[0,.8,-.8,1.6,-1.6,2.4,-2.4,3.1];fogIds.forEach((id,i)=>{const o=srcOf(id,ids),p=pos[o],j=sib[o]=(sib[o]||0)+1,a=ids.length===1?i*6.283/fogIds.length:Math.atan2(p[1]-cyp,p[0]-cxp)+OFF[j-1];pos[id]=[p[0]+Math.cos(a)*D*1.2,p[1]+Math.sin(a)*D]});
+ cfog.puffs=fogIds.map(id=>({x:pos[id][0],y:pos[id][1],r:120*Math.max(nk,.7)}));cfog.mask()}
+const srcOf=(id,ids)=>ids.find(o=>by[o].rel.includes(id))||ids[0];
+function nodes(){const ids=count(st.city),el=$('cityv'),src=id=>srcOf(id,ids);
+  $('field').innerHTML=`<svg class="paths" width="${el.clientWidth}" height="${el.clientHeight}">${fogIds.map((id,i)=>{const a=pos[src(id)],b=pos[id];return trail('ct',i,a[0],a[1],b[0],b[1],(90+30*depth(src(id)))*nk/2+10,70*nk/2+8)}).join('')}</svg>`+fogIds.map(id=>`<button class="node fogged" data-id="${id}" style="left:${pos[id][0]}px;top:${pos[id][1]}px;--sz:${70*nk}px" aria-label="Открыть: ${by[id].n}"><span class="disc"></span><b>${by[id].n}</b><small>открыть из тумана</small></button>`).join('')+ids.map(id=>{const a=by[id],p=pos[id],r=depth(id),d=st.dep[id]||{a:[],s:[]};
     return `<button class="node${cur===id?' sel':''}" data-id="${id}" style="left:${p[0]}px;top:${p[1]}px;--r:${r};--sz:${(90+30*r)*nk}px;--okk:${r>0?1:0}"><span class="ph"><em>${mono(a.n)}</em>${OK}</span><b>${a.n}</b><small${(st.boost||{})[id]?' class="beacon"':''}>${d.a.length||d.s.length?`${d.a.length} альб. · ${d.s.length} песен`:(st.boost||{})[id]?'маяк из Spotify':'отметь альбомы и песни'}</small></button>`}).join('');
   $('field').classList.toggle('dense',nk<.8);
   $('cstat').textContent=`${ids.length} ${plural(ids.length,'исполнитель','исполнителя','исполнителей')}`}
 function cityView(){const el=$('cityv');$('cname').textContent=CITIES[st.city][0];cur=null;$('side').classList.remove('on');cfog.size(el.clientWidth,el.clientHeight,Math.min(2,devicePixelRatio||1));place();nodes();active=cfog}
-$('field').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(!b)return;cur=b.dataset.id;place();nodes();side();$('side').classList.add('on')});
+$('field').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(!b)return;cur=b.dataset.id;
+  if(b.classList.contains('fogged')){st.sel.push(cur);if(!st.shown.includes(cur))st.shown.push(cur);save();$('hcount').textContent=st.sel.length}
+  place();nodes();side();$('side').classList.add('on')});
 function closeSide(){cur=null;$('side').classList.remove('on');place();nodes()}
 function side(){const a=by[cur],d=st.dep[cur]||(st.dep[cur]={a:[],s:[]});
   $('side').innerHTML=`<button class="x" id="x" type="button" aria-label="Закрыть">×</button><p class="meta">${CITIES[a.c][0]}</p><h2>${a.n}</h2><div class="depth"><b style="width:${depth(cur)*100}%"></b></div><p class="meta">Чем больше отметишь, тем ярче он светится на карте.</p>
@@ -405,7 +438,7 @@ async function handleRedirect(){
     body:new URLSearchParams({client_id:CLIENT_ID,grant_type:'authorization_code',code,redirect_uri:REDIRECT,code_verifier:ver})}).then(r=>r.json()).catch(()=>({}));
   if(!tok.access_token){msg('Не удалось войти через Spotify. Попробуй ещё раз или выбери группы вручную.');return}
   const api=u=>fetch('https://api.spotify.com/v1'+u,{headers:{Authorization:'Bearer '+tok.access_token}}).then(r=>r.ok?r.json():{}).catch(()=>({}));
-    const all=async(u,pick)=>{let out=[],n=u;while(n){const b=pick(await api(n))||{};out=out.concat(b.items||[]);n=b.next?b.next.replace('https://api.spotify.com/v1',''):null}return out};
+  const all=async(u,pick)=>{let out=[],n=u;while(n){const b=pick(await api(n))||{};out=out.concat(b.items||[]);n=b.next?b.next.replace('https://api.spotify.com/v1',''):null}return out};
   const [lt,mt,first,pl]=await Promise.all([api('/me/top/artists?time_range=long_term&limit=50'),api('/me/top/artists?time_range=medium_term&limit=50'),api('/me/tracks?limit=50'),all('/me/playlists?limit=50',r=>r)]);
   let tr=first.items||[];const total=Math.min(first.total||0,10000);
   for(let o=50;o<total;o+=500){msg(`Загружаем лайки: ${o} из ${total}…`);const part=await Promise.all(Array.from({length:Math.min(10,Math.ceil((total-o)/50))},(_,j)=>api(`/me/tracks?limit=50&offset=${o+j*50}`)));for(const p of part)tr=tr.concat(p.items||[])}
