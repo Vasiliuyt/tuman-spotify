@@ -5,18 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Туман · Моя карта</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&family=Unbounded:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#0f0f11;--card:#1b1b1f;--card2:#232328;--line:#2e2e34;--ink:#f3f3f5;--mute:#9a9aa2;--dim:#64646c;--lime:#cdf26b;--green:#4fae63}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0;color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;background:linear-gradient(135deg,#2c2d33 0%,#18181c 38%,#0f0f11 100%) fixed;min-height:100vh}
+html,body{margin:0;color:var(--ink);font:16px/1.5 Onest,system-ui,sans-serif;overflow-x:clip;background:linear-gradient(135deg,#2c2d33 0%,#18181c 38%,#0f0f11 100%) fixed;min-height:100vh}
 button{font:inherit;color:inherit}
 .view{display:none}.view.on{display:block;animation:fade .45s ease}
 @keyframes fade{from{opacity:0}}
 :focus-visible{outline:2px solid var(--lime);outline-offset:3px}
 .head{position:fixed;left:50%;top:16px;transform:translateX(-50%);width:min(1100px,calc(100% - 24px));z-index:30;height:68px;border-radius:34px;background:rgba(24,24,28,.92);border:1px solid var(--line);box-shadow:0 14px 40px -12px rgba(0,0,0,.7);display:flex;align-items:center;gap:16px;padding:0 14px 0 22px;backdrop-filter:blur(10px)}
 .head .menu{width:26px;height:18px;display:grid;align-content:space-between}.head .menu i{height:3px;border-radius:2px;background:#e9e9ec}
-.logo{font:600 30px/1 Oswald,"Arial Narrow",sans-serif;letter-spacing:.04em;display:flex;align-items:center;gap:8px}
+.logo{font:600 24px/1 Unbounded,Onest,sans-serif;letter-spacing:.06em;display:flex;align-items:center;gap:8px}
 .logo svg{width:28px;height:28px}
 .head .sp{flex:1}
 .streak{display:flex;align-items:center;gap:6px;font-weight:700;font-size:18px;color:#e9e9ec}
@@ -39,7 +39,7 @@ button{font:inherit;color:inherit}
 .pill span{color:var(--dim)}
 .pill[aria-pressed=true]{border-color:rgba(205,242,107,.45);background:rgba(205,242,107,.1);color:var(--lime)}.pill[aria-pressed=true] span{color:var(--lime);opacity:.85}
 .search{margin-left:auto;min-width:200px;flex:1;max-width:300px}
-.search input{width:100%;height:44px;border-radius:22px;border:1px solid var(--line);background:#19191d;color:var(--ink);font:500 15px Inter,sans-serif;padding:0 18px}
+.search input{width:100%;height:44px;border-radius:22px;border:1px solid var(--line);background:#19191d;color:var(--ink);font:500 15px Onest,sans-serif;padding:0 18px}
 .grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:34px 18px}
 .art{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;transition:opacity .3s,transform .3s}
 .art.new{animation:pop .45s ease-out}.art.leaving{opacity:0;transform:scale(.6)}
@@ -48,7 +48,7 @@ button{font:inherit;color:inherit}
 .disc{background:radial-gradient(circle,#0e0e10 0 9%,#4a4a50 9.5% 14%,#7a7a80 14.5% 15.5%,transparent 16%),radial-gradient(circle,transparent 0 46%,rgba(255,255,255,.06) 47%,transparent 49%),conic-gradient(from 20deg,#76777c,#b9b9c0,#6c6e74,#a9a5b8,#7d8087,#c7c7ce,#6f7277,#9fb0b4,#76777c);box-shadow:0 10px 24px -8px rgba(0,0,0,.8),inset 0 0 0 1px rgba(255,255,255,.08)}
 .ph{display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#4a4a52,#1c1c20 72%);box-shadow:0 0 0 3px var(--green),0 10px 24px -8px rgba(0,0,0,.8)}
 .ph::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.05) 1px,transparent 1.4px) 0 0/4px 4px}
-.ph em{font:800 30px Inter,sans-serif;font-style:normal;color:#ececf0}
+.ph em{font:800 30px Onest,sans-serif;font-style:normal;color:#ececf0}
 .ok{position:absolute;right:4%;bottom:4%;width:28px;height:28px;border-radius:50%;background:var(--green);border:3px solid #141417;display:grid;place-items:center;z-index:1}
 .ok svg{width:13px;height:13px}
 .art:hover .disc,.art:hover .ph{transform:scale(1.04)}
@@ -71,7 +71,7 @@ button{font:inherit;color:inherit}
 /* карта */
 .top{position:absolute;left:0;right:0;top:96px;z-index:6;padding:12px max(3vw,16px);display:flex;align-items:flex-start;justify-content:space-between;gap:16px;pointer-events:none;max-width:1140px;margin:0 auto}
 .top>*{pointer-events:auto}
-.top h1{margin:0;font-weight:800;font-size:clamp(28px,3.4vw,40px);letter-spacing:-.02em;line-height:1.05;color:#f6e7d7;text-shadow:0 2px 16px #000}
+.top h1{margin:0;font:600 clamp(26px,3vw,38px)/1.1 Unbounded,Onest,sans-serif;letter-spacing:.02em;color:#fff;text-shadow:0 2px 16px #000}
 .top p{margin:6px 0 0;color:#9fb3b5;font-size:15px;text-shadow:0 1px 10px #000}
 .cam,.cityv{background:radial-gradient(120% 90% at 30% 20%,#162225 0%,#0f1517 55%,#0b0f11 100%);--green:#f28b4b}
 .cam::before,.cityv::before{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;background:radial-gradient(ellipse 85% 80% at 50% 50%,transparent 55%,rgba(5,8,9,.72) 100%)}
@@ -79,51 +79,47 @@ button{font:inherit;color:inherit}
 @keyframes grain{25%{transform:translate(-18px,12px)}50%{transform:translate(14px,-20px)}75%{transform:translate(-8px,24px)}}
 .cam{position:relative;height:100vh;overflow:hidden;cursor:grab;touch-action:none}
 .cam.drag{cursor:grabbing}
-.world{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;z-index:1}
-#wlight{display:block}
 #cities{position:absolute;inset:0;z-index:3;pointer-events:none}
 .cityn{all:unset;position:absolute;left:0;top:0;width:0;height:0;pointer-events:auto;cursor:pointer}
-.cityn .orb{position:absolute;left:calc(var(--o)/-2);top:calc(var(--o)/-2);width:var(--o);height:var(--o);border-radius:50%;background:radial-gradient(circle at 62% 36%,#ffd2a1 0,#f28b4b 22%,#e8503a 42%,#7a2f2a 62%,#173236 82%,#0f2225 100%);box-shadow:0 0 calc(var(--o)*.9) calc(var(--o)*.15) rgba(242,139,75,.35),0 0 calc(var(--o)*2.2) rgba(31,111,115,.35);transition:transform .25s}
-.cityn:hover .orb{transform:scale(1.12)}
-.lab{position:absolute;white-space:nowrap;line-height:1.15;transition:opacity .2s,filter .3s}
-.lab b{display:block;font:600 15px/1.1 Oswald,"Arial Narrow",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#f6e7d7;text-shadow:0 0 14px rgba(242,139,75,.5),0 1px 6px #000}
-.lab small{display:block;margin-top:4px;font-size:12px;color:#9fb3b5;text-shadow:0 1px 6px #000}
-.pb{left:0;top:calc(var(--o)/2 + 8px);transform:translateX(-50%);text-align:center}
-.pt{left:0;bottom:calc(var(--o)/2 + 8px);transform:translateX(-50%);text-align:center}
-.pr{left:calc(var(--o)/2 + 10px);top:0;transform:translateY(-50%)}
-.pl{right:calc(var(--o)/2 + 10px);top:0;transform:translateY(-50%);text-align:right}
+.cityn .orb{position:absolute;left:calc(var(--o)/-2);top:calc(var(--o)/-2);width:var(--o);height:var(--o);border-radius:50%;background:#fff;box-shadow:0 0 10px rgba(255,255,255,.35);transition:transform .2s}
+.cityn:hover .orb{transform:scale(1.4)}
+.cityn .rg{position:absolute;left:calc(var(--R)/-2);top:calc(var(--R)/-2);width:var(--R);height:var(--R);border-radius:50%;background:conic-gradient(#fff calc(var(--p)*1%),rgba(255,255,255,.14) 0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 2.5px),#000 calc(100% - 2px));mask:radial-gradient(farthest-side,transparent calc(100% - 2.5px),#000 calc(100% - 2px))}
+.cityn.off .rg{opacity:.5}
+.lab{position:absolute;white-space:nowrap;line-height:1.2;transition:opacity .2s,filter .3s}
+.lab b{display:block;font:600 13px/1.2 Onest,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#fff;text-shadow:0 1px 8px #000}
+.lab small{display:block;margin-top:3px;font-size:12px;color:#9fb3b5;text-shadow:0 1px 6px #000}
+.pb{left:0;top:calc(var(--R)/2 + 8px);transform:translateX(-50%);text-align:center}
+.pt{left:0;bottom:calc(var(--R)/2 + 8px);transform:translateX(-50%);text-align:center}
+.pr{left:calc(var(--R)/2 + 9px);top:0;transform:translateY(-50%)}
+.pl{right:calc(var(--R)/2 + 9px);top:0;transform:translateY(-50%);text-align:right}
 .nolab .lab{opacity:0;pointer-events:none}
 .cityn.nolab:hover .lab{opacity:1}
 .cityn.off{cursor:default}
-.cityn.off .orb{background:radial-gradient(circle at 60% 40%,#3e6a6e 0,#1f4246 45%,rgba(20,40,44,0) 72%);filter:blur(3px);opacity:.8;box-shadow:none;transition:filter .3s}
-.cityn.off .lab{filter:blur(1.4px);opacity:.5}
-.cityn.off .lab b{color:#8fb0b2;text-shadow:none;font-size:13px}
+.cityn.off .orb{background:rgba(255,255,255,.45);box-shadow:none;filter:blur(1.2px)}
+.cityn.off .lab{filter:blur(1px);opacity:.5}
+.cityn.off .lab b{font-weight:500;color:#cfd9da}
 .cityn.off:hover .lab{filter:none;opacity:.9}
-.cityn.off:hover .orb{filter:blur(1px)}
+.cityn.off:hover .orb{filter:none}
 .zoom{position:absolute;right:16px;bottom:16px;z-index:8;display:grid;gap:8px}
 .zoom button{width:50px;height:50px;border-radius:50%;border:1px solid #1f2c30;background:rgba(16,24,26,.92);color:#f28b4b;font-size:22px;font-weight:700;cursor:pointer}
 .zoom button:hover{border-color:#f28b4b}
 .hint{position:absolute;left:max(3vw,16px);bottom:18px;z-index:8;color:#6f8a8c;font-size:13px;pointer-events:none;text-shadow:0 1px 8px #000}
 .cityv{position:relative;height:100vh;overflow:hidden}
-#clight{position:absolute;inset:0;width:100%;height:100%;z-index:1}
 .field{position:absolute;inset:0;z-index:3;pointer-events:none}
 .node{all:unset;position:absolute;transform:translate(-50%,-50%);pointer-events:auto;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;transition:left .6s cubic-bezier(.3,.8,.2,1),top .6s cubic-bezier(.3,.8,.2,1)}
-.node .ph{width:var(--sz,96px);margin-bottom:10px;background:radial-gradient(circle at 62% 36%,#ffd2a1 0,#f28b4b 20%,#e8503a 40%,#7a2f2a 60%,#173236 82%,#0f2225 100%);box-shadow:0 0 calc(18px + 40px*var(--r)) calc(2px + 6px*var(--r)) rgba(242,139,75,calc(.2 + .35*var(--r))),0 0 80px rgba(31,111,115,.35)}
-.node .ph::after{content:none}
-.node .ph em{font-size:calc(var(--sz,96px)*.26);color:#fff4e8;text-shadow:0 1px 8px rgba(0,0,0,.6)}
-.node .ok{transform:scale(var(--okk,0));transition:transform .25s;border-color:#10181a}
-.node b{font-weight:700;font-size:16px;color:#f6e7d7;text-shadow:0 1px 10px #000}
-.node small{color:#9fb3b5;font-size:13px;text-shadow:0 1px 8px #000}
-.dense .node small{display:none}.dense .node b{font-size:14px}
-.node.sel .ph{box-shadow:0 0 0 2px #ffd2a1,0 0 90px 18px rgba(242,139,75,.5)}
-.node .fo{display:block;width:var(--sz,70px);aspect-ratio:1;border-radius:50%;margin-bottom:10px;background:radial-gradient(circle at 60% 40%,#3e6a6e 0,#1f4246 45%,rgba(20,40,44,0) 72%);filter:blur(5px);transition:filter .35s}
-.node.fogged b,.node.fogged small{filter:blur(1.6px);opacity:.55;transition:filter .35s,opacity .35s}
-.node.fogged b{color:#a9c4c5;font-weight:600}
-.node.fogged small{color:#6f8f91}
-.node.fogged:hover .fo,.node.fogged:focus-visible .fo{filter:blur(1px)}
+.node .dot{width:var(--sz,12px);height:var(--sz,12px);border-radius:50%;background:#fff;margin-bottom:8px;box-shadow:0 0 calc(6px + 14px*var(--r,0)) rgba(255,255,255,calc(.15 + .35*var(--r,0)));transition:transform .2s}
+.node:hover .dot{transform:scale(1.3)}
+.node b{font-weight:600;font-size:15px;color:#fff;text-shadow:0 1px 10px #000}
+.node small{color:#9fb3b5;font-size:12px;text-shadow:0 1px 8px #000}
+.dense .node small{display:none}.dense .node b{font-size:13px}
+.node.sel .dot{box-shadow:0 0 0 5px rgba(255,255,255,.12),0 0 0 6px rgba(255,255,255,.7)}
+.node.fogged .dot{background:rgba(255,255,255,.45);box-shadow:none;filter:blur(1.4px);transition:filter .35s}
+.node.fogged b,.node.fogged small{filter:blur(1.4px);opacity:.5;transition:filter .35s,opacity .35s}
+.node.fogged b{font-weight:500;color:#cfd9da}
+.node.fogged:hover .dot,.node.fogged:focus-visible .dot{filter:none}
 .node.fogged:hover b,.node.fogged:hover small,.node.fogged:focus-visible b,.node.fogged:focus-visible small{filter:none;opacity:1}
 .node:focus-visible,.cityn:focus-visible{outline:2px solid #f28b4b;outline-offset:6px;border-radius:12px}
-.cityv .top h1{font:600 clamp(28px,3.4vw,44px)/1 Oswald,"Arial Narrow",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#f6e7d7;text-shadow:0 0 28px rgba(242,139,75,.45),0 2px 16px #000}
+.cityv .top h1{font:600 clamp(26px,3vw,40px)/1.1 Unbounded,Onest,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#fff;text-shadow:0 2px 16px #000}
 .side{position:absolute;right:12px;top:96px;bottom:12px;width:min(420px,calc(100% - 24px));z-index:8;background:#10181a;border:1px solid #1f2c30;border-radius:22px;transform:translateX(110%);transition:transform .45s cubic-bezier(.3,.8,.2,1);overflow:auto;padding:24px 22px 34px;box-shadow:0 20px 60px -20px #000}
 .side.on{transform:none}
 .side .x{position:absolute;right:14px;top:14px;width:42px;height:42px;border-radius:50%;border:1px solid #1f2c30;background:#162225;cursor:pointer;font-size:20px}
@@ -133,7 +129,7 @@ button{font:inherit;color:inherit}
 .cityv .side a{color:#f28b4b}
 .cityv .song{border-bottom-color:#1a2427}
 .cityv .alb .cv{background:radial-gradient(circle,#0b0f11 0 9%,#1f4246 9.5% 14%,transparent 15%),conic-gradient(from 20deg,#13201f,#1f4246,#13201f,#2a5458,#13201f);box-shadow:inset 0 0 0 1px #1f2c30}
-.cityv .alb.on .cv{background:radial-gradient(circle at 62% 36%,#ffd2a1 0,#f28b4b 22%,#e8503a 42%,#7a2f2a 62%,#173236 85%);box-shadow:0 0 18px rgba(242,139,75,.4)}
+.cityv .alb.on .cv{background:#f28b4b;box-shadow:0 0 18px rgba(242,139,75,.4)}
 @media(prefers-reduced-motion:reduce){.cam::after,.cityv::after{animation:none}}
 .depth{height:6px;background:#2e2e34;border-radius:3px;margin:16px 0 4px;overflow:hidden}.depth b{display:block;height:100%;background:var(--lime);transition:width .5s}
 .side h3{margin:24px 0 12px;font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--mute)}
@@ -153,7 +149,7 @@ button{font:inherit;color:inherit}
 .song.on{color:var(--ink)}.song.on::before{background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2l2.3 2.3 4.7-5' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat;border-color:var(--green)}
 .side a{color:var(--lime);font-size:14px;font-weight:600}
 .note{color:var(--dim);font-size:13px;margin-top:22px}
-@media(max-width:760px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 12px}.ph em{font-size:22px}.stats>div{min-height:120px}.ring{width:70px;height:70px}.logo{font-size:24px}.side{top:auto;height:70vh;transform:translateY(110%)}.side.on{transform:none}}
+@media(max-width:760px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 12px}.ph em{font-size:22px}.stats>div{min-height:120px}.ring{width:70px;height:70px}.logo{font-size:20px}.side{top:auto;height:70vh;transform:translateY(110%)}.side.on{transform:none}}
 @media(prefers-reduced-motion:reduce){.view.on,.art.new{animation:none}.side,.node,.art{transition:none}}
 </style>
 </head>
@@ -172,17 +168,17 @@ button{font:inherit;color:inherit}
 <section class="view" id="vPick">
   <div class="wrap">
     <h1>Кого ты слушаешь?</h1>
-    <div class="stats"><div><div class="ring" id="ring" style="--p:0"><b id="ringv">0<small>/30</small></b></div><span class="lab">ВЫБРАНО</span></div><div><span class="big" id="scity">0</span><span class="lab">ГОРОДОВ</span></div><div><span class="big" id="sneed">3</span><span class="lab" id="sneedl">ЕЩЁ НУЖНО</span></div></div>
+    <div class="stats"><div><div class="ring" id="ring" style="--p:0"><b id="ringv">0<small>/30</small></b></div><span class="lab">ВЫБРАНО</span></div><div><span class="big" id="scity">0</span><span class="lab">ГОРОДОВ</span></div><div><span class="big" id="sneed">1</span><span class="lab" id="sneedl">ЕЩЁ НУЖНО</span></div></div>
     <div class="seg" role="group" aria-label="Режим"><button type="button" aria-pressed="true">Исполнители</button><button type="button" id="segCities" aria-pressed="false">Города</button></div>
     <div class="tools"><button class="pill" type="button" data-f="all" aria-pressed="true">Все <span id="fAll">0</span></button><button class="pill" type="button" data-f="sel" aria-pressed="false">Выбрано <span id="fSel">0</span></button><div class="search"><input id="q" type="search" placeholder="Поиск исполнителя" aria-label="Поиск исполнителя" autocomplete="off"></div></div>
     <div class="grid" id="grid"></div>
   </div>
-  <div class="bar"><span id="cnt">Выбери хотя бы трёх</span><button class="btn" id="done" type="button" disabled>Готово</button></div>
+  <div class="bar"><span id="cnt">Выбери хотя бы одного</span><button class="btn" id="done" type="button" disabled>Готово</button></div>
 </section>
 
 <section class="view" id="vWorld">
   <div class="cam" id="cam">
-    <div class="world" id="world"><canvas id="wlight"></canvas></div><div id="cities"></div>
+    <div id="cities"></div>
     <div class="top"><div><h1>Моя карта</h1><p id="wstat"></p></div><div class="acts"><button class="ghost" id="more" type="button">Добавить исполнителей</button></div></div>
     <div class="zoom"><button type="button" id="zin" aria-label="Приблизить">+</button><button type="button" id="zout" aria-label="Отдалить">−</button><button type="button" id="zfit" aria-label="Показать всё" style="font-size:16px">⤢</button></div>
     <p class="hint">Колёсико или щипок — масштаб, перетаскивание — сдвиг. Нажми на город.</p>
@@ -191,7 +187,6 @@ button{font:inherit;color:inherit}
 
 <section class="view" id="vCity">
   <div class="cityv" id="cityv">
-    <canvas id="clight"></canvas>
     <div class="field" id="field"></div>
     <div class="top"><div><button class="ghost" id="back" type="button">← Все города</button><h1 id="cname" style="margin-top:16px"></h1><p id="cstat"></p></div></div>
     <aside class="side" id="side" aria-live="polite"></aside>
@@ -201,73 +196,10 @@ button{font:inherit;color:inherit}
 <script>
 {
 const A=[
-{id:'kino',c:'spb',n:'Кино',al:[['45',1982],['Начальник Камчатки',1984],['Группа крови',1988],['Звезда по имени Солнце',1989],['Чёрный альбом',1990]],s:['Группа крови','Звезда по имени Солнце','Кукушка','Перемен','Пачка сигарет','Восьмиклассница'],rel:['zoopark','piknik','elektro']},
-{id:'aquarium',c:'spb',n:'Аквариум',al:[['Треугольник',1981],['Радио Африка',1983],['День Серебра',1984],['Равноденствие',1987]],s:['Город золотой','Поезд в огне','Рок-н-ролл мёртв','Сестра','Капитан Воронин'],rel:['auktyon','zoopark','tequila']},
-{id:'ddt',c:'ufa',n:'ДДТ',al:[['Я получил эту роль',1988],['Оттепель',1991],['Это всё...',1994],['Рождённый в СССР',1997]],s:['Что такое осень','Это всё','Родина','Дождь','Последняя осень'],rel:['chaif','snipers','aria']},
-{id:'alisa',c:'spb',n:'Алиса',al:[['Энергия',1985],['Шестой лесничий',1989],['Чёрная метка',1994],['Солнцеворот',2000]],s:['Мы вместе','Трасса Е95','Небо славян','Красное на чёрном','Моё поколение'],rel:['aria','sektor','piknik']},
-{id:'nautilus',c:'ekb',n:'Наутилус Помпилиус',al:[['Невидимка',1985],['Разлука',1986],['Крылья',1995],['Яблокитай',1997]],s:['Скованные одной цепью','Я хочу быть с тобой','Прогулки по воде','Крылья','Гудбай, Америка'],rel:['chaif','agata','piknik']},
-{id:'splin',c:'spb',n:'Сплин',al:[['Гранатовый альбом',1998],['Альтависта',1999],['25-й кадр',2001],['Новые люди',2003]],s:['Выхода нет','Орбит без сахара','Романс','Моё сердце','Линия жизни'],rel:['tequila','animal','snipers']},
-{id:'kish',c:'spb',n:'Король и Шут',al:[['Будь как дома, путник',1994],['Акустический альбом',1999],['Герои и злодеи',2000],['Как в старой сказке',2001]],s:['Лесник','Кукла колдуна','Ели мясо мужики','Прыгну со скалы','Камнем по голове'],rel:['sektor','aria','alisa']},
-{id:'leningrad',c:'spb',n:'Ленинград',al:[['Пуля',1999],['Дачники',2000],['Хлеб',2005]],s:['WWW','Мне бы в небо','Экспонат','В Питере — пить','Никого не жалко'],rel:['billys','littlebig','sektor']},
-{id:'zemfira',c:'ufa',n:'Земфира',al:[['Земфира',1999],['Прости меня моя любовь',2000],['Четырнадцать недель тишины',2002],['Вендетта',2005]],s:['Ариведерчи','Искала','Хочешь?','Небо Лондона','Жить в твоей голове'],rel:['snipers','monetochka','mumiy']},
-{id:'mumiy',c:'vlad',n:'Мумий Тролль',al:[['Морская',1997],['Икра',1998],['Точно ртуть алоэ',2000]],s:['Утекай','Владивосток 2000','Медведица','Дельфины'],rel:['bi2','zveri','littlebig']},
-{id:'agata',c:'ekb',n:'Агата Кристи',al:[['Позорная звезда',1993],['Опиум',1995],['Ураган',1997]],s:['Как на войне','Сказочная тайга','Опиум для никого','Чёрная луна','Ковёр-вертолёт'],rel:['piknik','nautilus','elektro']},
-{id:'bi2',c:'msk',n:'Би-2',al:[['Би-2',2000],['Мяу кисс ми',2001]],s:['Полковнику никто не пишет','Мой рок-н-ролл','Варвара','Серебро'],rel:['splin','mumiy','zveri']},
-{id:'mashina',c:'msk',n:'Машина времени',al:[],s:['Поворот','Марионетки','Синяя птица','Однажды мир прогнётся под нас'],rel:['aquarium','chaif','ddt']},
-{id:'grob',c:'omsk',n:'Гражданская оборона',al:[['Русское поле экспериментов',1989],['Сто лет одиночества',1993],['Долгая счастливая жизнь',2004]],s:['Всё идёт по плану','Моя оборона','Русское поле экспериментов','Долгая счастливая жизнь'],rel:['sektor','auktyon','kish']},
-{id:'zveri',c:'msk',n:'Звери',al:[['Голод',2003],['Районы-кварталы',2004]],s:['Районы-кварталы','Всё, что тебя касается','До скорой встречи','Напитки покрепче'],rel:['bi2','mumiy','animal']},
-{id:'animal',c:'spb',n:'Animal ДжаZ',al:[['Стереолюбовь',2004],['Шаг Вдох',2007],['Эгоист',2009]],s:['Три полоски','Стереолюбовь','15','Ангел','Зима'],rel:['splin','zveri','tequila']},
-{id:'shortparis',c:'spb',n:'Shortparis',al:[['Яблонный сад',2021]],s:['Страшно','Стыд','Говорит Москва','КоКоКо','Amsterdam'],rel:['elektro','auktyon','littlebig']},
-{id:'monetochka',c:'ekb',n:'Монеточка',al:[['Раскраски для взрослых',2018]],s:['Каждый раз','Последняя дискотека','Нимфоманка'],rel:['zemfira','littlebig','elektro']},
-{id:'zoopark',c:'spb',n:'Зоопарк',al:[['Уездный город N',1983]],s:['Пригородный блюз','Буги-вуги каждый день','Лето','Уездный город N'],rel:['kino','aquarium','chaif'],hid:1},
-{id:'piknik',c:'spb',n:'Пикник',al:[['Танец волка',1984],['Иероглиф',1986]],s:['Иероглиф','Египтянин','Фиолетово-чёрный','Там, на самом краю Земли','Немного огня'],rel:['agata','alisa','shortparis'],hid:1},
-{id:'elektro',c:'spb',n:'Электрофорез',al:[['505',2021]],s:['Русская принцесса','Всё будет нормально?','Паническая атака'],rel:['shortparis','kino','monetochka'],hid:1},
-{id:'auktyon',c:'spb',n:'АукцЫон',al:[['Как я стал предателем',1989],['Птица',1993]],s:['Дорога'],rel:['shortparis','aquarium','grob'],hid:1},
-{id:'tequila',c:'spb',n:'Tequilajazzz',al:[['Целлулоид',1998]],s:['Зимнее солнце','Солнце','Транквилизатор','Книги','Волчий билет'],rel:['splin','aquarium','animal'],hid:1},
-{id:'chaif',c:'ekb',n:'Чайф',al:[],s:['Аргентина — Ямайка 5:0','Не спеши','Ой-йо','Время не ждёт'],rel:['nautilus','ddt','mashina'],hid:1},
-{id:'snipers',c:'spb',n:'Ночные снайперы',al:[['Детский лепет',1998],['Рубеж',1999],['Цунами',2001]],s:['31-я весна','Рубеж','Столица','Асфальт','Актриса'],rel:['zemfira','splin','ddt'],hid:1},
-{id:'aria',c:'msk',n:'Ария',al:[['Герой асфальта',1987],['Кровь за кровь',1991],['Генератор зла',1998]],s:['Беспечный ангел','Штиль','Потерянный рай','Улица роз','Возьми моё сердце'],rel:['alisa','kish','ddt'],hid:1},
-{id:'sektor',c:'vrn',n:'Сектор Газа',al:[['Колхозный панк',1991],['Газовая атака',1996]],s:['Туман','Лирика','Пора домой','Демобилизация','30 лет'],rel:['kish','grob','leningrad'],hid:1},
-{id:'billys',c:'spb',n:'Billy’s Band',al:[],s:['На его месте должен быть я','Зимний сон','Дорожная'],rel:['leningrad','tequila','aquarium'],hid:1},
-{id:'littlebig',c:'spb',n:'Little Big',al:[],s:['Skibidi','UNO'],rel:['leningrad','monetochka','shortparis'],hid:1},
-{id:'oxxxy',c:'spb',n:'Oxxxymiron',al:[['Вечный жид',2011],['Горгород',2015],['Красота и уродство',2021]],s:['Где нас нет','Город под подошвой'],rel:['monetochka','shortparis','grob'],hid:1},
-{id:'tv',c:'spb',n:'Телевизор',al:[],s:['Выйти из-под контроля','Твой папа — фашист'],rel:['alisa','kino','nol'],hid:1},
-{id:'nol',c:'spb',n:'Ноль',al:[],s:['Человек и кошка','Иду, курю'],rel:['tv','auktyon','chizh'],hid:1},
-{id:'sekret',c:'spb',n:'Секрет',al:[],s:['Привет','Именинница','Моя любовь на пятом этаже','Ленинградское время'],rel:['bravo','zoopark','mashina'],hid:1},
-{id:'tancy',c:'spb',n:'Танцы Минус',al:[],s:['Половинка','Город'],rel:['splin','zveri','uma'],hid:1},
-{id:'chizh',c:'spb',n:'Чиж & Co',al:[],s:['Фантом','Перекрёсток','О любви'],rel:['ddt','chaif','nol'],hid:1},
-{id:'bravo',c:'msk',n:'Браво',al:[],s:['Я — то, что надо','Этот город','Любите, девушки','Дорога в облака'],rel:['sekret','mashina','billys']},
-{id:'zvukimu',c:'msk',n:'Звуки Му',al:[['Простые вещи',1988]],s:['Серый голубь','Крым'],rel:['auktyon','grob','borzov'],hid:1},
-{id:'krem',c:'msk',n:'Крематорий',al:[],s:['Мусорный ветер','Катманду','Безобразная Эльза'],rel:['aquarium','mashina','voskr']},
-{id:'chkofe',c:'msk',n:'Чёрный кофе',al:[['Светлый металл',1987]],s:['Владимирская Русь'],rel:['aria','alisa','melnica'],hid:1},
-{id:'melnica',c:'msk',n:'Мельница',al:[['Дорога сна',2003],['Перевал',2005]],s:['Ночная кобыла','Дороги','Королевна'],rel:['kish','aquarium','chkofe']},
-{id:'krovostok',c:'msk',n:'Кровосток',al:[['Река надёжнее моста',2004],['Сквозное',2006]],s:['Биография','Сфинкс'],rel:['leningrad','oxxxy','dolphin'],hid:1},
-{id:'dolphin',c:'msk',n:'Дельфин',al:[],s:['Весна','Я буду жить'],rel:['mnogo','krovostok','ic3peak'],hid:1},
-{id:'ic3peak',c:'msk',n:'Ic3peak',al:[['До свидания',2020]],s:['Смерти больше нет','Сказка'],rel:['shortparis','elektro','molchat'],hid:1},
-{id:'visokos',c:'msk',n:'Високосный год',al:[],s:['Лучшая песня о любви','Тихий огонёк моей души'],rel:['splin','snipers','tancy'],hid:1},
-{id:'nogu',c:'msk',n:'Ногу свело!',al:[],s:['Хару мамбуру'],rel:['borzov','zhuki','mumiy'],hid:1},
-{id:'zhuki',c:'msk',n:'Жуки',al:[],s:['Батарейка'],rel:['nogu','leningrad','sektor'],hid:1},
-{id:'mnogo',c:'msk',n:'Многоточие',al:[],s:['В жизни так бывает'],rel:['kasta','dolphin','basta'],hid:1},
-{id:'borzov',c:'msk',n:'Найк Борзов',al:[],s:['Лошадка','Последняя песня','Верхом на звезде'],rel:['nogu','mumiy','zvukimu'],hid:1},
-{id:'mirazh',c:'msk',n:'Мираж',al:[],s:['Музыка нас связала'],rel:['maj','tehno','kombinacia'],hid:1},
-{id:'tehno',c:'msk',n:'Технология',al:[],s:['Нажми на кнопку','Странные танцы'],rel:['mirazh','kino','bravo'],hid:1},
-{id:'tatu',c:'msk',n:'t.A.T.u.',al:[['200 по встречной',2001]],s:['Я сошла с ума','Нас не догонят'],rel:['zemfira','monetochka','ic3peak']},
-{id:'voskr',c:'msk',n:'Воскресение',al:[],s:['Кто виноват'],rel:['mashina','krem','aquarium'],hid:1},
-{id:'smysl',c:'ekb',n:'Смысловые галлюцинации',al:[],s:['Вечно молодой','Звёзды 3000','Розовые очки'],rel:['agata','nautilus','splin']},
-{id:'chicherina',c:'ekb',n:'Чичерина',al:[],s:['Ту-лу-ла','Жара'],rel:['zemfira','smysl','snipers'],hid:1},
-{id:'lumen',c:'ufa',n:'Lumen',al:[],s:['Сид и Нэнси','Гореть','Государство'],rel:['kish','smysl','ddt']},
-{id:'kasta',c:'rnd',n:'Каста',al:[['Громче воды, выше травы',2002]],s:['Вокруг шум'],rel:['basta','mnogo','krovostok'],hid:1},
-{id:'basta',c:'rnd',n:'Баста',al:[],s:['Моя игра','Сансара','Выпускной (Медлячок)'],rel:['kasta','husky','oxxxy']},
-{id:'lyapis',c:'minsk',n:'Ляпис Трубецкой',al:[],s:['Капитал','Воины света','Евпатория','Ау'],rel:['leningrad','sektor','molchat']},
-{id:'molchat',c:'minsk',n:'Молчат Дома',al:[['С крыш наших домов',2017],['Этажи',2018],['Монумент',2020]],s:['Судно (Борис Рыжий)','Танцевать'],rel:['kino','elektro','ic3peak']},
-{id:'kalinov',c:'nsk',n:'Калинов мост',al:[],s:['Родная'],rel:['ddt','grob','yanka'],hid:1},
-{id:'yanka',c:'nsk',n:'Янка Дягилева',al:[],s:['Нюркина песня','Домой','От большого ума'],rel:['grob','kalinov','zemfira'],hid:1},
-{id:'uma',c:'nn',n:'Uma2rman',al:[],s:['Проститься','Ночной дозор'],rel:['tancy','zveri','bi2'],hid:1},
-{id:'maj',c:'orb',n:'Ласковый май',al:[],s:['Белые розы','Седая ночь','Розовый вечер'],rel:['mirazh','kombinacia','sektor'],hid:1},
-{id:'husky',c:'uu',n:'Хаски',al:[],s:['Пуля-дура','Черным-черно'],rel:['oxxxy','krovostok','grob'],hid:1},
-{id:'kombinacia',c:'sar',n:'Комбинация',al:[],s:['Бухгалтер','American Boy'],rel:['maj','mirazh','tehno'],hid:1}
+{id:'kino',c:'spb',n:'Кино',al:[['45',1982],['Начальник Камчатки',1984],['Группа крови',1988],['Звезда по имени Солнце',1989],['Чёрный альбом',1990]],s:['Группа крови','Звезда по имени Солнце','Кукушка','Перемен','Пачка сигарет','Восьмиклассница'],rel:['aquarium']},
+{id:'aquarium',c:'spb',n:'Аквариум',al:[['Треугольник',1981],['Радио Африка',1983],['День Серебра',1984],['Равноденствие',1987]],s:['Город золотой','Поезд в огне','Рок-н-ролл мёртв','Сестра','Капитан Воронин'],rel:['kino']}
 ];
-const GEO={spb:['Петербург',59.94,30.31],minsk:['Минск',53.9,27.56],msk:['Москва',55.76,37.62],vrn:['Воронеж',51.67,39.18],rnd:['Ростов-на-Дону',47.23,39.72],nn:['Нижний Новгород',56.33,44],sar:['Саратов',51.53,46.03],orb:['Оренбург',51.77,55.1],ufa:['Уфа',54.74,55.97],ekb:['Екатеринбург',56.84,60.6],omsk:['Омск',54.99,73.37],nsk:['Новосибирск',55.03,82.92],uu:['Улан-Удэ',51.83,107.58],vlad:['Владивосток',43.12,131.89]};
+const GEO={spb:['Петербург',59.94,30.31]};
 const KX=90*Math.cos(54*Math.PI/180),KY=90,PAD=420;
 const CITIES=Object.fromEntries(Object.entries(GEO).map(([k,[n,la,lo]])=>[k,[n,Math.round(PAD+(lo-27.56)*KX),Math.round(PAD+(60.5-la)*KY)]]));
 const WW=Math.round(PAD*2+(131.89-27.56)*KX),WH=Math.round(PAD*2+(60.5-43.12)*KY);
@@ -295,9 +227,9 @@ function grid(){
   fresh.clear();
   const n=st.sel.length,cities=new Set(st.sel.map(id=>by[id].c)).size;
   $('ring').style.setProperty('--p',n/A.length*100);$('ringv').innerHTML=`${n}<small>/${A.length}</small>`;$('scity').textContent=cities;
-  $('sneed').textContent=Math.max(0,3-n);$('sneedl').textContent=n>=3?'МОЖНО ДАЛЬШЕ':'ЕЩЁ НУЖНО';
+  $('sneed').textContent=Math.max(0,1-n);$('sneedl').textContent=n>=1?'МОЖНО ДАЛЬШЕ':'ЕЩЁ НУЖНО';
   $('fAll').textContent=st.shown.length;$('fSel').textContent=n;$('hcount').textContent=n;
-  $('cnt').textContent=n<3?`Выбери ещё ${3-n}`:`Выбрано: ${n}`;$('done').disabled=n<3;
+  $('cnt').textContent=n<1?'Выбери хотя бы одного':`Выбрано: ${n}`;$('done').disabled=n<1;
 }
 document.querySelector('.tools').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;filt=b.dataset.f;document.querySelectorAll('.tools .pill').forEach(p=>p.setAttribute('aria-pressed',p===b));grid()});
 $('segCities').addEventListener('click',()=>{if(st.sel.length){st.step='world';save();go()}});
@@ -324,53 +256,28 @@ $('grid').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(
 $('q').addEventListener('input',grid);
 $('done').addEventListener('click',()=>{st.step='world';save();go()});
 
-/* ---------- пространство: свет, ленты, расфокус ---------- */
-const rngOf=s=>{let k=[...String(s)].reduce((a,c)=>(a*31+c.charCodeAt(0))%2147483646,7)+1;return()=>(k=k*16807%2147483647)/2147483647};
-const D2=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
-const COL={teal:'31,111,115',deep:'14,58,64',orange:'242,139,75',coral:'232,80,58',pale:'255,210,161'};
+/* ---------- плёночное зерно ---------- */
 {const c=document.createElement('canvas');c.width=c.height=160;const g=c.getContext('2d'),d=g.createImageData(160,160);for(let i=0;i<d.data.length;i+=4){const v=Math.random()*255|0;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255}g.putImageData(d,0,0);document.documentElement.style.setProperty('--grain',`url(${c.toDataURL()})`)}
-function glow(g,x,y,r,rgb,a){const gr=g.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,`rgba(${rgb},${a})`);gr.addColorStop(.45,`rgba(${rgb},${a*.35})`);gr.addColorStop(1,`rgba(${rgb},0)`);g.fillStyle=gr;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
-const LAYERS=[['deep',5,.18,0,12],['teal',2.6,.24,-.5,8],['orange',1.3,.45,.3,4],['coral',.6,.6,-.2,2],['pale',.18,.85,.1,.7]];
-function ribbons(g,list,w,sc){const geo=list.map(([a,b,m,seed])=>{const r=rngOf(seed),L=D2(a,b)||1,nx=-(b[1]-a[1])/L,ny=(b[0]-a[0])/L,bend=(r()<.5?-1:1)*(L>1500?.05+r()*.05:.16+r()*.14)*L;
-    return {a,b,m,nx,ny,c1:[a[0]+(b[0]-a[0])*.3+nx*bend,a[1]+(b[1]-a[1])*.3+ny*bend],c2:[a[0]+(b[0]-a[0])*.7+nx*bend*.6,a[1]+(b[1]-a[1])*.7+ny*bend*.6]}});
-  const off=document.createElement('canvas');off.width=g.canvas.width;off.height=g.canvas.height;const o=off.getContext('2d'),bs=w*sc/12;
-  LAYERS.forEach(([c,wm,al,sh,bl],li)=>{o.setTransform(1,0,0,1,0,0);o.clearRect(0,0,off.width,off.height);o.setTransform(sc,0,0,sc,0,0);o.lineCap='round';o.globalCompositeOperation='lighter';let any=0;
-    for(const e of geq(geo,li)){any=1;const A=e.m?al:(li?.16:.12),rgb=COL[c];let st=`rgba(${rgb},${A})`;
-      if(e.m===1){st=o.createLinearGradient(e.a[0],e.a[1],e.b[0],e.b[1]);st.addColorStop(0,`rgba(${rgb},${A})`);st.addColorStop(.55,`rgba(${rgb},${A*.25})`);st.addColorStop(1,`rgba(${rgb},0)`)}
-      const k=e.m?sh*w*3:0;o.strokeStyle=st;o.lineWidth=w*(e.m?wm:li?.7:3);o.beginPath();o.moveTo(e.a[0],e.a[1]);o.bezierCurveTo(e.c1[0]+e.nx*k,e.c1[1]+e.ny*k,e.c2[0]+e.nx*k,e.c2[1]+e.ny*k,e.b[0],e.b[1]);o.stroke()}
-    if(!any)return;g.save();g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='lighter';if('filter' in g)g.filter=`blur(${(bl*bs).toFixed(1)}px)`;g.drawImage(off,0,0);g.restore()})}
-const geq=(geo,li)=>li>1?geo.filter(e=>e.m):geo;
 
 /* ---------- общая карта ---------- */
-const cam={x:0,y:0,k:.3},world=$('world'),camEl=$('cam'),WS=.35;
-world.style.width=WW+'px';world.style.height=WH+'px';$('wlight').style.cssText=`width:${WW}px;height:${WH}px`;
+const cam={x:0,y:0,k:.3},camEl=$('cam');
 const count=c=>st.sel.filter(id=>by[id].c===c);
-function paintWorld(){const cv=$('wlight'),g=cv.getContext('2d');cv.width=Math.round(WW*WS);cv.height=Math.round(WH*WS);g.setTransform(WS,0,0,WS,0,0);g.globalCompositeOperation='lighter';
-  const P=Object.entries(CITIES).map(([c,[n,x,y]])=>({c,p:[x,y],n:count(c).length}));
-  for(const q of P)glow(g,q.p[0],q.p[1],520,COL.teal,.09);
-  const E={},key=(a,b)=>[a.c,b.c].sort().join('-');
-  for(const q of P)P.filter(o=>o!==q).sort((a,b)=>D2(a.p,q.p)-D2(b.p,q.p)).slice(0,2).forEach(o=>E[key(q,o)]=[q,o]);
-  for(const id of st.sel)for(const r of by[id].rel){const a=P.find(q=>q.c===by[id].c),b=P.find(q=>q.c===by[r].c);if(!b.n)E[key(a,b)]=[a,b]}
-  ribbons(g,Object.entries(E).map(([k,[a,b]])=>{if(!a.n&&b.n)[a,b]=[b,a];return [a.p,b.p,a.n&&b.n?2:a.n?1:0,k]}),34,WS);
-  for(const q of P)if(q.n){const m=Math.min(q.n,8);glow(g,q.p[0],q.p[1],260+50*m,COL.coral,.22);glow(g,q.p[0],q.p[1],140+20*m,COL.orange,.45)}}
-function apply(){world.style.transform=`translate(${cam.x}px,${cam.y}px) scale(${cam.k})`;
-  const zf=Math.min(1.6,Math.max(.75,Math.sqrt(cam.k/.3))),boxes=[];
-  const items=[...$('cities').children].map(el=>{const c=el.dataset.c||el.dataset.off,n=count(c).length,x=CITIES[c][1]*cam.k+cam.x,y=CITIES[c][2]*cam.k+cam.y,o=(n?22+5*Math.min(n,8):14)*zf;
-    el.style.transform=`translate(${x}px,${y}px)`;el.style.setProperty('--o',o+'px');boxes.push([x-o/2,y-o/2,x+o/2,y+o/2]);return {el,n,x,y,o}});
+function apply(){const boxes=[];
+  const items=[...$('cities').children].map(el=>{const c=el.dataset.c||el.dataset.off,n=count(c).length,x=CITIES[c][1]*cam.k+cam.x,y=CITIES[c][2]*cam.k+cam.y,o=n?8:6,R=30;
+    el.style.transform=`translate(${x}px,${y}px)`;el.style.setProperty('--o',o+'px');el.style.setProperty('--R',R+'px');boxes.push([x-R/2,y-R/2,x+R/2,y+R/2]);return {el,n,x,y,o:R}});
   const hit=r=>boxes.some(b=>r[0]<b[2]&&r[2]>b[0]&&r[1]<b[3]&&r[3]>b[1]);
-  items.sort((a,b)=>b.n-a.n).forEach(({el,x,y,o})=>{const lab=el.lastElementChild,w=+lab.dataset.w,h=+lab.dataset.h,q=o/2+8;
-    const ok=[['pb',[x-w/2,y+q,x+w/2,y+q+h]],['pr',[x+q,y-h/2,x+q+w,y+h/2]],['pl',[x-q-w,y-h/2,x-q,y+h/2]],['pt',[x-w/2,y-q-h,x+w/2,y-q]]].find(([,r])=>!hit(r));
-    lab.className='lab '+(ok?ok[0]:'pb');el.classList.toggle('nolab',!ok);if(ok)boxes.push(ok[1])})}
+  items.sort((a,b)=>b.n-a.n).forEach(({el,x,y,o})=>{const lab=el.lastElementChild,w=+lab.dataset.w,h=+lab.dataset.h,q=o/2+9;
+    const ok=[['pr',[x+q,y-h/2,x+q+w,y+h/2]],['pl',[x-q-w,y-h/2,x-q,y+h/2]],['pb',[x-w/2,y+q,x+w/2,y+q+h]],['pt',[x-w/2,y-q-h,x+w/2,y-q]]].find(([,r])=>!hit(r));
+    lab.className='lab '+(ok?ok[0]:'pr');el.classList.toggle('nolab',!ok);if(ok)boxes.push(ok[1])})}
 function fit(){const vw=camEl.clientWidth,vh=camEl.clientHeight,xs=Object.values(CITIES).map(c=>c[1]),ys=Object.values(CITIES).map(c=>c[2]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
   cam.k=Math.min((vw-340)/(x1-x0),(vh-300)/(y1-y0),1.4);cam.x=(vw-(x1-x0)*cam.k)/2-x0*cam.k;cam.y=200+(vh-280-(y1-y0)*cam.k)/2-y0*cam.k;apply()}
 function zoomAt(px,py,f){const k=Math.min(2.6,Math.max(.12,cam.k*f));cam.x=px-(px-cam.x)*(k/cam.k);cam.y=py-(py-cam.y)*(k/cam.k);cam.k=k;apply()}
 function worldView(){
-  const all=st.sel.length;$('hcount').textContent=all;$('wstat').textContent=`${all} ${plural(all,'исполнитель','исполнителя','исполнителей')} в ${Object.keys(CITIES).filter(c=>count(c).length).length} городах`;
-  $('cities').innerHTML=Object.entries(CITIES).map(([c,[n]])=>{const ids=count(c);if(!ids.length)return `<div class="cityn off" data-off="${c}"><span class="orb"></span><span class="lab pb"><b>${n}</b></span></div>`;
-    const names=ids.slice(0,3).map(id=>by[id].n).join(', ')+(ids.length>3?` и ещё ${ids.length-3}`:'');
-    return `<button class="cityn" data-c="${c}" type="button"><span class="orb"></span><span class="lab pb"><b>${n}</b><small>${ids.length} · ${names}</small></span></button>`}).join('');
-  for(const lab of $('cities').querySelectorAll('.lab')){lab.dataset.w=lab.offsetWidth;lab.dataset.h=lab.offsetHeight}
-  paintWorld()}
+  const all=st.sel.length;$('hcount').textContent=all;const nc=Object.keys(CITIES).filter(c=>count(c).length).length;$('wstat').textContent=`${all} ${plural(all,'исполнитель','исполнителя','исполнителей')} в ${nc} ${plural(nc,'городе','городах','городах')}`;
+  $('cities').innerHTML=Object.entries(CITIES).map(([c,[n]])=>{const ids=count(c),tot=A.filter(a=>a.c===c).length,p=tot?Math.round(ids.length/tot*100):0;
+    if(!ids.length)return `<div class="cityn off" data-off="${c}"><span class="rg" style="--p:0"></span><span class="orb"></span><span class="lab pr"><b>${n}</b></span></div>`;
+    return `<button class="cityn" data-c="${c}" type="button" aria-label="${n}: ${ids.length} из ${tot} исполнителей"><span class="rg" style="--p:${p}"></span><span class="orb"></span><span class="lab pr"><b>${n}</b></span></button>`}).join('');
+  for(const lab of $('cities').querySelectorAll('.lab')){lab.dataset.w=lab.offsetWidth;lab.dataset.h=lab.offsetHeight}}
 {const ptr=new Map();let start=null,moved=0,pinch=null;
  camEl.addEventListener('pointerdown',e=>{if(e.target.closest('.zoom,.top'))return;camEl.setPointerCapture(e.pointerId);ptr.set(e.pointerId,[e.clientX,e.clientY]);moved=0;
    if(ptr.size===1){start=[e.clientX,e.clientY,cam.x,cam.y];camEl.classList.add('drag')}
@@ -391,22 +298,16 @@ $('more').onclick=()=>{st.step='pick';save();go()};
 /* ---------- страница города ---------- */
 let cur=null,pos={},nk=1,fogIds=[];
 const srcOf=(id,ids)=>ids.find(o=>by[o].rel.includes(id))||ids[0];
-function paintCity(ids){const el=$('cityv'),W=el.clientWidth,H=el.clientHeight,cv=$('clight'),g=cv.getContext('2d'),s=.5;cv.width=Math.round(W*s);cv.height=Math.round(H*s);g.setTransform(s,0,0,s,0,0);g.globalCompositeOperation='lighter';
-  for(const id of [...ids,...fogIds])glow(g,pos[id][0],pos[id][1],260,COL.teal,.08);
-  const E={};for(const a of ids)for(const b of by[a].rel){if(ids.includes(b))E[[a,b].sort().join('-')]=[a,b,2];else if(fogIds.includes(b))E[a+'>'+b]=[a,b,1]}
-  for(const id of fogIds){const o=srcOf(id,ids);if(!E[o+'>'+id]&&!E[[o,id].sort().join('-')])E[o+'>'+id]=[o,id,1]}
-  ribbons(g,Object.entries(E).map(([k,[a,b,m]])=>[pos[a],pos[b],m,k]),10,s);
-  for(const id of ids){const r=depth(id);glow(g,pos[id][0],pos[id][1],120+120*r,COL.coral,.18+.2*r);glow(g,pos[id][0],pos[id][1],60+50*r,COL.orange,.35+.3*r)}}
 function place(){const el=$('cityv'),W=el.clientWidth,H=el.clientHeight,ids=count(st.city),narrow=W<700;
   fogIds=[...new Set(ids.flatMap(id=>by[id].rel))].filter(r=>by[r].c===st.city&&!st.sel.includes(r)).slice(0,8);const n=ids.length+fogIds.length;
   const cxp=W/2-(cur&&!narrow?190:0),cyp=narrow&&cur?H*.3:H/2+40,s=Math.min(W/900,H/700,1.25);
   const R=108*s*Math.sqrt(Math.max(n-.6,.4)),ax=(narrow||!cur?W:W-380)/2-80,ay=narrow&&cur?H*.25:H/2-170,k=n>1?Math.min(1,ax/(R*1.25),ay/R):1;nk=Math.max(.5,k);
   pos={};ids.forEach((id,i)=>{const a=i*2.39996+.9,rr=n===1?0:108*Math.sqrt(i+.4)*s*k;pos[id]=[cxp+Math.cos(a)*rr*1.25,cyp+Math.sin(a)*rr]});
   const sib={},D=185*s*Math.max(k,.6),OFF=[0,.8,-.8,1.6,-1.6,2.4,-2.4,3.1];fogIds.forEach((id,i)=>{const o=srcOf(id,ids),p=pos[o],j=sib[o]=(sib[o]||0)+1,a=ids.length===1?i*6.283/fogIds.length:Math.atan2(p[1]-cyp,p[0]-cxp)+OFF[j-1];pos[id]=[p[0]+Math.cos(a)*D*1.2,p[1]+Math.sin(a)*D]});
-  paintCity(ids)}
+}
 function nodes(){const ids=count(st.city);
-  $('field').innerHTML=fogIds.map(id=>`<button class="node fogged" data-id="${id}" style="left:${pos[id][0]}px;top:${pos[id][1]}px;--sz:${70*nk}px" aria-label="Открыть: ${by[id].n}"><span class="fo"></span><b>${by[id].n}</b><small>не в фокусе · открыть</small></button>`).join('')+ids.map(id=>{const a=by[id],p=pos[id],r=depth(id),d=st.dep[id]||{a:[],s:[]};
-    return `<button class="node${cur===id?' sel':''}" data-id="${id}" style="left:${p[0]}px;top:${p[1]}px;--r:${r};--sz:${(80+30*r)*nk}px;--okk:${r>0?1:0}"><span class="ph"><em>${mono(a.n)}</em>${OK}</span><b>${a.n}</b><small${(st.boost||{})[id]?' class="beacon"':''}>${d.a.length||d.s.length?`${d.a.length} альб. · ${d.s.length} песен`:(st.boost||{})[id]?'маяк из Spotify':'отметь альбомы и песни'}</small></button>`}).join('');
+  $('field').innerHTML=fogIds.map(id=>`<button class="node fogged" data-id="${id}" style="left:${pos[id][0]}px;top:${pos[id][1]}px;--sz:8px" aria-label="Открыть: ${by[id].n}"><span class="dot"></span><b>${by[id].n}</b><small>не в фокусе · открыть</small></button>`).join('')+ids.map(id=>{const a=by[id],p=pos[id],r=depth(id),d=st.dep[id]||{a:[],s:[]};
+    return `<button class="node${cur===id?' sel':''}" data-id="${id}" style="left:${p[0]}px;top:${p[1]}px;--r:${r};--sz:${12+8*r}px"><span class="dot"></span><b>${a.n}</b><small${(st.boost||{})[id]?' class="beacon"':''}>${d.a.length||d.s.length?`${d.a.length} альб. · ${d.s.length} песен`:(st.boost||{})[id]?'маяк из Spotify':'отметь альбомы и песни'}</small></button>`}).join('');
   $('field').classList.toggle('dense',nk<.8);
   $('cstat').textContent=`${ids.length} ${plural(ids.length,'исполнитель','исполнителя','исполнителей')}`}
 function cityView(){$('cname').textContent=CITIES[st.city][0];cur=null;$('side').classList.remove('on');place();nodes()}
@@ -419,7 +320,7 @@ function side(){const a=by[cur],d=st.dep[cur]||(st.dep[cur]={a:[],s:[]});
   <h3>АЛЬБОМЫ</h3>${a.al.length?`<div class="albums">${a.al.map(([t,y],i)=>`<button class="alb${d.a.includes(i)?' on':''}" data-a="${i}" aria-pressed="${d.a.includes(i)}"><span class="cv"><i>${t}</i>${OK}</span><b>${t}</b><span>${y}</span></button>`).join('')}</div>`:'<p class="empty">Альбомы для этого исполнителя ещё не добавлены.</p>'}
   <h3>ПЕСНИ</h3><ul class="songs">${a.s.map((s,i)=>`<li><button class="song${d.s.includes(i)?' on':''}" data-s="${i}" aria-pressed="${d.s.includes(i)}">${s}</button></li>`).join('')}</ul>
   <p style="margin-top:18px"><a href="https://music.yandex.ru/search?text=${encodeURIComponent(a.n)}" target="_blank" rel="noopener">${a.n} в Яндекс Музыке →</a></p>
-  <p class="note">Прототип. Круги — место для фото исполнителей. Альбомы и песни — несколько самых известных, черновик.</p>`;
+  <p class="note">Прототип. Альбомы и песни — несколько самых известных, черновик.</p>`;
   $('x').onclick=closeSide}
 $('side').addEventListener('click',e=>{const al=e.target.closest('[data-a]'),so=e.target.closest('[data-s]');if(!al&&!so)return;
   const d=st.dep[cur],k=al?'a':'s',i=+(al||so).dataset[al?'a':'s'];if(d[k].includes(i))d[k].splice(d[k].indexOf(i),1);else d[k].push(i);save();place();nodes();side()});
@@ -437,7 +338,7 @@ function go(){if(st.step==='city'&&!count(st.city||'').length)st.step='world';if
 
 /* ---------- Spotify (PKCE, без библиотек) ---------- */
 const CLIENT_ID='1e3724691b50401e92a70e740cdd1707',REDIRECT=location.origin+location.pathname,SCOPES='user-top-read user-library-read user-follow-read playlist-read-private';
-const LAT={kino:['kino'],aquarium:['aquarium'],ddt:['ddt'],alisa:['alisa'],nautilus:['nautilus pompilius'],splin:['splean','splin'],kish:['korol i shut'],leningrad:['leningrad'],zemfira:['zemfira'],mumiy:['mumiy troll'],agata:['agata kristi'],bi2:['bi 2'],mashina:['mashina vremeni'],grob:['grazhdanskaya oborona'],zveri:['zveri'],animal:['animal jazz'],monetochka:['monetochka'],zoopark:['zoopark'],piknik:['piknik'],elektro:['elektroforez'],auktyon:['auktyon'],chaif:['chaif'],snipers:['nochnye snaipery'],aria:['aria'],sektor:['sektor gaza'],billys:['billy s band'],tv:['televizor'],nol:['nol'],sekret:['sekret'],tancy:['tancy minus'],chizh:['chizh co'],bravo:['bravo'],zvukimu:['zvuki mu'],krem:['krematorij','krematoriy'],melnica:['melnitsa'],krovostok:['krovostok'],dolphin:['dolphin'],visokos:['visokosnyy god'],nogu:['nogu svelo'],zhuki:['zhuki'],mnogo:['mnogotochie'],borzov:['naik borzov'],mirazh:['mirage','mirazh'],tehno:['tekhnologiya'],tatu:['tatu','тату'],voskr:['voskresenie'],smysl:['smyslovye gallyutsinatsii'],chicherina:['chicherina'],kasta:['kasta'],basta:['basta'],lyapis:['lyapis trubetskoy'],molchat:['molchat doma'],kalinov:['kalinov most'],yanka:['yanka'],maj:['laskovyy may','laskovy may'],husky:['husky'],kombinacia:['kombinatsiya']};
+const LAT={kino:['kino'],aquarium:['aquarium']};
 const norm=t=>String(t||'').toLowerCase().replace(/ё/g,'е').replace(/[^a-zа-я0-9]+/g,' ').trim();
 const NAME={};for(const a of A)for(const n of [a.n,...(LAT[a.id]||[])])NAME[norm(n)]=a.id;
 const match=n=>NAME[norm(n)];
