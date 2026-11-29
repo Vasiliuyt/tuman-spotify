@@ -130,23 +130,22 @@ button{font:inherit;color:inherit}
 .page .ghost{border-color:#1f2c30;background:rgba(16,24,26,.9)}
 .meta{color:#9fb3b5;font-size:15px;margin:8px 0 0}
 .page h3{margin:48px 0 14px;font-size:12px;font-weight:600;letter-spacing:.16em;color:#6f8a8c}
-.track{position:relative}
-.vrow{all:unset;box-sizing:border-box;position:absolute;left:0;right:0;height:40px;transform:translateY(-50%);display:grid;grid-template-columns:56px 44px minmax(0,1fr);align-items:center;cursor:pointer;border-radius:12px}
-.vrow:hover{background:rgba(255,255,255,.03)}
-.vy{font-size:13px;letter-spacing:.06em;color:#6f8a8c}
-.vp{position:relative;width:44px;height:40px}
-.vp .rg{left:calc(50% - var(--R)/2);top:calc(50% - var(--R)/2)}
-.vp .orb{position:absolute;left:calc(50% - var(--o)/2);top:calc(50% - var(--o)/2);width:var(--o);height:var(--o);border-radius:50%;background:#fff;box-shadow:0 0 10px rgba(255,255,255,.35);transition:transform .2s}
-.vrow:hover .orb{transform:scale(1.4)}
-.vt{display:flex;align-items:baseline;gap:12px;min-width:0;padding-left:6px;transition:filter .3s,opacity .3s}
-.vt b{font-weight:600;font-size:16px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.vt small{font-size:12px;color:#9fb3b5;white-space:nowrap}
-.vrow.fogged .orb{background:rgba(255,255,255,.45);box-shadow:none;filter:blur(1.2px)}
-.vrow.fogged .rg{opacity:.5}
-.vrow.fogged .vt{filter:blur(.7px);opacity:.6}
-.vrow.fogged:hover .vt,.vrow.fogged:focus-visible .vt{filter:none;opacity:1}
-.vrow.fogged:hover .orb,.vrow.fogged:focus-visible .orb{filter:none}
-.vrow:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:28px 18px}
+.tile{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:10px;min-width:0}
+.cov{position:relative;display:block;aspect-ratio:1;border-radius:10px;background:#13201f;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);transition:filter .4s,opacity .4s,transform .2s,background .4s}
+.cov .ty{position:absolute;left:14px;bottom:12px;font:600 20px/1 Unbounded,Onest,sans-serif;letter-spacing:.02em;color:rgba(255,255,255,.35)}
+.cov .rgw{position:absolute;right:26px;top:26px;width:0;height:0}
+.tile:hover .cov{transform:translateY(-3px)}
+.tile b{font-weight:600;font-size:15px;line-height:1.3;color:#fff}
+.tile small{display:block;margin-top:2px;font-size:12px;color:#9fb3b5}
+.tile.fogged .cov{filter:blur(2.5px);opacity:.65}
+.tile.fogged .tt{filter:blur(.7px);opacity:.6;transition:filter .3s,opacity .3s}
+.tile.fogged:hover .cov,.tile.fogged:focus-visible .cov{filter:none;opacity:1}
+.tile.fogged:hover .tt,.tile.fogged:focus-visible .tt{filter:none;opacity:1}
+.tile.on .cov{background:#eef1f0}
+.tile.on .cov .ty{color:#0b0f11}
+.tile.on .rgw{display:none}
+.tile:focus-visible{outline:2px solid #fff;outline-offset:4px;border-radius:12px}
 .card{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 20px;margin:24px 0 0;font-size:14px}
 .card dt{color:#6f8a8c}.card dd{margin:0;color:#e8eeee}
 .sdots{display:flex;gap:8px;margin-top:28px}
@@ -159,14 +158,16 @@ button{font:inherit;color:inherit}
 .song::before{content:"";width:18px;height:18px;border-radius:50%;border:1.5px solid #3a4f52;flex:none;box-sizing:border-box}
 .song.on{color:#fff}.song.on::before{background:#fff;border-color:#fff}
 .alw{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:56px;align-items:start;margin-top:32px}
-.disc2{display:block;width:100%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#0b0f11 0 8%,#2a4b4f 8.5% 12%,#1a2e31 12.5% 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);transition:filter .6s}
-.disc2.on{background:radial-gradient(circle,#0b0f11 0 8%,#fff 8.5% 11%,#1d3337 11.5% 100%);box-shadow:inset 0 0 0 2px #fff}
+.disc2{position:relative;display:block;width:100%;aspect-ratio:1;border-radius:14px;background:#13201f;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);transition:filter .6s,background .6s}
+.disc2 .ty{position:absolute;left:22px;bottom:18px;font:600 34px/1 Unbounded,Onest,sans-serif;color:rgba(255,255,255,.35);transition:color .6s}
+.disc2.on{background:#eef1f0}
+.disc2.on .ty{color:#0b0f11}
 .step-n{font-size:12px;letter-spacing:.16em;color:#6f8a8c;margin:28px 0 8px}
 .step{font-size:18px;line-height:1.6;color:#e8eeee;margin:0 0 14px;max-width:560px}
 .btn2{margin-top:18px;min-height:46px;padding:0 24px;border-radius:23px;border:1px solid #fff;background:transparent;color:#fff;font-weight:600;font-size:15px;cursor:pointer}
 .btn2:hover{background:#fff;color:#0b0f11}
 .page .empty{color:#9fb3b5;margin-top:28px}
-@media(max-width:760px){.alw{grid-template-columns:1fr;gap:28px}.alw .cover{max-width:220px}}
+@media(max-width:760px){.alw{grid-template-columns:1fr;gap:28px}.alw .cover{max-width:220px}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){.page::after{animation:none}}
 @media(max-width:760px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 12px}.ph em{font-size:22px}.stats>div{min-height:120px}.ring{width:70px;height:70px}.logo{font-size:20px}}
 @media(prefers-reduced-motion:reduce){.view.on,.art.new{animation:none}.art{transition:none}.cam::after,.cityv::after{animation:none}}
@@ -214,7 +215,7 @@ button{font:inherit;color:inherit}
   <div class="page"><div class="in">
     <button class="ghost" id="aback" type="button">← Город</button>
     <h1 id="aname"></h1><p class="meta" id="ameta"></p>
-    <h3>АЛЬБОМЫ</h3><div class="track" id="atrack"></div>
+    <h3>АЛЬБОМЫ</h3><div class="tiles" id="atrack"></div>
     <h3>ПЕСНИ</h3><ul class="songs" id="asongs"></ul>
   </div></div>
 </section>
@@ -378,16 +379,14 @@ $('axis').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(
   if(!st.sel.includes(id)){st.sel.push(id);if(!st.shown.includes(id))st.shown.push(id)}st.art=id;st.step='artist';save();go()});
 $('back').onclick=()=>{st.step='world';save();go()};
 
-/* ---------- артист: вертикальная ось альбомов ---------- */
+/* ---------- артист: сетка альбомов ---------- */
 const written=al=>(al.story||[]).map((t,k)=>[k,t]).filter(([,t])=>t&&t.trim());
-function artistView(){const a=by[st.art],d=dep(a.id),ys=a.al.map(x=>x.y),y0=Math.min(...ys),y1=Math.max(...ys),PX=26;
+function artistView(){const a=by[st.art],d=dep(a.id),ys=a.al.map(x=>x.y),y0=Math.min(...ys),y1=Math.max(...ys);
   $('aback').textContent='← '+CITIES[a.c][0];$('aname').textContent=a.n;
   $('ameta').textContent=`${a.g} · ${CITIES[a.c][0]} · ${y0}–${y1} · изучено ${d.a.length} из ${a.al.length} ${plural(a.al.length,'альбома','альбомов','альбомов')}`;
-  let prev=-99,h='';
-  a.al.forEach((al,i)=>{const on=d.a.includes(i),w=written(al),rd=st.read[a.id+':'+i]||0,p=on?100:w.length?Math.round(rd/w.length*100):0,top=Math.max(24+(al.y-y0)*PX,prev+46);prev=top;
+  $('atrack').innerHTML=a.al.map((al,i)=>{const on=d.a.includes(i),w=written(al),rd=st.read[a.id+':'+i]||0,p=on?100:w.length?Math.round(rd/w.length*100):0;
     const sub=on?'изучен':w.length?(rd?`прочитано ${rd} из ${w.length}`:`${w.length} ${plural(w.length,'шаг','шага','шагов')} истории`):'история не написана';
-    h+=`<button class="vrow${on?'':' fogged'}" data-al="${i}" type="button" style="top:${top}px"><span class="vy">${al.y}</span><span class="vp" style="--R:26px;--o:${on?9:7}px"><span class="rg" style="--p:${p}"></span><span class="orb"></span></span><span class="vt"><b>${al.t}</b><small>${sub}</small></span></button>`});
-  $('atrack').style.height=(prev+40)+'px';$('atrack').innerHTML=h;
+    return `<button class="tile${on?' on':' fogged'}" data-al="${i}" type="button"><span class="cov"><span class="ty">${al.y}</span><span class="rgw"><span class="rg" style="--R:22px;--p:${p}"></span></span></span><span class="tt"><b>${al.t}</b><small>${sub}</small></span></button>`}).join('');
   $('asongs').innerHTML=a.s.map((s,i)=>`<li><button class="song${d.s.includes(i)?' on':''}" data-s="${i}" type="button" aria-pressed="${d.s.includes(i)}">${s}</button></li>`).join('')}
 $('atrack').addEventListener('click',e=>{const b=e.target.closest('[data-al]');if(!b)return;st.alb=+b.dataset.al;st.step='album';save();go()});
 $('asongs').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;const d=dep(st.art),i=+b.dataset.s;if(d.s.includes(i))d.s.splice(d.s.indexOf(i),1);else d.s.push(i);save();artistView()});
@@ -396,7 +395,7 @@ $('aback').onclick=()=>{st.city=by[st.art].c;st.step='city';save();go()};
 /* ---------- альбом: карточка, история по шагам, проявление из тумана ---------- */
 function albumView(){const a=by[st.art],i=st.alb,al=a.al[i],d=dep(a.id),key=a.id+':'+i,on=d.a.includes(i),w=written(al),rd=Math.min(st.read[key]||0,w.length),p=on?1:w.length?rd/w.length:0;
   $('lback').textContent='← '+a.n;$('lmeta').textContent=`${a.n} · ${al.y}`;$('lname').textContent=al.t;
-  const disc=$('ldisc');disc.style.filter=`blur(${((1-p)*14).toFixed(1)}px)`;disc.classList.toggle('on',on);
+  const disc=$('ldisc');disc.innerHTML=`<span class="ty">${al.y}</span>`;disc.style.filter=`blur(${((1-p)*14).toFixed(1)}px)`;disc.classList.toggle('on',on);
   const card=[['Состав',al.lineup],['Где записан',al.place],['Начни с песни',al.start]].filter(([,v])=>v&&v.trim());
   const dots=`<div class="sdots">${STEPS.map((s,k)=>{const wi=w.findIndex(([j])=>j===k);return `<span class="${wi<0?'none':on||wi<rd?'done':wi===rd?'now':''}" title="${s}"></span>`}).join('')}</div>`;
   $('lstory').innerHTML=(card.length?`<dl class="card">${card.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>`:'')+
