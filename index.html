@@ -83,10 +83,11 @@ async function init() {
   document.getElementById('hdr').style.display = 'flex';
   const h = { headers: { Authorization: 'Bearer ' + tok } };
   const api = atob('aHR0cHM6Ly9hcGkuc3BvdGlmeS5jb20vdjEvbWU=');
+    const get = url => fetch(url, h).then(r => r.ok ? r.json() : {}).catch(() => ({}));
   const [t1, t2, tr] = await Promise.all([
-    fetch(api + '/top/artists?limit=50&time_range=long_term', h).then(r => r.json()),
-    fetch(api + '/top/artists?limit=50&time_range=medium_term', h).then(r => r.json()),
-    fetch(api + '/tracks?limit=50', h).then(r => r.json())
+    get(api + '/top/artists?limit=50&time_range=long_term'),
+    get(api + '/top/artists?limit=50&time_range=medium_term'),
+    get(api + '/tracks?limit=50')
   ]);
   const u = {};
   (t1.items || []).forEach((a, i) => { const k = a.name.toLowerCase().trim(); u[k] = (u[k] || 0) + (50 - i); });
