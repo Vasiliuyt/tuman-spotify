@@ -1,3 +1,44 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Туман • Spotify</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif}
+body{background:#0d0e12;color:#fff;overflow:hidden;height:100vh}
+#login{position:fixed;inset:0;background:#0d0e12;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:99;padding:20px;text-align:center}
+input{width:100%;max-width:380px;padding:12px;border-radius:10px;border:1px solid #333;background:#161922;color:#fff;margin:16px 0}
+button{background:#1db954;color:#000;font-weight:700;border:none;padding:14px 28px;border-radius:99px;font-size:16px;cursor:pointer}
+.ghost{background:#222633;color:#fff;padding:8px 16px;font-size:13px}
+header{position:fixed;top:0;left:0;right:0;padding:20px;display:flex;justify-content:space-between;z-index:10}
+#map{position:relative;width:100%;height:100%}
+.city{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;cursor:pointer}
+.glow{position:absolute;border-radius:50%;pointer-events:none;z-index:-1;background:radial-gradient(circle,rgba(255,255,255,.18) 0%,transparent 70%)}
+.dot{border-radius:50%;background:#1e222d;border:1.5px solid #555;display:flex;align-items:center;justify-content:center;font-weight:700}
+.unlocked .dot{background:#282e3d;border-color:#fff;box-shadow:0 0 20px rgba(255,255,255,.2)}
+.locked{opacity:.35}
+#modal{position:fixed;inset:0;background:rgba(10,11,15,.95);display:none;flex-direction:column;padding:24px;z-index:50;overflow-y:auto}
+.grid{display:flex;flex-wrap:wrap;gap:28px;justify-content:center;align-items:center;flex:1}
+.card{display:flex;flex-direction:column;align-items:center;text-align:center}
+.ava{border-radius:50%;background:#1f2430;border:2px solid #444;display:flex;align-items:center;justify-content:center;font-weight:700;overflow:hidden}
+.ava img{width:100%;height:100%;object-fit:cover}
+</style>
+</head>
+<body>
+<div id="login">
+  <h1>Туман • Карта музыки</h1>
+  <input id="cid" value="1e3724691b50401e92a70e740cdd1707">
+  <button id="btn">Войти через Spotify</button>
+</div>
+<header id="hdr" style="display:none">
+  <div><h2>Моя карта</h2><div id="st" style="color:#888;font-size:13px">Загрузка...</div></div>
+  <button class="ghost" onclick="localStorage.removeItem('sp_t');location.reload()">Выйти</button>
+</header>
+<div id="map"></div>
+<div id="modal">
+  <div><button class="ghost" onclick="document.getElementById('modal').style.display='none'">← Назад</button><h2 id="mtitle" style="margin-top:12px"></h2></div>
+  <div class="grid" id="mgrid"></div>
+</div>
 <script>
 const uri = location.origin + location.pathname;
 const DB = [
@@ -98,3 +139,5 @@ function draw(u) {
 }
 start();
 </script>
+</body>
+</html>
