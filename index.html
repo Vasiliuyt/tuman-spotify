@@ -380,7 +380,7 @@ function go(){if(st.step==='city'&&!count(st.city||'').length)st.step='world';if
   if(st.step==='city')cityView()}
 
 /* ---------- Spotify (PKCE, без библиотек) ---------- */
-const CLIENT_ID='1e3724691b50401e92a70e740cdd1707',REDIRECT=location.origin+location.pathname,SCOPES='user-top-read user-library-read';
+const CLIENT_ID='1e3724691b50401e92a70e740cdd1707',REDIRECT=location.origin+location.pathname,SCOPES='user-top-read user-library-read user-follow-read playlist-read-private';
 const LAT={kino:['kino'],aquarium:['aquarium'],ddt:['ddt'],alisa:['alisa'],nautilus:['nautilus pompilius'],splin:['splean','splin'],kish:['korol i shut'],leningrad:['leningrad'],zemfira:['zemfira'],mumiy:['mumiy troll'],agata:['agata kristi'],bi2:['bi 2'],mashina:['mashina vremeni'],grob:['grazhdanskaya oborona'],zveri:['zveri'],animal:['animal jazz'],monetochka:['monetochka'],zoopark:['zoopark'],piknik:['piknik'],elektro:['elektroforez'],auktyon:['auktyon'],chaif:['chaif'],snipers:['nochnye snaipery'],aria:['aria'],sektor:['sektor gaza'],billys:['billy s band'],tv:['televizor'],nol:['nol'],sekret:['sekret'],tancy:['tancy minus'],chizh:['chizh co'],bravo:['bravo'],zvukimu:['zvuki mu'],krem:['krematorij','krematoriy'],melnica:['melnitsa'],krovostok:['krovostok'],dolphin:['dolphin'],visokos:['visokosnyy god'],nogu:['nogu svelo'],zhuki:['zhuki'],mnogo:['mnogotochie'],borzov:['naik borzov'],mirazh:['mirage','mirazh'],tehno:['tekhnologiya'],tatu:['tatu','тату'],voskr:['voskresenie'],smysl:['smyslovye gallyutsinatsii'],chicherina:['chicherina'],kasta:['kasta'],basta:['basta'],lyapis:['lyapis trubetskoy'],molchat:['molchat doma'],kalinov:['kalinov most'],yanka:['yanka'],maj:['laskovyy may','laskovy may'],husky:['husky'],kombinacia:['kombinatsiya']};
 const norm=t=>String(t||'').toLowerCase().replace(/ё/g,'е').replace(/[^a-zа-я0-9]+/g,' ').trim();
 const NAME={};for(const a of A)for(const n of [a.n,...(LAT[a.id]||[])])NAME[norm(n)]=a.id;
@@ -405,13 +405,19 @@ async function handleRedirect(){
     body:new URLSearchParams({client_id:CLIENT_ID,grant_type:'authorization_code',code,redirect_uri:REDIRECT,code_verifier:ver})}).then(r=>r.json()).catch(()=>({}));
   if(!tok.access_token){msg('Не удалось войти через Spotify. Попробуй ещё раз или выбери группы вручную.');return}
   const api=u=>fetch('https://api.spotify.com/v1'+u,{headers:{Authorization:'Bearer '+tok.access_token}}).then(r=>r.ok?r.json():{}).catch(()=>({}));
-  const [lt,mt,tr]=await Promise.all([api('/me/top/artists?time_range=long_term&limit=50'),api('/me/top/artists?time_range=medium_term&limit=50'),api('/me/tracks?limit=50')]);
-  importSpotify(lt.items||[],mt.items||[],tr.items||[]);
+    const all=async(u,pick)=>{let out=[],n=u;while(n){const b=pick(await api(n))||{};out=out.concat(b.items||[]);n=b.next?b.next.replace('https://api.spotify.com/v1',''):null}return out};
+  const [lt,mt,first,pl]=await Promise.all([api('/me/top/artists?time_range=long_term&limit=50'),api('/me/top/artists?time_range=medium_term&limit=50'),api('/me/tracks?limit=50'),all('/me/playlists?limit=50',r=>r)]);
+  let tr=first.items||[];const total=Math.min(first.total||0,10000);
+  for(let o=50;o<total;o+=500){msg(`Загружаем лайки: ${o} из ${total}…`);const part=await Promise.all(Array.from({length:Math.min(10,Math.ceil((total-o)/50))},(_,j)=>api(`/me/tracks?limit=50&offset=${o+j*50}`)));for(const p of part)tr=tr.concat(p.items||[])}
+  const fol=await all('/me/following?type=artist&limit=50',r=>r.artists);
+  importSpotify(lt.items||[],mt.items||[],tr,fol,pl);
 }
-function importSpotify(lt,mt,tr){
+function importSpotify(lt,mt,tr,fol=[],pl=[]){
   const score={},add=(id,v)=>{score[id]=(score[id]||0)+v};
   lt.forEach((a,i)=>{const id=match(a.name);if(id)add(id,1-i/50)});
   mt.forEach((a,i)=>{const id=match(a.name);if(id)add(id,.8*(1-i/50))});
+  fol.forEach(a=>{const id=match(a&&a.name);if(id)add(id,.5)});
+  pl.forEach(p=>{const id=match(p&&p.name);if(id)add(id,.5)});
   tr.forEach(it=>{const t=it&&it.track;if(!t)return;for(const ar of t.artists||[]){const id=match(ar.name);if(!id)continue;add(id,.15);
     const si=by[id].s.findIndex(x=>norm(x)===norm(t.name));if(si>=0){const d=st.dep[id]||(st.dep[id]={a:[],s:[]});if(!d.s.includes(si))d.s.push(si)}}});
   const ids=Object.keys(score).sort((a,b)=>score[b]-score[a]);
