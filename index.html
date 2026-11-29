@@ -153,10 +153,9 @@ button{font:inherit;color:inherit}
 .sdots .done{background:#fff;border-color:#fff}
 .sdots .now{border-color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.15)}
 .sdots .none{border-color:rgba(255,255,255,.15)}
-.songs{list-style:none;margin:0;padding:0;max-width:520px}
-.song{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:flex;align-items:center;gap:12px;min-height:48px;border-bottom:1px solid #1a2427;color:#7f9294;font-weight:500}
-.song::before{content:"";width:18px;height:18px;border-radius:50%;border:1.5px solid #3a4f52;flex:none;box-sizing:border-box}
-.song.on{color:#fff}.song.on::before{background:#fff;border-color:#fff}
+.trk{list-style:none;margin:0;padding:0;max-width:560px;counter-reset:t}
+.trk li{counter-increment:t;display:flex;gap:14px;align-items:baseline;padding:10px 0;border-bottom:1px solid #1a2427;color:#e8eeee;font-size:15px}
+.trk li::before{content:counter(t,decimal-leading-zero);font-size:12px;color:#6f8a8c;letter-spacing:.06em;flex:none;width:22px}
 .alw{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:56px;align-items:start;margin-top:32px}
 .disc2{position:relative;display:block;width:100%;aspect-ratio:1;border-radius:14px;background:#13201f;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);transition:filter .6s,background .6s}
 .disc2 .ty{position:absolute;left:22px;bottom:18px;font:600 34px/1 Unbounded,Onest,sans-serif;color:rgba(255,255,255,.35);transition:color .6s}
@@ -216,7 +215,6 @@ button{font:inherit;color:inherit}
     <button class="ghost" id="aback" type="button">← Город</button>
     <h1 id="aname"></h1><p class="meta" id="ameta"></p>
     <h3>АЛЬБОМЫ</h3><div class="tiles" id="atrack"></div>
-    <h3>ПЕСНИ</h3><ul class="songs" id="asongs"></ul>
   </div></div>
 </section>
 
@@ -233,40 +231,39 @@ button{font:inherit;color:inherit}
 // g — жанр. al — альбомы. У каждого альбома:
 //   t — название, y — год,
 //   story — 6 шагов истории по шаблону: ['Где мы','Замысел','Запись','Звук','Выход','След'] (пустые '' — шаг ещё не написан),
-//   lineup — состав, place — где записан, start — с какой песни начать.
+//   lineup — состав, place — где записан, start — с какой песни начать,
+//   tr — треклист по порядку: ['Песня 1','Песня 2', ...] (пустой [] — не показывается).
 const STEPS=['Где мы','Замысел','Запись','Звук','Выход','След'];
 const A=[
 {id:'kino',c:'spb',n:'Кино',g:'Новая волна',rel:['aquarium','splin'],al:[
-  {t:'45',y:1982,story:['','','','','',''],lineup:'',place:'',start:''},
-  {t:'Начальник Камчатки',y:1984,story:['','','','','',''],lineup:'',place:'',start:''},
-  {t:'Группа крови',y:1988,story:['','','','','',''],lineup:'',place:'',start:''},
-  {t:'Звезда по имени Солнце',y:1989,story:['','','','','',''],lineup:'',place:'',start:''},
-  {t:'Чёрный альбом',y:1990,story:['','','','','',''],lineup:'',place:'',start:''}],
- s:['Группа крови','Звезда по имени Солнце','Кукушка','Перемен','Пачка сигарет','Восьмиклассница']},
+  {t:'45',y:1982,story:['','','','','',''],lineup:'',place:'',start:'',tr:[]},
+  {t:'Начальник Камчатки',y:1984,story:['','','','','',''],lineup:'',place:'',start:'',tr:[]},
+  {t:'Группа крови',y:1988,story:['','','','','',''],lineup:'',place:'',start:'',tr:[]},
+  {t:'Звезда по имени Солнце',y:1989,story:['','','','','',''],lineup:'',place:'',start:'',tr:[]},
+  {t:'Чёрный альбом',y:1990,story:['','','','','',''],lineup:'',place:'',start:'',tr:[]}]},
 {id:'aquarium',c:'spb',n:'Аквариум',g:'Рок',rel:['kino','splin'],al:[
-  {t:'Треугольник',y:1981,story:['','','','','',''],lineup:'',place:'',start:''},
-  {t:'Радио Африка',y:1983,story:['','','','','',''],lineup:'',place:'',start:''},
-  {t:'День Серебра',y:1984,story:['','','','','',''],lineup:'',place:'',start:''},
-  {t:'Равноденствие',y:1987,story:['','','','','',''],lineup:'',place:'',start:''}],
- s:['Город золотой','Поезд в огне','Рок-н-ролл мёртв','Сестра','Капитан Воронин']},
+  {t:'Треугольник',y:1981,story:['','','','','',''],lineup:'',place:'',start:'',tr:[]},
+  {t:'Радио Африка',y:1983,story:['','','','','',''],lineup:'',place:'',start:'',tr:[]},
+  {t:'День Серебра',y:1984,story:['','','','','',''],lineup:'',place:'',start:'',tr:[]},
+  {t:'Равноденствие',y:1987,story:['','','','','',''],lineup:'',place:'',start:'',tr:[]}]},
 {id:'splin',c:'spb',n:'Сплин',g:'Рок',rel:['aquarium','kino'],al:[
-  {t:'Пыльная быль',y:1994,story:['','','','','',''],lineup:'',place:'',start:''},
-  {t:'Коллекционер оружия',y:1996,story:['','','','','',''],lineup:'',place:'',start:''},
-  {t:'Фонарь под глазом',y:1997,story:['','','','','',''],lineup:'',place:'',start:''},
-  {t:'Гранатовый альбом',y:1998,story:['','','','','',''],lineup:'',place:'',start:''},
-  {t:'Альтависта',y:1999,story:['','','','','',''],lineup:'',place:'',start:''},
-  {t:'25-й кадр',y:2001,story:['','','','','',''],lineup:'',place:'',start:''},
-  {t:'Новые люди',y:2003,story:['','','','','',''],lineup:'',place:'',start:''},
-  {t:'Реверсивная хроника событий',y:2004,story:['','','','','',''],lineup:'',place:'',start:''},
-  {t:'Раздвоение личности',y:2007,story:['','','','','',''],lineup:'',place:'',start:''},
-  {t:'Сигнал из космоса',y:2009,story:['','','','','',''],lineup:'',place:'',start:''},
-  {t:'Обман зрения',y:2012,story:['','','','','',''],lineup:'',place:'',start:''},
-  {t:'Резонанс. Часть 1',y:2014,story:['','','','','',''],lineup:'',place:'',start:''},
-  {t:'Резонанс. Часть 2',y:2014,story:['','','','','',''],lineup:'',place:'',start:''},
-  {t:'Ключ к шифру',y:2016,story:['','','','','',''],lineup:'',place:'',start:''},
-  {t:'Встречная полоса',y:2018,story:['','','','','',''],lineup:'',place:'',start:''},
-  {t:'Вира и майна',y:2020,story:['','','','','',''],lineup:'',place:'',start:''}],
- s:['Выхода нет','Орбит без сахара','Романс','Моё сердце','Линия жизни']}
+  {t:'Пыльная быль',y:1994,story:['','','','','',''],lineup:'',place:'',start:'',
+   tr:['Жертва талого льда','Холодные зимы','Мне сказали слово','Под сурдинку','Гроза','Война','Пыльная быль. Сказка','Серебряные реки','Твоё разбитое пенсне','Сказочный леший','Санкт-Петербургское небо','Звери']},
+  {t:'Коллекционер оружия',y:1996,story:['','','','','',''],lineup:'',place:'',start:'',tr:[]},
+  {t:'Фонарь под глазом',y:1997,story:['','','','','',''],lineup:'',place:'',start:'',tr:[]},
+  {t:'Гранатовый альбом',y:1998,story:['','','','','',''],lineup:'',place:'',start:'',tr:[]},
+  {t:'Альтависта',y:1999,story:['','','','','',''],lineup:'',place:'',start:'',tr:[]},
+  {t:'25-й кадр',y:2001,story:['','','','','',''],lineup:'',place:'',start:'',tr:[]},
+  {t:'Новые люди',y:2003,story:['','','','','',''],lineup:'',place:'',start:'',tr:[]},
+  {t:'Реверсивная хроника событий',y:2004,story:['','','','','',''],lineup:'',place:'',start:'',tr:[]},
+  {t:'Раздвоение личности',y:2007,story:['','','','','',''],lineup:'',place:'',start:'',tr:[]},
+  {t:'Сигнал из космоса',y:2009,story:['','','','','',''],lineup:'',place:'',start:'',tr:[]},
+  {t:'Обман зрения',y:2012,story:['','','','','',''],lineup:'',place:'',start:'',tr:[]},
+  {t:'Резонанс. Часть 1',y:2014,story:['','','','','',''],lineup:'',place:'',start:'',tr:[]},
+  {t:'Резонанс. Часть 2',y:2014,story:['','','','','',''],lineup:'',place:'',start:'',tr:[]},
+  {t:'Ключ к шифру',y:2016,story:['','','','','',''],lineup:'',place:'',start:'',tr:[]},
+  {t:'Встречная полоса',y:2018,story:['','','','','',''],lineup:'',place:'',start:'',tr:[]},
+  {t:'Вира и майна',y:2020,story:['','','','','',''],lineup:'',place:'',start:'',tr:[]}]}
 ];
 const GEO={spb:['Петербург',59.94,30.31]};
 const KX=90*Math.cos(54*Math.PI/180),KY=90,PAD=420;
@@ -279,7 +276,7 @@ let st={sel:[],shown:[...BASE],from:{},added:{},dep:{},read:{},step:'start',city
 try{const s=JSON.parse(localStorage.getItem('tuman-map')||'null');if(s&&Array.isArray(s.sel))st=Object.assign(st,s)}catch(e){}
 st.read=st.read||{};st.sel=st.sel.filter(id=>by[id]);st.shown=[...new Set([...st.shown.filter(id=>by[id]),...BASE])];
 const save=()=>{try{localStorage.setItem('tuman-map',JSON.stringify(st))}catch(e){}};
-const dep=id=>st.dep[id]||(st.dep[id]={a:[],s:[]});
+const dep=id=>st.dep[id]||(st.dep[id]={a:[]});
 const aprog=id=>by[id].al.length?dep(id).a.length/by[id].al.length:0;
 const plural=(n,a,b,c)=>n%10===1&&n%100!==11?a:n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?b:c;
 
@@ -386,13 +383,11 @@ function artistView(){const a=by[st.art],d=dep(a.id),ys=a.al.map(x=>x.y),y0=Math
   $('ameta').textContent=`${a.g} · ${CITIES[a.c][0]} · ${y0}–${y1} · изучено ${d.a.length} из ${a.al.length} ${plural(a.al.length,'альбома','альбомов','альбомов')}`;
   $('atrack').innerHTML=a.al.map((al,i)=>{const on=d.a.includes(i),w=written(al),rd=st.read[a.id+':'+i]||0,p=on?100:w.length?Math.round(rd/w.length*100):0;
     const sub=on?'изучен':w.length?(rd?`прочитано ${rd} из ${w.length}`:`${w.length} ${plural(w.length,'шаг','шага','шагов')} истории`):'история не написана';
-    return `<button class="tile${on?' on':' fogged'}" data-al="${i}" type="button"><span class="cov"><span class="ty">${al.y}</span><span class="rgw"><span class="rg" style="--R:22px;--p:${p}"></span></span></span><span class="tt"><b>${al.t}</b><small>${sub}</small></span></button>`}).join('');
-  $('asongs').innerHTML=a.s.map((s,i)=>`<li><button class="song${d.s.includes(i)?' on':''}" data-s="${i}" type="button" aria-pressed="${d.s.includes(i)}">${s}</button></li>`).join('')}
+    return `<button class="tile${on?' on':' fogged'}" data-al="${i}" type="button"><span class="cov"><span class="ty">${al.y}</span><span class="rgw"><span class="rg" style="--R:22px;--p:${p}"></span></span></span><span class="tt"><b>${al.t}</b><small>${sub}</small></span></button>`}).join('');}
 $('atrack').addEventListener('click',e=>{const b=e.target.closest('[data-al]');if(!b)return;st.alb=+b.dataset.al;st.step='album';save();go()});
-$('asongs').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;const d=dep(st.art),i=+b.dataset.s;if(d.s.includes(i))d.s.splice(d.s.indexOf(i),1);else d.s.push(i);save();artistView()});
 $('aback').onclick=()=>{st.city=by[st.art].c;st.step='city';save();go()};
 
-/* ---------- альбом: карточка, история по шагам, проявление из тумана ---------- */
+/* ---------- альбом: карточка, история по шагам, треклист ---------- */
 function albumView(){const a=by[st.art],i=st.alb,al=a.al[i],d=dep(a.id),key=a.id+':'+i,on=d.a.includes(i),w=written(al),rd=Math.min(st.read[key]||0,w.length),p=on?1:w.length?rd/w.length:0;
   $('lback').textContent='← '+a.n;$('lmeta').textContent=`${a.n} · ${al.y}`;$('lname').textContent=al.t;
   const disc=$('ldisc');disc.innerHTML=`<span class="ty">${al.y}</span>`;disc.style.filter=`blur(${((1-p)*14).toFixed(1)}px)`;disc.classList.toggle('on',on);
@@ -401,7 +396,8 @@ function albumView(){const a=by[st.art],i=st.alb,al=a.al[i],d=dep(a.id),key=a.id
   $('lstory').innerHTML=(card.length?`<dl class="card">${card.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>`:'')+
     (!w.length?`<p class="empty">История этого альбома ещё не написана.</p><button class="btn2" id="lact" type="button">${on?'Снять отметку':'Отметить изученным'}</button>`
     :on?dots+w.map(([k,t])=>`<p class="step-n">${STEPS[k].toUpperCase()}</p><p class="step">${t}</p>`).join('')+`<button class="btn2" id="lact" type="button">Снять отметку</button>`
-    :dots+`<p class="step-n">${rd+1} / ${w.length} · ${STEPS[w[rd][0]].toUpperCase()}</p><p class="step">${w[rd][1]}</p><button class="btn2" id="lact" type="button">${rd<w.length-1?'Дальше':'Завершить'}</button>`);
+    :dots+`<p class="step-n">${rd+1} / ${w.length} · ${STEPS[w[rd][0]].toUpperCase()}</p><p class="step">${w[rd][1]}</p><button class="btn2" id="lact" type="button">${rd<w.length-1?'Дальше':'Завершить'}</button>`)+
+    ((al.tr||[]).length?`<h3>ТРЕКИ</h3><ol class="trk">${al.tr.map(t=>`<li>${t}</li>`).join('')}</ol>`:'');
   $('lact').onclick=()=>{if(on){d.a.splice(d.a.indexOf(i),1);st.read[key]=0}else if(!w.length)d.a.push(i);else{st.read[key]=rd+1;if(rd+1>=w.length)d.a.push(i)}save();albumView()}}
 $('lback').onclick=()=>{st.step='artist';save();go()};
 
