@@ -1,236 +1,140 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Туман • Карта твоей музыки (Spotify)</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: #0d0e12; color: #fff; overflow: hidden; height: 100vh; display: flex; flex-direction: column; }
-    #login-screen {
-      position: fixed; inset: 0; background: radial-gradient(circle at center, #1a1d26 0%, #090a0d 100%);
-      display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 100; padding: 20px; text-align: center;
-    }
-    h1 { font-size: 2.2rem; margin-bottom: 10px; }
-    p.sub { color: #8b92a5; max-width: 460px; margin-bottom: 24px; line-height: 1.5; }
-    input {
-      width: 100%; max-width: 400px; padding: 12px 16px; border-radius: 10px; border: 1px solid #2c3140;
-      background: #141720; color: #fff; font-size: 14px; outline: none; margin-bottom: 16px;
-    }
-    input:focus { border-color: #1db954; }
-    button.spotify-btn {
-      background: #1db954; color: #000; font-weight: 700; border: none; padding: 14px 28px; border-radius: 999px;
-      font-size: 16px; cursor: pointer;
-    }
-    button.spotify-btn:hover { background: #1ed760; }
-    .hint { font-size: 12px; color: #636a7e; max-width: 420px; margin-top: 16px; line-height: 1.4; }
-    code { background: #1d212d; padding: 2px 6px; border-radius: 4px; color: #a5b4fc; }
-    header {
-      position: fixed; top: 0; left: 0; right: 0; padding: 20px 28px; display: flex; justify-content: space-between; align-items: center; z-index: 20;
-    }
-    .stats { color: #8b92a5; font-size: 14px; margin-top: 4px; }
-    .btn-ghost {
-      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12); color: #fff;
-      padding: 8px 16px; border-radius: 999px; cursor: pointer; font-size: 13px;
-    }
-    #map-container { position: relative; flex: 1; width: 100%; height: 100%; }
-    .city-node {
-      position: absolute; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; cursor: pointer;
-    }
-    .fog-glow {
-      position: absolute; border-radius: 50%; pointer-events: none; z-index: -1;
-      background: radial-gradient(circle, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0.04) 45%, transparent 70%);
-    }
-    .circle {
-      border-radius: 50%; background: #1c1f29; border: 1.5px solid rgba(255,255,255,0.25);
-      display: flex; align-items: center; justify-content: center; font-weight: 700;
-    }
-    .city-node.unlocked .circle { background: #262b38; border-color: rgba(255,255,255,0.7); box-shadow: 0 0 25px rgba(255,255,255,0.15); }
-    .city-node.locked { opacity: 0.35; }
-    .city-title { margin-top: 8px; font-size: 13px; font-weight: 600; }
-    .city-artists { font-size: 11px; color: #8b92a5; max-width: 140px; text-align: center; margin-top: 2px; }
-    #city-modal {
-      position: fixed; inset: 0; background: rgba(9,10,13,0.94); display: none; flex-direction: column; padding: 28px; z-index: 50; overflow-y: auto;
-    }
-    .artists-grid { display: flex; flex-wrap: wrap; gap: 32px; justify-content: center; align-items: center; flex: 1; padding: 20px 0; }
-    .artist-card { display: flex; flex-direction: column; align-items: center; text-align: center; }
-    .artist-avatar {
-      border-radius: 50%; background: #1f2430; border: 2px solid #444; display: flex; align-items: center; justify-content: center; font-weight: 700; overflow: hidden;
-    }
-    .artist-avatar img { width: 100%; height: 100%; object-fit: cover; }
-    .artist-name { margin-top: 10px; font-weight: 600; font-size: 15px; }
-    .artist-meta { font-size: 12px; color: #8b92a5; margin-top: 3px; }
-  </style>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Туман • Spotify</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif}
+body{background:#0d0e12;color:#fff;overflow:hidden;height:100vh}
+#login{position:fixed;inset:0;background:#0d0e12;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:99;padding:20px;text-align:center}
+input{width:100%;max-width:380px;padding:12px;border-radius:10px;border:1px solid #333;background:#161922;color:#fff;margin:16px 0}
+button{background:#1db954;color:#000;font-weight:700;border:none;padding:14px 28px;border-radius:99px;font-size:16px;cursor:pointer}
+.ghost{background:#222633;color:#fff;padding:8px 16px;font-size:13px}
+header{position:fixed;top:0;left:0;right:0;padding:20px;display:flex;justify-content:space-between;z-index:10}
+#map{position:relative;width:100%;height:100%}
+.city{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;cursor:pointer}
+.glow{position:absolute;border-radius:50%;pointer-events:none;z-index:-1;background:radial-gradient(circle,rgba(255,255,255,.18) 0%,transparent 70%)}
+.dot{border-radius:50%;background:#1e222d;border:1.5px solid #555;display:flex;align-items:center;justify-content:center;font-weight:700}
+.unlocked .dot{background:#282e3d;border-color:#fff;box-shadow:0 0 20px rgba(255,255,255,.2)}
+.locked{opacity:.35}
+#modal{position:fixed;inset:0;background:rgba(10,11,15,.95);display:none;flex-direction:column;padding:24px;z-index:50;overflow-y:auto}
+.grid{display:flex;flex-wrap:wrap;gap:28px;justify-content:center;align-items:center;flex:1}
+.card{display:flex;flex-direction:column;align-items:center;text-align:center}
+.ava{border-radius:50%;background:#1f2430;border:2px solid #444;display:flex;align-items:center;justify-content:center;font-weight:700;overflow:hidden}
+.ava img{width:100%;height:100%;object-fit:cover}
+</style>
 </head>
 <body>
-  <div id="login-screen">
-    <h1>Туман • Карта твоей музыки</h1>
-    <p class="sub">Подключи Spotify — мы найдём твоих любимых исполнителей, рассеем туман над городами и зажжём звёзды по твоим прослушиваниям.</p>
-    <input type="text" id="client-id-input" placeholder="Вставь свой Spotify Client ID" />
-    <button class="spotify-btn" onclick="loginWithSpotify()">Войти через Spotify</button>
-    <p class="hint">Redirect URI для Spotify Dashboard:<br><code id="current-url"></code></p>
-  </div>
-  <header id="map-header" style="display:none;">
-    <div>
-      <h2 style="font-size: 1.4rem;">Моя карта</h2>
-      <div class="stats" id="stats-text">Загрузка профиля Spotify...</div>
-    </div>
-    <button class="btn-ghost" onclick="logout()">Выйти</button>
-  </header>
-  <div id="map-container"></div>
-  <div id="city-modal">
-    <div>
-      <button class="btn-ghost" onclick="closeCity()">← Все города</button>
-      <h2 id="modal-city-name" style="margin-top: 16px; font-size: 1.8rem;">Город</h2>
-      <div class="stats" id="modal-city-sub"></div>
-    </div>
-    <div class="artists-grid" id="modal-artists"></div>
-  </div>
-  <script>
-    const redirectUri = window.location.origin + window.location.pathname;
-    document.getElementById('current-url').textContent = redirectUri;
+<div id="login">
+  <h1>Туман • Карта музыки</h1>
+  <input id="cid" value="1e3724691b50401e92a70e740cdd1707">
+  <button id="btn">Войти через Spotify</button>
+</div>
+<header id="hdr" style="display:none">
+  <div><h2>Моя карта</h2><div id="st" style="color:#888;font-size:13px">Загрузка...</div></div>
+  <button class="ghost" onclick="localStorage.removeItem('sp_t');location.reload()">Выйти</button>
+</header>
+<div id="map"></div>
+<div id="modal">
+  <div><button class="ghost" onclick="document.getElementById('modal').style.display='none'">← Назад</button><h2 id="mtitle" style="margin-top:12px"></h2></div>
+  <div class="grid" id="mgrid"></div>
+</div>
+<script>
+const uri = location.origin + location.pathname;
+const DB = [
+  {n:'Петербург',x:22,y:42,a:['Кино','Сплин','Аквариум','Король и Шут','Пикник','АукцЫон','Ночные Снайперы','Oxxxymiron','Shortparis','Animal ДжаZ','ДДТ']},
+  {n:'Москва',x:36,y:55,a:['Земфира','Мумий Тролль','Би-2','Браво','Машина Времени','Noize MC','Монеточка','Сироткин','ЛСП','Каста']},
+  {n:'Екатеринбург',x:58,y:48,a:['Наутилус Помпилиус','Агата Кристи','Чайф','Смысловые Галлюцинации','Курара','Сансара']},
+  {n:'Омск',x:72,y:52,a:['Гражданская Оборона','Янка Дягилева','25/17']},
+  {n:'Воронеж',x:34,y:72,a:['Сектор Газа','Хроноп']},
+  {n:'Владивосток',x:90,y:65,a:['Мумий Тролль','Медвежий Угол']},
+  {n:'Лондон',x:10,y:25,a:['Radiohead','Pink Floyd','Arctic Monkeys','The Beatles','Gorillaz','Muse','Depeche Mode','Blur','Oasis']},
+  {n:'США',x:84,y:24,a:['Nirvana','Linkin Park','Red Hot Chili Peppers','System Of A Down','Metallica','Twenty One Pilots','Imagine Dragons']}
+];
 
-    const CITIES_DB = [
-      { id: 'spb', name: 'Петербург', x: 22, y: 42, artists: ['Кино', 'Сплин', 'Аквариум', 'Король и Шут', 'Пикник', 'АукцЫон', 'Ночные Снайперы', 'Oxxxymiron', 'Shortparis', 'Animal ДжаZ', 'ДДТ'] },
-      { id: 'msk', name: 'Москва', x: 35, y: 55, artists: ['Земфира', 'Мумий Тролль', 'Би-2', 'Браво', 'Машина Времени', 'Noize MC', 'Монеточка', 'Сироткин', 'ЛСП', 'Каста'] },
-      { id: 'ekb', name: 'Екатеринбург', x: 58, y: 48, artists: ['Наутилус Помпилиус', 'Агата Кристи', 'Чайф', 'Смысловые Галлюцинации', 'Курара', 'Сансара'] },
-      { id: 'omsk', name: 'Омск', x: 72, y: 52, artists: ['Гражданская Оборона', 'Янка Дягилева', '25/17'] },
-      { id: 'vrn', name: 'Воронеж', x: 34, y: 72, artists: ['Сектор Газа', 'Хроноп'] },
-      { id: 'vld', name: 'Владивосток', x: 90, y: 65, artists: ['Мумий Тролль', 'Медвежий Угол'] },
-      { id: 'uk', name: 'Лондон / UK', x: 10, y: 25, artists: ['Radiohead', 'Pink Floyd', 'Arctic Monkeys', 'The Beatles', 'Gorillaz', 'Muse', 'Depeche Mode', 'Blur', 'Oasis'] },
-      { id: 'us', name: 'США (Рок / Инди)', x: 84, y: 24, artists: ['Nirvana', 'Linkin Park', 'Red Hot Chili Peppers', 'System Of A Down', 'Metallica', 'Twenty One Pilots', 'Imagine Dragons'] }
-    ];
+document.getElementById('btn').onclick = async () => {
+  const cid = document.getElementById('cid').value.trim();
+  localStorage.setItem('sp_cid', cid);
+  const v = Array.from(crypto.getRandomValues(new Uint8Array(64))).map(b=>'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789'[b%62]).join('');
+  const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(v));
+  const c = btoa(String.fromCharCode(...new Uint8Array(d))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  localStorage.setItem('sp_v', v);
+  location.href = 'https://spotify.com;
+};
 
-    async function loginWithSpotify() {
-      const clientId = document.getElementById('client-id-input').value.trim();
-      if (!clientId) return alert('Вставь Client ID из Spotify Dashboard!');
-      localStorage.setItem('sp_client_id', clientId);
-      const verifier = Array.from(crypto.getRandomValues(new Uint8Array(64))).map(b => 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789'[b % 62]).join('');
-      const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(verifier));
-      const challenge = btoa(String.fromCharCode(...new Uint8Array(digest))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-      localStorage.setItem('sp_verifier', verifier);
-      const scope = 'user-top-read user-library-read';
-      window.location.href = `https://spotify.com{encodeURIComponent(clientId)}&scope=${encodeURIComponent(scope)}&redirect_uri=${encodeURIComponent(redirectUri)}&code_challenge_method=S256&code_challenge=${challenge}`;
-    }
+async function start() {
+  const code = new URLSearchParams(location.search).get('code');
+  let tok = localStorage.getItem('sp_t');
+  if (code) {
+    const r = await fetch('https://spotify.com', {
+      method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'},
+      body: new URLSearchParams({client_id:localStorage.getItem('sp_cid'),grant_type:'authorization_code',code,redirect_uri:uri,code_verifier:localStorage.getItem('sp_v')})
+    });
+    const j = await r.json();
+    if (j.access_token) { tok = j.access_token; localStorage.setItem('sp_t', tok); history.replaceState({},'',uri); }
+  }
+  if (!tok) return;
+  document.getElementById('login').style.display='none';
+  document.getElementById('hdr').style.display='flex';
+  try {
+    const [t1, t2, tr] = await Promise.all([
+      fetch('https://spotify.com',{headers:{Authorization:'Bearer '+tok}}).then(r=>r.json()),
+      fetch('https://spotify.com',{headers:{Authorization:'Bearer '+tok}}).then(r=>r.json()),
+      fetch('https://spotify.com',{headers:{Authorization:'Bearer '+tok}}).then(r=>r.json())
+    ]);
+    if (t1.error) throw new Error();
+    const u = {};
+    const add = (a, w) => {
+      if (!a || !a.name) return;
+      const k = a.name.toLowerCase().trim();
+      const img = (a.images && a.images[0]) ? a.images[0].url : '';
+      if (!u[k]) u[k] = {s:0, img, tr:0};
+      u[k].s += w;
+      if (!u[k].img && img) u[k].img = img;
+    };
+    (t1.items||[]).forEach((a,i)=>add(a,50-i));
+    (t2.items||[]).forEach((a,i)=>add(a,40-i));
+    (tr.items||[]).forEach(x=>(x.track?.artists||[]).forEach(a=>{add(a,10);u[a.name.toLowerCase().trim()].tr++;}));
+    draw(u);
+  } catch(e) { localStorage.removeItem('sp_t'); location.reload(); }
+}
 
-    async function handleCallback() {
-      const code = new URLSearchParams(window.location.search).get('code');
-      const savedToken = localStorage.getItem('sp_access_token');
-      if (code) {
-        const res = await fetch('https://spotify.com', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-          body: new URLSearchParams({
-            client_id: localStorage.getItem('sp_client_id'),
-            grant_type: 'authorization_code',
-            code,
-            redirect_uri: redirectUri,
-            code_verifier: localStorage.getItem('sp_verifier')
-          })
-        });
-        const data = await res.json();
-        if (data.access_token) {
-          localStorage.setItem('sp_access_token', data.access_token);
-          window.history.replaceState({}, document.title, redirectUri);
-          initApp(data.access_token);
-        }
-      } else if (savedToken) {
-        initApp(savedToken);
-      }
-    }
-
-    async function initApp(token) {
-      document.getElementById('login-screen').style.display = 'none';
-      document.getElementById('map-header').style.display = 'flex';
-      try {
-        const [topLong, topMed, savedTracks] = await Promise.all([
-          fetchSpotify('https://spotify.com', token),
-          fetchSpotify('https://spotify.com', token),
-          fetchSpotify('https://spotify.com', token)
-        ]);
-        const userMusic = {};
-        const addArtist = (a, w) => {
-          if (!a || !a.name) return;
-          const k = a.name.toLowerCase().trim();
-          if (!userMusic[k]) userMusic[k] = { name: a.name, score: 0, image: a.images?.[0]?.url || '', tracks: 0 };
-          userMusic[k].score += w;
-          if (!userMusic[k].image && a.images?.[0]?.url) userMusic[k].image = a.images[0].url;
-        };
-        (topLong.items || []).forEach((a, i) => addArtist(a, 50 - i));
-        (topMed.items || []).forEach((a, i) => addArtist(a, 40 - i));
-        (savedTracks.items || []).forEach(it => (it.track?.artists || []).forEach(a => {
-          addArtist(a, 10);
-          userMusic[a.name.toLowerCase().trim()].tracks += 1;
-        }));
-        renderMap(userMusic);
-      } catch (e) {
-        alert('Ошибка Spotify или токен устарел. Войди снова.');
-        logout();
-      }
-    }
-
-    async function fetchSpotify(url, token) {
-      const r = await fetch(url, { headers: { Authorization: `Bearer ${token}` } });
-      if (!r.ok) throw new Error('API error');
-      return r.json();
-    }
-
-    let globalUserMusic = {};
-    function renderMap(userMusic) {
-      globalUserMusic = userMusic;
-      const container = document.getElementById('map-container');
-      container.innerHTML = '';
-      let total = 0, citiesCnt = 0;
-      CITIES_DB.forEach(city => {
-        const matched = city.artists.filter(n => userMusic[n.toLowerCase()]);
-        if (matched.length) { total += matched.length; citiesCnt++; }
-        const node = document.createElement('div');
-        node.className = `city-node ${matched.length ? 'unlocked' : 'locked'}`;
-        node.style.left = city.x + '%';
-        node.style.top = city.y + '%';
-        const size = matched.length ? Math.min(95, 44 + matched.length * 8) : 28;
-        node.innerHTML = `
-          ${matched.length ? `<div class="fog-glow" style="width:${size * 3.8}px;height:${size * 3.8}px;"></div>` : ''}
-          <div class="circle" style="width:${size}px;height:${size}px;font-size:${matched.length ? '18px' : '11px'}">${matched.length || '•'}</div>
-          <div class="city-title">${city.name}</div>
-          <div class="city-artists">${matched.slice(0, 3).join(', ')}${matched.length > 3 ? '...' : ''}</div>
-        `;
-        node.onclick = () => openCity(city);
-        container.appendChild(node);
-      });
-      document.getElementById('stats-text').textContent = `${total} исполнителей из Spotify в ${citiesCnt} городах`;
-    }
-
-    function openCity(city) {
-      document.getElementById('modal-city-name').textContent = city.name;
-      const grid = document.getElementById('modal-artists');
-      grid.innerHTML = '';
-      let found = 0;
-      city.artists.forEach(name => {
-        const info = globalUserMusic[name.toLowerCase()];
-        if (info) found++;
-        const br = info ? Math.min(1, 0.35 + info.score / 80) : 0.15;
-        const sz = info ? Math.min(115, 64 + Math.floor(info.score / 2)) : 56;
-        const glow = info ? `0 0 ${Math.round(br * 45)}px rgba(29, 185, 84, ${br * 0.65})` : 'none';
+function draw(u) {
+  const m = document.getElementById('map'); m.innerHTML = '';
+  let tot = 0, cc = 0;
+  DB.forEach(c => {
+    const f = c.a.filter(n => u[n.toLowerCase()]);
+    if (f.length) { tot += f.length; cc++; }
+    const sz = f.length ? Math.min(90, 44 + f.length * 8) : 28;
+    const d = document.createElement('div');
+    d.className = 'city ' + (f.length ? 'unlocked' : 'locked');
+    d.style.left = c.x + '%'; d.style.top = c.y + '%';
+    d.innerHTML = (f.length ? '<div class="glow" style="width:'+sz*3.5+'px;height:'+sz*3.5+'px"></div>' : '') +
+      '<div class="dot" style="width:'+sz+'px;height:'+sz+'px">'+(f.length||'•')+'</div>' +
+      '<div style="margin-top:6px;font-weight:700;font-size:13px">'+c.n+'</div>' +
+      '<div style="font-size:11px;color:#888;max-width:130px;text-align:center">'+f.slice(0,3).join(', ')+'</div>';
+    d.onclick = () => {
+      document.getElementById('mtitle').textContent = c.n;
+      const g = document.getElementById('mgrid'); g.innerHTML = '';
+      c.a.forEach(n => {
+        const info = u[n.toLowerCase()];
+        const s = info ? Math.min(110, 60 + Math.floor(info.s/2)) : 54;
+        const gl = info ? '0 0 '+Math.min(45, 15 + info.s/2)+'px rgba(29,185,84,.6)' : 'none';
         const card = document.createElement('div');
-        card.className = 'artist-card';
-        card.style.opacity = info ? 1 : 0.3;
-        card.innerHTML = `
-          <div class="artist-avatar" style="width:${sz}px;height:${sz}px;box-shadow:${glow};border-color:${info ? '#1db954' : '#333'}">
-            ${info?.image ? `<img src="${info.image}">` : name.slice(0, 2).toUpperCase()}
-          </div>
-          <div class="artist-name">${name}</div>
-          <div class="artist-meta">${info ? `Рейтинг: ${info.score} • Лайков: ${info.tracks}` : 'В тумане'}</div>
-        `;
-        grid.appendChild(card);
+        card.className = 'card'; card.style.opacity = info ? 1 : 0.3;
+        card.innerHTML = '<div class="ava" style="width:'+s+'px;height:'+s+'px;box-shadow:'+gl+';border-color:'+(info?'#1db954':'#333')+'">' +
+          (info&&info.img ? '<img src="'+info.img+'">' : n.slice(0,2).toUpperCase()) + '</div>' +
+          '<div style="margin-top:8px;font-weight:700">'+n+'</div>' +
+          '<div style="font-size:11px;color:#888">'+(info ? 'Очки: '+info.s+' • Лайков: '+info.tr : 'В тумане')+'</div>';
+        g.appendChild(card);
       });
-      document.getElementById('modal-city-sub').textContent = `Открыто ${found} из ${city.artists.length}`;
-      document.getElementById('city-modal').style.display = 'flex';
-    }
-
-    function closeCity() { document.getElementById('city-modal').style.display = 'none'; }
-    function logout() { localStorage.removeItem('sp_access_token'); location.reload(); }
-    handleCallback();
-  </script>
+      document.getElementById('modal').style.display = 'flex';
+    };
+    m.appendChild(d);
+  });
+  document.getElementById('st').textContent = tot + ' исполнителей в ' + cc + ' городах';
+}
+start();
+</script>
 </body>
 </html>
