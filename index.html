@@ -54,20 +54,20 @@ async function go() {
   location.href = 'https://spotify.com;
 }
 
-(async function() {
+async function init() {
   const code = new URLSearchParams(location.search).get('code');
   let tok = localStorage.getItem('tok');
   if (code) {
     const r = await fetch('https://spotify.com', {
       method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'},
-      body: new URLSearchParams({client_id:localStorage.getItem('cid'),grant_type:'authorization_code',code,redirect_uri:uri,code_verifier:localStorage.getItem('ver')})
+      body: new URLSearchParams({client_id:localStorage.getItem('cid'),grant_type:'authorization_code',code:code,redirect_uri:uri,code_verifier:localStorage.getItem('ver')})
     });
     const j = await r.json();
     if (j.access_token) { tok = j.access_token; localStorage.setItem('tok', tok); history.replaceState({},'',uri); }
   }
   if (!tok) return;
-  document.getElementById('login').style.display='none';
-  document.getElementById('hdr').style.display='flex';
+  document.getElementById('login').style.display = 'none';
+  document.getElementById('hdr').style.display = 'flex';
   const h = {headers:{Authorization:'Bearer '+tok}};
   const [t1, t2, tr] = await Promise.all([
     fetch('https://spotify.com', h).then(r=>r.json()),
@@ -75,11 +75,13 @@ async function go() {
     fetch('https://spotify.com', h).then(r=>r.json())
   ]);
   const u = {};
-  const add = (a, w) => { if(a && a.name){ const k = a.name.toLowerCase().trim(); u[k] = (u[k]||0) + w; } };
-  (t1.items||[]).forEach((a,i)=>add(a, 50-i));
-  (t2.items||[]).forEach((a,i)=>add(a, 40-i));
-  (tr.items||[]).forEach(x=>(x.track?.artists||[]).forEach(a=>add(a, 10)));
-  
+  (t1.items||[]).forEach((a,i)=>{ const k=a.name.toLowerCase().trim(); u[k]=(u[k]||0)+(50-i); });
+  (t2.items||[]).forEach((a,i)=>{ const k=a.name.toLowerCase().trim(); u[k]=(u[k]||0)+(40-i); });
+  (tr.items||[]).forEach(x=>{ (x.track?.artists||[]).forEach(a=>{ const k=a.name.toLowerCase().trim(); u[k]=(u[k]||0)+10; }); });
+  renderMap(u);
+}
+
+function renderMap(u) {
   const m = document.getElementById('map');
   let tot = 0, cc = 0;
   DB.forEach(c => {
@@ -90,23 +92,27 @@ async function go() {
     d.className = 'city ' + (f.length ? '' : 'locked');
     d.style.left = c.x + '%'; d.style.top = c.y + '%';
     d.innerHTML = '<div class="dot" style="width:'+sz+'px;height:'+sz+'px;box-shadow:'+(f.length?'0 0 35px rgba(255,255,255,.35)':'none')+'">'+(f.length||'•')+'</div><div style="margin-top:6px;font-weight:700;font-size:13px">'+c.n+'</div><div style="font-size:11px;color:#888">'+f.slice(0,3).join(', ')+'</div>';
-    d.onclick = () => {
-      document.getElementById('mt').textContent = c.n;
-      const g = document.getElementById('mg'); g.innerHTML = '';
-      c.a.forEach(n => {
-        const sc = u[n.toLowerCase()] || 0;
-        const s = sc ? Math.min(110, 60 + Math.floor(sc/2)) : 54;
-        const card = document.createElement('div');
-        card.style.cssText = 'text-align:center;opacity:' + (sc ? 1 : 0.3);
-        card.innerHTML = '<div class="dot" style="width:'+s+'px;height:'+s+'px;border-color:'+(sc?'#1db954':'#444')+';box-shadow:'+(sc?'0 0 30px rgba(29,185,84,.6)':'none')+'">'+n.slice(0,2).toUpperCase()+'</div><div style="margin-top:8px;font-weight:700">'+n+'</div><div style="font-size:11px;color:#888">'+(sc?'Рейтинг: '+sc:'В тумане')+'</div>';
-        g.appendChild(card);
-      });
-      document.getElementById('modal').style.display = 'flex';
-    };
+    d.onclick = () => showCity(c, u);
     m.appendChild(d);
   });
   document.getElementById('st').textContent = tot + ' исполнителей из Spotify в ' + cc + ' городах';
-})();
+}
+
+function showCity(c, u) {
+  document.getElementById('mt').textContent = c.n;
+  const g = document.getElementById('mg'); g.innerHTML = '';
+  c.a.forEach(n => {
+    const sc = u[n.toLowerCase()] || 0;
+    const s = sc ? Math.min(110, 60 + Math.floor(sc/2)) : 54;
+    const card = document.createElement('div');
+    card.style.cssText = 'text-align:center;opacity:' + (sc ? 1 : 0.3);
+    card.innerHTML = '<div class="dot" style="width:'+s+'px;height:'+s+'px;border-color:'+(sc?'#1db954':'#444')+';box-shadow:'+(sc?'0 0 30px rgba(29,185,84,.6)':'none')+'">'+n.slice(0,2).toUpperCase()+'</div><div style="margin-top:8px;font-weight:700">'+n+'</div><div style="font-size:11px;color:#888">'+(sc?'Рейтинг: '+sc:'В тумане')+'</div>';
+    g.appendChild(card);
+  });
+  document.getElementById('modal').style.display = 'flex';
+}
+
+init();
 </script>
 </body>
 </html>
