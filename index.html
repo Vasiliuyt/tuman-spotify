@@ -72,53 +72,81 @@ button{font:inherit;color:inherit}
 .top{position:absolute;left:0;right:0;top:96px;z-index:6;padding:12px max(3vw,16px);display:flex;align-items:flex-start;justify-content:space-between;gap:16px;pointer-events:none;max-width:1140px;margin:0 auto}
 .top>*{pointer-events:auto}
 .top h1{margin:0;font-weight:800;font-size:clamp(28px,3.4vw,40px);letter-spacing:-.02em;line-height:1.05;text-shadow:0 2px 16px #000}
-.top p{margin:6px 0 0;color:#c4c4ca;font-size:15px;text-shadow:0 1px 10px #000}
+.top p{margin:6px 0 0;color:#aab2c4;font-size:15px;text-shadow:0 1px 10px #000}
+.cam,.cityv{background:#090d16;--green:#e5b54f}
 .cam{position:relative;height:100vh;overflow:hidden;cursor:grab;touch-action:none}
 .cam.drag{cursor:grabbing}
 .world{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;z-index:2}
-.cam,.cityv{background:#121417;--green:#d99b52}
-.glow{position:absolute;inset:0;z-index:1;pointer-events:none}
-.mist{position:absolute;inset:0;z-index:4;pointer-events:none;-webkit-mask-composite:source-in;mask-composite:intersect}
+.art{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+.art path{fill:none}
+.art .ol path{stroke:#26324d;stroke-width:1.3}
+.art .rg path{stroke:#162033;stroke-width:1;stroke-dasharray:4 6}
+.art .rg.on path{stroke:rgba(229,181,79,.3)}
+.art .rd path{stroke:#1b2436;stroke-width:1}
+.art .rdl path{stroke:rgba(229,181,79,.55);stroke-width:.9}
+.art .rdh path{stroke-width:1.3}
+.art .rdg{filter:drop-shadow(0 0 2px rgba(245,158,11,.8))}
+.art .rdg path{stroke:#e5b54f;stroke-width:1.7}
+.art .lt{mix-blend-mode:screen}
+.art .lt .s{fill:#f7c65a}
+.art .lt .tw{animation:tw 3s ease-in-out infinite alternate}
+@keyframes tw{to{opacity:.12}}
+.art .dk circle{fill:#26324d}
+.mist{position:absolute;inset:0;z-index:4;pointer-events:none;background:radial-gradient(ellipse 80% 75% at 50% 50%,rgba(9,13,22,.4),rgba(9,13,22,.82) 100%);-webkit-mask-composite:source-in;mask-composite:intersect}
+.cityn{all:unset;position:absolute;z-index:3;transform:translate(-50%,-50%);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.cityn .c{width:var(--d);height:var(--d);border-radius:50%;border:2px solid rgba(229,181,79,.6);box-shadow:0 0 30px rgba(245,158,11,.25),inset 0 0 30px rgba(245,158,11,.15);transition:transform .2s}
+.cityn:hover .c{transform:scale(1.06)}
+.cityn b{font:600 34px/1 Oswald,"Arial Narrow",sans-serif;letter-spacing:.28em;margin-right:-.28em;text-transform:uppercase;color:#f0cf86;text-shadow:0 0 18px rgba(245,158,11,.45),0 2px 10px #000}
+.cityn small{font-size:20px;color:#b9a884;max-width:440px;text-shadow:0 1px 10px #000}
+.cityn.off{cursor:default;gap:8px}
+.cityn.off .c{width:12px;height:12px;border:1px solid #2c3854;box-shadow:none;background:#121a2b}
+.cityn.off b{font-size:24px;color:#3a4763;text-shadow:none}
+.zoom{position:absolute;right:16px;bottom:16px;z-index:6;display:grid;gap:8px}
+.zoom button{width:50px;height:50px;border-radius:50%;border:1px solid #1b2436;background:rgba(13,19,32,.92);color:#e5b54f;font-size:22px;font-weight:700;cursor:pointer}
+.zoom button:hover{border-color:#e5b54f}
+.hint{position:absolute;left:max(3vw,16px);bottom:18px;z-index:6;color:#6f7a92;font-size:13px;pointer-events:none;text-shadow:0 1px 8px #000}
+.cityv{position:relative;height:100vh;overflow:hidden}
+.streets{position:absolute;inset:0;z-index:1;pointer-events:none}
+.streets svg{position:absolute;left:0;top:0}
+.streets .rv0{fill:none;stroke:#1b2436;stroke-width:50;stroke-linecap:round;stroke-linejoin:round}
+.streets .rv{fill:none;stroke:#0b1326;stroke-width:46;stroke-linecap:round;stroke-linejoin:round}
+.streets .mn line{stroke:#131b2b;stroke-width:1}
+.streets .mj path{fill:none;stroke:#202b42;stroke-width:2.4}
+.streets.gold .mn line{stroke:rgba(229,181,79,.42)}
+.streets.gold .mj path{stroke:#e5b54f}
+.streets.gold .rv0{stroke:rgba(229,181,79,.45)}
+.field{position:absolute;inset:0;z-index:3;pointer-events:none}
 .paths{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
 .paths path{fill:none;stroke-width:1.6;stroke-dasharray:2 9;stroke-linecap:round;animation:trail 5s linear infinite}
 @keyframes trail{to{stroke-dashoffset:-22}}
-.cityn.off .c,.cityn.off b{filter:blur(1px);opacity:.55}
-.node .disc{width:var(--sz,70px);margin-bottom:8px}
-.node.fogged{filter:blur(1px);opacity:.42;transition:filter .3s,opacity .3s,left .6s cubic-bezier(.3,.8,.2,1),top .6s cubic-bezier(.3,.8,.2,1)}
-.node.fogged:hover,.node.fogged:focus-visible{filter:none;opacity:1}
-.node.fogged small{color:#e8c9a0}
-.cityv .depth b{background:#d99b52}
-@media(prefers-reduced-motion:reduce){.paths path{animation:none}}
-.cityn{all:unset;position:absolute;z-index:3;transform:translate(-50%,-50%);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
-.cityn .c{width:var(--d);height:var(--d);border-radius:50%;display:grid;place-items:center;position:relative;background:radial-gradient(circle at 35% 30%,#4a4a52,#1c1c20 72%);box-shadow:0 0 0 5px var(--green),0 20px 50px -10px rgba(0,0,0,.8);font:800 calc(var(--d)*.36) Inter,sans-serif;transition:transform .2s}
-.cityn .c .ok{width:44px;height:44px;border-width:5px}.cityn .c .ok svg{width:20px;height:20px}
-.cityn:hover .c{transform:scale(1.05)}
-.cityn b{font-weight:800;font-size:34px;text-shadow:0 1px 12px #000}
-.cityn small{font-size:22px;color:#c8c8ce;max-width:420px;text-shadow:0 1px 10px #000}
-.cityn.off{cursor:default}
-.cityn.off .c{width:70px;height:70px;background:none;box-shadow:none}
-.cityn.off .c::before{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,#0e0e10 0 9%,#4a4a50 9.5% 14%,transparent 15%),conic-gradient(from 20deg,#76777c,#b9b9c0,#6c6e74,#a9a5b8,#7d8087,#c7c7ce,#6f7277,#76777c);opacity:.55}
-.cityn.off b{font-size:26px;color:#a0a0a8;font-weight:700}
-.zoom{position:absolute;right:16px;bottom:16px;z-index:6;display:grid;gap:8px}
-.zoom button{width:50px;height:50px;border-radius:50%;border:1px solid var(--line);background:rgba(27,27,31,.92);font-size:22px;font-weight:700;cursor:pointer}
-.zoom button:hover{border-color:#66666e}
-.hint{position:absolute;left:max(3vw,16px);bottom:18px;z-index:6;color:#a0a0a8;font-size:13px;pointer-events:none;text-shadow:0 1px 8px #000}
-.cityv{position:relative;height:100vh;overflow:hidden}
-.field{position:absolute;inset:0;z-index:3;pointer-events:none}
 .node{all:unset;position:absolute;transform:translate(-50%,-50%);pointer-events:auto;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;transition:left .6s cubic-bezier(.3,.8,.2,1),top .6s cubic-bezier(.3,.8,.2,1)}
-.node .ph{width:var(--sz,96px);margin-bottom:8px;box-shadow:0 0 0 calc(2px + 3px*var(--r)) rgba(217,155,82,calc(.45 + .55*var(--r))),0 0 calc(14px + 40px*var(--r)) calc(1px + 8px*var(--r)) rgba(217,155,82,calc(.08 + .3*var(--r))),0 10px 24px -8px rgba(0,0,0,.8)}
-.node .ph em{font-size:calc(var(--sz,96px)*.27)}
+.node .ph{width:var(--sz,96px);margin-bottom:8px;background:radial-gradient(circle at 35% 30%,#1f2b45,#0a0f1a 72%);box-shadow:0 0 0 calc(2px + 2px*var(--r)) rgba(229,181,79,calc(.45 + .55*var(--r))),0 0 calc(16px + 44px*var(--r)) calc(2px + 8px*var(--r)) rgba(245,158,11,calc(.12 + .35*var(--r))),0 10px 24px -8px rgba(0,0,0,.8)}
+.node .ph em{font-size:calc(var(--sz,96px)*.27);color:#f6dfa6}
 .node .ok{transform:scale(var(--okk,0));transition:transform .25s}
-.node b{font-weight:700;font-size:16px;text-shadow:0 1px 10px #000}
-.node small{color:#bdbdc4;font-size:13px;text-shadow:0 1px 8px #000}
+.node b{font-weight:700;font-size:16px;color:#f3e6c8;text-shadow:0 1px 10px #000}
+.node small{color:#9aa3b8;font-size:13px;text-shadow:0 1px 8px #000}
 .dense .node small{display:none}.dense .node b{font-size:14px}
-.node.sel .ph{box-shadow:0 0 0 4px #f2c48c,0 0 60px 14px rgba(217,155,82,.35)}
-.node:focus-visible,.cityn:focus-visible{outline:2px solid var(--lime);outline-offset:6px;border-radius:12px}
-.side{position:absolute;right:12px;top:96px;bottom:12px;width:min(420px,calc(100% - 24px));z-index:8;background:#1b1b1f;border:1px solid var(--line);border-radius:22px;transform:translateX(110%);transition:transform .45s cubic-bezier(.3,.8,.2,1);overflow:auto;padding:24px 22px 34px;box-shadow:0 20px 60px -20px #000}
+.node.sel .ph{box-shadow:0 0 0 3px #ffd98a,0 0 70px 16px rgba(245,158,11,.45)}
+.node.fogged .disc{width:var(--sz,70px);margin-bottom:8px;background:radial-gradient(circle,#0c1220 0 30%,#121a2b 31% 100%);box-shadow:inset 0 0 0 1px #26324d}
+.node.fogged b{color:#3d4a66;font-weight:600}
+.node.fogged small{color:#4b5a7a}
+.node.fogged:hover b,.node.fogged:focus-visible b{color:#e5b54f}
+.node.fogged:hover .disc,.node.fogged:focus-visible .disc{box-shadow:inset 0 0 0 1px #e5b54f,0 0 24px rgba(245,158,11,.3)}
+.node:focus-visible,.cityn:focus-visible{outline:2px solid #e5b54f;outline-offset:6px;border-radius:12px}
+.cityv .top h1{font:600 clamp(28px,3.4vw,44px)/1 Oswald,"Arial Narrow",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#e5b54f;text-shadow:0 0 24px rgba(245,158,11,.35)}
+.cityv .top h1::after{content:"";display:block;width:3.2em;height:2px;background:#e5b54f;margin-top:14px;opacity:.8}
+.cityv .top p{color:#b9a884;letter-spacing:.08em}
+.side{position:absolute;right:12px;top:96px;bottom:12px;width:min(420px,calc(100% - 24px));z-index:8;background:#0d1320;border:1px solid #1b2436;border-radius:22px;transform:translateX(110%);transition:transform .45s cubic-bezier(.3,.8,.2,1);overflow:auto;padding:24px 22px 34px;box-shadow:0 20px 60px -20px #000}
 .side.on{transform:none}
-.side .x{position:absolute;right:14px;top:14px;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:#232328;cursor:pointer;font-size:20px}
-.side h2{margin:4px 0 0;font-weight:800;font-size:32px;letter-spacing:-.02em;line-height:1.05}
-.side .meta{color:var(--mute);font-size:14px;margin:4px 0 0}
+.side .x{position:absolute;right:14px;top:14px;width:42px;height:42px;border-radius:50%;border:1px solid #1b2436;background:#131b2b;cursor:pointer;font-size:20px}
+.side h2{margin:4px 0 0;font-weight:800;font-size:32px;letter-spacing:-.02em;line-height:1.05;color:#f3e6c8}
+.side .meta{color:#8e97ab;font-size:14px;margin:4px 0 0}
+.cityv .depth b{background:#e5b54f}
+.cityv .side a{color:#e5b54f}
+.cityv .song{border-bottom-color:#18202f}
+.cityv .alb .cv{background:radial-gradient(circle,#090d16 0 9%,#26324d 9.5% 14%,transparent 15%),conic-gradient(from 20deg,#141c2c,#2a3858,#141c2c,#34456a,#141c2c);box-shadow:inset 0 0 0 1px #26324d}
+.cityv .alb.on .cv{background:radial-gradient(circle at 35% 30%,#2a3858,#0a0f1a 72%);box-shadow:0 0 0 2px #e5b54f,0 0 18px rgba(245,158,11,.35)}
+@media(prefers-reduced-motion:reduce){.paths path,.art .lt .tw{animation:none}}
 .depth{height:6px;background:#2e2e34;border-radius:3px;margin:16px 0 4px;overflow:hidden}.depth b{display:block;height:100%;background:var(--lime);transition:width .5s}
 .side h3{margin:24px 0 12px;font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--mute)}
 .albums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
@@ -166,7 +194,7 @@ button{font:inherit;color:inherit}
 
 <section class="view" id="vWorld">
   <div class="cam" id="cam">
-    <div class="glow" id="wfogg"></div><div class="world" id="world"><svg class="paths" id="wpaths"></svg><div id="cities"></div></div><div class="mist" id="wfog"></div>
+    <div class="world" id="world"><svg class="art" id="wart"></svg><div id="cities"></div></div><div class="mist" id="wfog"></div>
     <div class="top"><div><h1>Моя карта</h1><p id="wstat"></p></div><div class="acts"><button class="ghost" id="more" type="button">Добавить исполнителей</button></div></div>
     <div class="zoom"><button type="button" id="zin" aria-label="Приблизить">+</button><button type="button" id="zout" aria-label="Отдалить">−</button><button type="button" id="zfit" aria-label="Показать всё" style="font-size:16px">⤢</button></div>
     <p class="hint">Колёсико или щипок — масштаб, перетаскивание — сдвиг. Нажми на город.</p>
@@ -175,7 +203,7 @@ button{font:inherit;color:inherit}
 
 <section class="view" id="vCity">
   <div class="cityv" id="cityv">
-    <div class="glow" id="cfogg"></div>
+    <div class="streets" id="sbase"></div><div class="streets gold" id="sgold"></div>
     <div class="field" id="field"></div><div class="mist" id="cfog"></div>
     <div class="top"><div><button class="ghost" id="back" type="button">← Все города</button><h1 id="cname" style="margin-top:16px"></h1><p id="cstat"></p></div></div>
     <aside class="side" id="side" aria-live="polite"></aside>
@@ -306,39 +334,62 @@ $('grid').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(
 $('q').addEventListener('input',grid);
 $('done').addEventListener('click',()=>{st.step='world';save();go()});
 
-/* ---------- туман (Frostland) ---------- */
-const HAZE='rgba(214,220,219,',AMB='rgba(217,155,82,';
-function Fog(id){this.el=$(id);this.gl=$(id+'g');this.holes=[];this.puffs=[];this.rad={};this.cur=null;this.cl=null;this.cr=0;this.dirty=true;
-  const host=this.el.parentNode;
-  host.addEventListener('pointermove',e=>{const r=host.getBoundingClientRect();this.cur=this.cl=[e.clientX-r.left,e.clientY-r.top];this.dirty=true});
-  host.addEventListener('pointerleave',()=>{this.cur=null;this.dirty=true})}
+/* ---------- ночная карта: генерация и тень тумана ---------- */
+const rngOf=s=>{let k=[...String(s)].reduce((a,c)=>(a*31+c.charCodeAt(0))%2147483646,7)+1;return()=>(k=k*16807%2147483647)/2147483647};
+const f1=v=>v.toFixed(1);
+const rg=(r,x,y,s)=>`radial-gradient(circle ${Math.max(1,Math.round(r))}px at ${Math.round(x)}px ${Math.round(y)}px,${s})`;
+const wig=(x1,y1,x2,y2,r,amp,n)=>{const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy)||1,px=-dy/L,py=dx/L,p1=r()*6.28,p2=r()*6.28,fq=1+r()*2;let d=`M${f1(x1)} ${f1(y1)}`;
+  for(let i=1;i<=n;i++){const t=i/n,o=(Math.sin(t*Math.PI*fq+p1)*.7+Math.sin(t*Math.PI*fq*2.7+p2)*.3)*amp*Math.sin(t*Math.PI);d+=`L${f1(x1+dx*t+px*o)} ${f1(y1+dy*t+py*o)}`}return d};
+const blob=(x,y,R,r,n=30)=>{const p1=r()*6.28,p2=r()*6.28;let d='';for(let i=0;i<=n;i++){const a=i/n*6.2832,k=R*(1+.16*Math.sin(3*a+p1)+.08*Math.sin(7*a+p2));d+=(i?'L':'M')+f1(x+Math.cos(a)*k*1.15)+' '+f1(y+Math.sin(a)*k*.85)}return d+'Z'};
+const hull=P=>{P=[...P].sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const cr=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]),lo=[],up=[];
+  for(const p of P){while(lo.length>1&&cr(lo[lo.length-2],lo[lo.length-1],p)<=0)lo.pop();lo.push(p)}
+  for(const p of P.slice().reverse()){while(up.length>1&&cr(up[up.length-2],up[up.length-1],p)<=0)up.pop();up.push(p)}return lo.slice(0,-1).concat(up.slice(0,-1))};
+function worldArt(){const P=Object.entries(CITIES).map(([c,[n,x,y]])=>({c,x,y,n:count(c).length})),D=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),pth=(d,s='')=>`<path d="${d}"${s} vector-effect="non-scaling-stroke"/>`;
+  let ol='',rg0='',rg1='',rd='',rdl='',rdh='',rdg='',defs='',lt='',dk='';
+  {const mx=P.reduce((s,p)=>s+p.x,0)/P.length,my=P.reduce((s,p)=>s+p.y,0)/P.length,H=hull(P.map(p=>[p.x,p.y])).map(([x,y])=>{const L=Math.hypot(x-mx,y-my)||1;return [x+(x-mx)/L*380,y+(y-my)/L*320]}),r=rngOf('coast');let d='';
+   H.forEach((a,i)=>{const b=H[(i+1)%H.length];for(let j=0;j<14;j++){const t=j/14;d+=(d?'L':'M')+f1(a[0]+(b[0]-a[0])*t+(r()-.5)*60)+' '+f1(a[1]+(b[1]-a[1])*t+(r()-.5)*60)}});ol=pth(d+'Z')}
+  for(const p of P){const R=Math.max(170,Math.min(420,Math.min(...P.filter(q=>q!==p).map(q=>D(p,q)))*.5));if(p.n)rg1+=pth(blob(p.x,p.y,R,rngOf('rg'+p.c)));else rg0+=pth(blob(p.x,p.y,R,rngOf('rg'+p.c)))}
+  const E={};for(const p of P)P.filter(q=>q!==p).sort((a,b)=>D(a,p)-D(b,p)).slice(0,3).forEach(q=>{E[[p.c,q.c].sort().join('-')]=[p,q]});
+  let hi=0;for(const k in E){const [p,q]=E[k],L=D(p,q),d=wig(p.x,p.y,q.x,q.y,rngOf(k),Math.min(60,L*.06),Math.max(10,L/40|0));
+    if(p.n&&q.n)rdg+=pth(d);else if(p.n||q.n){const [o,c]=p.n?[p,q]:[q,p];defs+=`<linearGradient id="hg${hi}" gradientUnits="userSpaceOnUse" x1="${o.x}" y1="${o.y}" x2="${c.x}" y2="${c.y}"><stop offset="0" stop-color="#e5b54f" stop-opacity=".8"/><stop offset=".45" stop-color="#e5b54f" stop-opacity=".2"/><stop offset="1" stop-color="#1b2436"/></linearGradient>`;rdh+=pth(d,` stroke="url(#hg${hi++})"`)}else rd+=pth(d)}
+  for(const p of P){const r=rngOf('loc'+p.c),m=Math.min(p.n,8),N=p.n?14+3*m:8;
+    for(let i=0;i<N;i++){const a=r()*6.283,L=40+r()*(p.n?240+20*m:150),x=p.x+Math.cos(a)*L*1.15,y=p.y+Math.sin(a)*L*.85,d=wig(p.x,p.y,x,y,r,10,8)+(r()<.5?wig(x,y,x+Math.cos(a+1.4)*L*.4,y+Math.sin(a+1.4)*L*.35,r,6,4).replace('M','L'):'');if(p.n)rdl+=pth(d);else rd+=pth(d)}
+    if(p.n){const RM=150+24*m;lt+=`<circle cx="${p.x}" cy="${p.y}" r="${70+12*m}" fill="url(#core)"/>`;
+      for(let i=0,K=60+25*m;i<K;i++){const a=r()*6.283,q=Math.pow(r(),1.7),dd=q*RM,op=(.3+.7*r())*(1-q*.7);lt+=`<circle class="s${r()<.2?' tw':''}" cx="${f1(p.x+Math.cos(a)*dd*1.15)}" cy="${f1(p.y+Math.sin(a)*dd*.85)}" r="${f1(.8+r()*2.6*(1-q*.6))}" opacity="${op.toFixed(2)}"${r()<.2?` style="animation-delay:-${f1(r()*3)}s"`:''}/>`}}
+    else for(let i=0;i<7;i++){const a=r()*6.283,dd=r()*50;dk+=`<circle cx="${f1(p.x+Math.cos(a)*dd)}" cy="${f1(p.y+Math.sin(a)*dd)}" r="${f1(1+r()*1.5)}"/>`}}
+  return `<defs><radialGradient id="core"><stop offset="0" stop-color="#fff4cf"/><stop offset=".16" stop-color="#f7c65a" stop-opacity=".95"/><stop offset=".45" stop-color="#f59e0b" stop-opacity=".32"/><stop offset="1" stop-color="#f59e0b" stop-opacity="0"/></radialGradient>${defs}</defs><g class="ol">${ol}</g><g class="rg">${rg0}</g><g class="rg on">${rg1}</g><g class="rd">${rd}</g><g class="rdl">${rdl}</g><g class="rdh">${rdh}</g><g class="rdg">${rdg}</g><g class="dk">${dk}</g><g class="lt">${lt}</g>`}
+function streetsArt(W,H,seed){const r=rngOf('st'+seed),vert=r()<.4;let rv='',mn='',mj='',cl='';
+  {const b=(vert?W:H)*(.3+.4*r()),A=30+r()*60,ph=r()*6,len=vert?H:W;for(let t=-60;t<=len+60;t+=24){const o=b+Math.sin(t/len*Math.PI*1.7+ph)*A+Math.sin(t/len*Math.PI*4.1+ph*2)*A*.35;rv+=(rv?'L':'M')+(vert?f1(o)+' '+t:t+' '+f1(o))}}
+  const nx=5,ny=4,cw=W/nx,ch=H/ny;
+  for(let i=0;i<nx;i++)for(let j=0;j<ny;j++){const x0=i*cw,y0=j*ch,ang=(r()-.5)*70,sp=20+r()*16,sp2=sp*(1.2+r()),dg=Math.hypot(cw,ch)/2+8,id=`sc${i}${j}`;let s='';
+    for(let o=-dg;o<=dg;o+=sp)if(r()>.12)s+=`<line x1="${f1(-dg)}" y1="${f1(o)}" x2="${f1(dg)}" y2="${f1(o)}"/>`;
+    for(let o=-dg;o<=dg;o+=sp2)if(r()>.18)s+=`<line x1="${f1(o)}" y1="${f1(-dg)}" x2="${f1(o)}" y2="${f1(dg)}"/>`;
+    cl+=`<clipPath id="${id}"><rect x="${f1(x0+3)}" y="${f1(y0+3)}" width="${f1(cw-6)}" height="${f1(ch-6)}"/></clipPath>`;
+    mn+=`<g clip-path="url(#${id})"><g transform="translate(${f1(x0+cw/2)} ${f1(y0+ch/2)}) rotate(${f1(ang)})">${s}</g></g>`}
+  const cx=W*(.4+.2*r()),cy=H*(.45+.15*r()),dg=Math.hypot(W,H);
+  for(let i=0;i<8;i++){const a=i/8*6.283+r()*.4;mj+=`<path d="${wig(cx,cy,cx+Math.cos(a)*dg,cy+Math.sin(a)*dg,r,30,30)}"/>`}
+  mj+=`<path d="${blob(cx,cy,Math.min(W,H)*.22,r,40)}"/><path d="${blob(cx,cy,Math.min(W,H)*.42,r,50)}"/>`;
+  return `<svg width="${W}" height="${H}"><defs>${cl}</defs><g class="mn">${mn}</g><path class="rv0" d="${rv}"/><path class="rv" d="${rv}"/><g class="mj">${mj}</g></svg>`}
+function Fog(id){this.el=$(id);this.holes=[];this.rad={};this.dirty=true}
 Fog.prototype.size=Fog.prototype.mask=function(){this.dirty=true};
 Fog.prototype.draw=function(){let moving=false;const seen={};
   for(const h of this.holes){const c=this.rad[h.k]||0,n=reduce?h.r:c+(h.r-c)*.08;this.rad[h.k]=Math.abs(h.r-n)<.5?h.r:n;if(this.rad[h.k]!==h.r)moving=true;seen[h.k]=1}
   for(const k in this.rad)if(!seen[k])delete this.rad[k];
-  const ct=this.cur?140:0,nc=reduce?ct:this.cr+(ct-this.cr)*.1;this.cr=Math.abs(ct-nc)<.5?ct:nc;if(this.cr!==ct)moving=true;
   if(!this.dirty&&!moving)return;this.dirty=false;
-  const rg=(r,x,y,s)=>`radial-gradient(circle ${Math.max(1,Math.round(r))}px at ${Math.round(x)}px ${Math.round(y)}px,${s})`,m=[],g=[],b=[];
-  for(const h of this.holes){const r=this.rad[h.k]*1.15;if(r<2)continue;const a=.2+.3*(h.d||.5);
-    m.push(rg(r,h.x,h.y,'transparent 0,transparent 38%,rgba(0,0,0,.6) 74%,#000 100%'));
-    g.push(rg(r,h.x,h.y,`${AMB}${a.toFixed(2)}),${AMB}${(a*.35).toFixed(2)}) 42%,transparent 74%`))}
-  if(this.cr>2&&this.cl){m.push(rg(this.cr,this.cl[0],this.cl[1],'transparent 0,rgba(0,0,0,.65) 62%,#000 100%'));g.push(rg(this.cr,this.cl[0],this.cl[1],`${AMB}.08),transparent 78%`))}
-  for(const p of this.puffs)b.push(rg(p.r,p.x,p.y,`${HAZE}.26),${HAZE}.1) 50%,transparent 76%`));
-  b.push(`radial-gradient(ellipse 78% 72% at 50% 52%,${HAZE}.03) 0%,${HAZE}.07) 50%,${HAZE}.34) 100%)`);
-  this.el.style.backgroundImage=b.join(',');
-  this.el.style.webkitMaskImage=this.el.style.maskImage=m.length?m.join(','):'none';this.gl.style.backgroundImage=g.length?g.join(','):'none'};
+  const m=this.holes.filter(h=>this.rad[h.k]>2).map(h=>rg(this.rad[h.k]*1.1,h.x,h.y,'transparent 0,transparent 42%,rgba(0,0,0,.7) 78%,#000 100%'));
+  this.el.style.webkitMaskImage=this.el.style.maskImage=m.length?m.join(','):'none'};
 const wfog=new Fog('wfog'),cfog=new Fog('cfog');let active=null;
 const trail=(pre,i,x1,y1,x2,y2,o1,o2)=>{const L=Math.hypot(x2-x1,y2-y1)||1,ux=(x2-x1)/L,uy=(y2-y1)/L;x1+=ux*o1;y1+=uy*o1;x2-=ux*o2;y2-=uy*o2;
-  const dx=x2-x1,dy=y2-y1,cx=(x1+x2)/2-dy*.12,cy=(y1+y2)/2+dx*.12,f=v=>v.toFixed(1);
-  return `<linearGradient id="${pre}${i}" gradientUnits="userSpaceOnUse" x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}"><stop offset="0" stop-color="#d99b52" stop-opacity=".8"/><stop offset=".55" stop-color="#d99b52" stop-opacity=".35"/><stop offset="1" stop-color="#d6dcdb" stop-opacity="0"/></linearGradient><path d="M${f(x1)} ${f(y1)}Q${f(cx)} ${f(cy)} ${f(x2)} ${f(y2)}" stroke="url(#${pre}${i})" vector-effect="non-scaling-stroke"/>`};
+  const dx=x2-x1,dy=y2-y1,cx=(x1+x2)/2-dy*.12,cy=(y1+y2)/2+dx*.12;
+  return `<linearGradient id="${pre}${i}" gradientUnits="userSpaceOnUse" x1="${f1(x1)}" y1="${f1(y1)}" x2="${f1(x2)}" y2="${f1(y2)}"><stop offset="0" stop-color="#e5b54f" stop-opacity=".85"/><stop offset=".55" stop-color="#e5b54f" stop-opacity=".3"/><stop offset="1" stop-color="#26324d" stop-opacity=".9"/></linearGradient><path d="M${f1(x1)} ${f1(y1)}Q${f1(cx)} ${f1(cy)} ${f1(x2)} ${f1(y2)}" stroke="url(#${pre}${i})" vector-effect="non-scaling-stroke"/>`};
 (function loop(t){if(active)active.draw(t);requestAnimationFrame(loop)})(0);
 
 /* ---------- общая карта ---------- */
 const cam={x:0,y:0,k:.5},world=$('world'),camEl=$('cam');
 world.style.width=WW+'px';world.style.height=WH+'px';
 const count=c=>st.sel.filter(id=>by[id].c===c);
-function apply(){world.style.transform=`translate(${cam.x}px,${cam.y}px) scale(${cam.k})`;wfog.holes=[];wfog.puffs=[];
-  for(const c in CITIES){const n=count(c).length,x=CITIES[c][1]*cam.k+cam.x,y=CITIES[c][2]*cam.k+cam.y;if(n)wfog.holes.push({k:c,x,y,r:(300+40*Math.min(n,8))*cam.k,d:Math.min(1,.3+n/8)});else wfog.puffs.push({x,y,r:230*cam.k})}
+function apply(){world.style.transform=`translate(${cam.x}px,${cam.y}px) scale(${cam.k})`;wfog.holes=[];
+  for(const c in CITIES){const n=count(c).length;if(n)wfog.holes.push({k:c,x:CITIES[c][1]*cam.k+cam.x,y:CITIES[c][2]*cam.k+cam.y,r:(300+40*Math.min(n,8))*cam.k})}
   wfog.mask()}
 function fit(){const vw=camEl.clientWidth,vh=camEl.clientHeight,xs=[],ys=[];for(const c in CITIES){if(count(c).length||true){xs.push(CITIES[c][1]);ys.push(CITIES[c][2])}}
   const x0=Math.min(...xs)-260,x1=Math.max(...xs)+260,y0=Math.min(...ys)-300,y1=Math.max(...ys)+220;cam.k=Math.min(vw/(x1-x0),vh/(y1-y0),1.4);cam.x=(vw-(x1-x0)*cam.k)/2-x0*cam.k;cam.y=(vh-(y1-y0)*cam.k)/2-y0*cam.k+30;apply()}
@@ -347,10 +398,8 @@ function worldView(){
   const all=st.sel.length;$('hcount').textContent=all;$('wstat').textContent=`${all} ${plural(all,'исполнитель','исполнителя','исполнителей')} в ${Object.keys(CITIES).filter(c=>count(c).length).length} городах`;
   $('cities').innerHTML=Object.entries(CITIES).map(([c,[n,x,y]])=>{const ids=count(c);if(!ids.length)return `<div class="cityn off" style="left:${x}px;top:${y}px"><span class="c"></span><b>${n}</b></div>`;
     const names=ids.slice(0,3).map(id=>by[id].n).join(', ')+(ids.length>3?` и ещё ${ids.length-3}`:'');
-    return `<button class="cityn" data-c="${c}" style="left:${x}px;top:${y}px;--d:${110+22*Math.min(ids.length,8)}px"><span class="c">${ids.length}${OK}</span><b>${n}</b><small>${names}</small></button>`}).join('');
-  const pairs={};for(const id of st.sel)for(const r of by[id].rel){const a=by[id].c,b=by[r].c;if(a!==b&&!st.sel.includes(r)&&!count(b).length)pairs[a+'>'+b]=[a,b]}
-  const sv=$('wpaths');sv.setAttribute('width',WW);sv.setAttribute('height',WH);
-  sv.innerHTML=Object.values(pairs).map(([a,b],i)=>trail('wt',i,CITIES[a][1],CITIES[a][2],CITIES[b][1],CITIES[b][2],(110+22*Math.min(count(a).length,8))/2+14,46)).join('');
+    return `<button class="cityn" data-c="${c}" style="left:${x}px;top:${y}px;--d:${90+14*Math.min(ids.length,8)}px"><span class="c"></span><b>${n}</b><small>${ids.length} · ${names}</small></button>`}).join('');
+  const sv=$('wart');sv.setAttribute('width',WW);sv.setAttribute('height',WH);sv.setAttribute('viewBox',`0 0 ${WW} ${WH}`);sv.innerHTML=worldArt();
   wfog.size(camEl.clientWidth,camEl.clientHeight,Math.min(2,devicePixelRatio||1));active=wfog;
 }
 {const ptr=new Map();let start=null,moved=0,pinch=null;
@@ -379,14 +428,15 @@ function place(){const el=$('cityv'),W=el.clientWidth,H=el.clientHeight,ids=coun
   pos={};ids.forEach((id,i)=>{const a=i*2.39996+.9,rr=n===1?0:108*Math.sqrt(i+.4)*s*k;pos[id]=[cxp+Math.cos(a)*rr*1.25,cyp+Math.sin(a)*rr]});
   cfog.holes=ids.map(id=>({k:id,x:pos[id][0],y:pos[id][1],r:(170+150*depth(id))*Math.max(nk,.8),d:depth(id)}));
   const sib={},D=185*s*Math.max(k,.6),OFF=[0,.8,-.8,1.6,-1.6,2.4,-2.4,3.1];fogIds.forEach((id,i)=>{const o=srcOf(id,ids),p=pos[o],j=sib[o]=(sib[o]||0)+1,a=ids.length===1?i*6.283/fogIds.length:Math.atan2(p[1]-cyp,p[0]-cxp)+OFF[j-1];pos[id]=[p[0]+Math.cos(a)*D*1.2,p[1]+Math.sin(a)*D]});
- cfog.puffs=fogIds.map(id=>({x:pos[id][0],y:pos[id][1],r:120*Math.max(nk,.7)}));cfog.mask()}
+  const gm=ids.map(id=>rg((150+150*depth(id))*Math.max(nk,.8),pos[id][0],pos[id][1],'#000 0,rgba(0,0,0,.55) 40%,transparent 100%')).join(',')||'linear-gradient(transparent,transparent)',sg=$('sgold').style;sg.webkitMaskImage=sg.maskImage=gm;
+  cfog.mask()}
 const srcOf=(id,ids)=>ids.find(o=>by[o].rel.includes(id))||ids[0];
 function nodes(){const ids=count(st.city),el=$('cityv'),src=id=>srcOf(id,ids);
   $('field').innerHTML=`<svg class="paths" width="${el.clientWidth}" height="${el.clientHeight}">${fogIds.map((id,i)=>{const a=pos[src(id)],b=pos[id];return trail('ct',i,a[0],a[1],b[0],b[1],(90+30*depth(src(id)))*nk/2+10,70*nk/2+8)}).join('')}</svg>`+fogIds.map(id=>`<button class="node fogged" data-id="${id}" style="left:${pos[id][0]}px;top:${pos[id][1]}px;--sz:${70*nk}px" aria-label="Открыть: ${by[id].n}"><span class="disc"></span><b>${by[id].n}</b><small>открыть из тумана</small></button>`).join('')+ids.map(id=>{const a=by[id],p=pos[id],r=depth(id),d=st.dep[id]||{a:[],s:[]};
     return `<button class="node${cur===id?' sel':''}" data-id="${id}" style="left:${p[0]}px;top:${p[1]}px;--r:${r};--sz:${(90+30*r)*nk}px;--okk:${r>0?1:0}"><span class="ph"><em>${mono(a.n)}</em>${OK}</span><b>${a.n}</b><small${(st.boost||{})[id]?' class="beacon"':''}>${d.a.length||d.s.length?`${d.a.length} альб. · ${d.s.length} песен`:(st.boost||{})[id]?'маяк из Spotify':'отметь альбомы и песни'}</small></button>`}).join('');
   $('field').classList.toggle('dense',nk<.8);
   $('cstat').textContent=`${ids.length} ${plural(ids.length,'исполнитель','исполнителя','исполнителей')}`}
-function cityView(){const el=$('cityv');$('cname').textContent=CITIES[st.city][0];cur=null;$('side').classList.remove('on');cfog.size(el.clientWidth,el.clientHeight,Math.min(2,devicePixelRatio||1));place();nodes();active=cfog}
+function cityView(){const el=$('cityv'),art=streetsArt(el.clientWidth,el.clientHeight,st.city);$('sbase').innerHTML=art;$('sgold').innerHTML=art;$('cname').textContent=CITIES[st.city][0];cur=null;$('side').classList.remove('on');cfog.size(el.clientWidth,el.clientHeight,Math.min(2,devicePixelRatio||1));place();nodes();active=cfog}
 $('field').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(!b)return;cur=b.dataset.id;
   if(b.classList.contains('fogged')){st.sel.push(cur);if(!st.shown.includes(cur))st.shown.push(cur);save();$('hcount').textContent=st.sel.length}
   place();nodes();side();$('side').classList.add('on')});
