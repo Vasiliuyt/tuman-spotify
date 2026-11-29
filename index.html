@@ -98,6 +98,7 @@ button{font:inherit;color:inherit}
 .node .ok{transform:scale(var(--okk,0));transition:transform .25s}
 .node b{font-weight:700;font-size:16px;text-shadow:0 1px 10px #000}
 .node small{color:#bdbdc4;font-size:13px;text-shadow:0 1px 8px #000}
+.dense .node small{display:none}.dense .node b{font-size:14px}
 .node.sel .ph{box-shadow:0 0 0 4px var(--lime),0 0 60px 12px rgba(205,242,107,.25)}
 .node:focus-visible,.cityn:focus-visible{outline:2px solid var(--lime);outline-offset:6px;border-radius:12px}
 .side{position:absolute;right:12px;top:96px;bottom:12px;width:min(420px,calc(100% - 24px));z-index:8;background:#1b1b1f;border:1px solid var(--line);border-radius:22px;transform:translateX(110%);transition:transform .45s cubic-bezier(.3,.8,.2,1);overflow:auto;padding:24px 22px 34px;box-shadow:0 20px 60px -20px #000}
@@ -199,16 +200,52 @@ const A=[
 {id:'sektor',c:'vrn',n:'Сектор Газа',al:[['Колхозный панк',1991],['Газовая атака',1996]],s:['Туман','Лирика','Пора домой','Демобилизация','30 лет'],rel:['kish','grob','leningrad'],hid:1},
 {id:'billys',c:'spb',n:'Billy’s Band',al:[],s:['На его месте должен быть я','Зимний сон','Дорожная'],rel:['leningrad','tequila','aquarium'],hid:1},
 {id:'littlebig',c:'spb',n:'Little Big',al:[],s:['Skibidi','UNO'],rel:['leningrad','monetochka','shortparis'],hid:1},
-{id:'oxxxy',c:'spb',n:'Oxxxymiron',al:[['Вечный жид',2011],['Горгород',2015],['Красота и уродство',2021]],s:['Где нас нет','Город под подошвой'],rel:['monetochka','shortparis','grob'],hid:1}
+{id:'oxxxy',c:'spb',n:'Oxxxymiron',al:[['Вечный жид',2011],['Горгород',2015],['Красота и уродство',2021]],s:['Где нас нет','Город под подошвой'],rel:['monetochka','shortparis','grob'],hid:1},
+{id:'tv',c:'spb',n:'Телевизор',al:[],s:['Выйти из-под контроля','Твой папа — фашист'],rel:['alisa','kino','nol'],hid:1},
+{id:'nol',c:'spb',n:'Ноль',al:[],s:['Человек и кошка','Иду, курю'],rel:['tv','auktyon','chizh'],hid:1},
+{id:'sekret',c:'spb',n:'Секрет',al:[],s:['Привет','Именинница','Моя любовь на пятом этаже','Ленинградское время'],rel:['bravo','zoopark','mashina'],hid:1},
+{id:'tancy',c:'spb',n:'Танцы Минус',al:[],s:['Половинка','Город'],rel:['splin','zveri','uma'],hid:1},
+{id:'chizh',c:'spb',n:'Чиж & Co',al:[],s:['Фантом','Перекрёсток','О любви'],rel:['ddt','chaif','nol'],hid:1},
+{id:'bravo',c:'msk',n:'Браво',al:[],s:['Я — то, что надо','Этот город','Любите, девушки','Дорога в облака'],rel:['sekret','mashina','billys']},
+{id:'zvukimu',c:'msk',n:'Звуки Му',al:[['Простые вещи',1988]],s:['Серый голубь','Крым'],rel:['auktyon','grob','borzov'],hid:1},
+{id:'krem',c:'msk',n:'Крематорий',al:[],s:['Мусорный ветер','Катманду','Безобразная Эльза'],rel:['aquarium','mashina','voskr']},
+{id:'chkofe',c:'msk',n:'Чёрный кофе',al:[['Светлый металл',1987]],s:['Владимирская Русь'],rel:['aria','alisa','melnica'],hid:1},
+{id:'melnica',c:'msk',n:'Мельница',al:[['Дорога сна',2003],['Перевал',2005]],s:['Ночная кобыла','Дороги','Королевна'],rel:['kish','aquarium','chkofe']},
+{id:'krovostok',c:'msk',n:'Кровосток',al:[['Река надёжнее моста',2004],['Сквозное',2006]],s:['Биография','Сфинкс'],rel:['leningrad','oxxxy','dolphin'],hid:1},
+{id:'dolphin',c:'msk',n:'Дельфин',al:[],s:['Весна','Я буду жить'],rel:['mnogo','krovostok','ic3peak'],hid:1},
+{id:'ic3peak',c:'msk',n:'Ic3peak',al:[['До свидания',2020]],s:['Смерти больше нет','Сказка'],rel:['shortparis','elektro','molchat'],hid:1},
+{id:'visokos',c:'msk',n:'Високосный год',al:[],s:['Лучшая песня о любви','Тихий огонёк моей души'],rel:['splin','snipers','tancy'],hid:1},
+{id:'nogu',c:'msk',n:'Ногу свело!',al:[],s:['Хару мамбуру'],rel:['borzov','zhuki','mumiy'],hid:1},
+{id:'zhuki',c:'msk',n:'Жуки',al:[],s:['Батарейка'],rel:['nogu','leningrad','sektor'],hid:1},
+{id:'mnogo',c:'msk',n:'Многоточие',al:[],s:['В жизни так бывает'],rel:['kasta','dolphin','basta'],hid:1},
+{id:'borzov',c:'msk',n:'Найк Борзов',al:[],s:['Лошадка','Последняя песня','Верхом на звезде'],rel:['nogu','mumiy','zvukimu'],hid:1},
+{id:'mirazh',c:'msk',n:'Мираж',al:[],s:['Музыка нас связала'],rel:['maj','tehno','kombinacia'],hid:1},
+{id:'tehno',c:'msk',n:'Технология',al:[],s:['Нажми на кнопку','Странные танцы'],rel:['mirazh','kino','bravo'],hid:1},
+{id:'tatu',c:'msk',n:'t.A.T.u.',al:[['200 по встречной',2001]],s:['Я сошла с ума','Нас не догонят'],rel:['zemfira','monetochka','ic3peak']},
+{id:'voskr',c:'msk',n:'Воскресение',al:[],s:['Кто виноват'],rel:['mashina','krem','aquarium'],hid:1},
+{id:'smysl',c:'ekb',n:'Смысловые галлюцинации',al:[],s:['Вечно молодой','Звёзды 3000','Розовые очки'],rel:['agata','nautilus','splin']},
+{id:'chicherina',c:'ekb',n:'Чичерина',al:[],s:['Ту-лу-ла','Жара'],rel:['zemfira','smysl','snipers'],hid:1},
+{id:'lumen',c:'ufa',n:'Lumen',al:[],s:['Сид и Нэнси','Гореть','Государство'],rel:['kish','smysl','ddt']},
+{id:'kasta',c:'rnd',n:'Каста',al:[['Громче воды, выше травы',2002]],s:['Вокруг шум'],rel:['basta','mnogo','krovostok'],hid:1},
+{id:'basta',c:'rnd',n:'Баста',al:[],s:['Моя игра','Сансара','Выпускной (Медлячок)'],rel:['kasta','husky','oxxxy']},
+{id:'lyapis',c:'minsk',n:'Ляпис Трубецкой',al:[],s:['Капитал','Воины света','Евпатория','Ау'],rel:['leningrad','sektor','molchat']},
+{id:'molchat',c:'minsk',n:'Молчат Дома',al:[['С крыш наших домов',2017],['Этажи',2018],['Монумент',2020]],s:['Судно (Борис Рыжий)','Танцевать'],rel:['kino','elektro','ic3peak']},
+{id:'kalinov',c:'nsk',n:'Калинов мост',al:[],s:['Родная'],rel:['ddt','grob','yanka'],hid:1},
+{id:'yanka',c:'nsk',n:'Янка Дягилева',al:[],s:['Нюркина песня','Домой','От большого ума'],rel:['grob','kalinov','zemfira'],hid:1},
+{id:'uma',c:'nn',n:'Uma2rman',al:[],s:['Проститься','Ночной дозор'],rel:['tancy','zveri','bi2'],hid:1},
+{id:'maj',c:'orb',n:'Ласковый май',al:[],s:['Белые розы','Седая ночь','Розовый вечер'],rel:['mirazh','kombinacia','sektor'],hid:1},
+{id:'husky',c:'uu',n:'Хаски',al:[],s:['Пуля-дура','Черным-черно'],rel:['oxxxy','krovostok','grob'],hid:1},
+{id:'kombinacia',c:'sar',n:'Комбинация',al:[],s:['Бухгалтер','American Boy'],rel:['maj','mirazh','tehno'],hid:1}
 ];
-const CITIES={spb:['Петербург',520,470],msk:['Москва',1180,760],vrn:['Воронеж',1120,1090],ufa:['Уфа',1680,800],ekb:['Екатеринбург',1840,470],omsk:['Омск',2200,640],vlad:['Владивосток',2700,1000]};
-const WW=3000,WH=1300;
+const CITIES={spb:['Петербург',620,420],minsk:['Минск',480,860],msk:['Москва',1100,760],vrn:['Воронеж',1000,1180],rnd:['Ростов-на-Дону',880,1520],nn:['Нижний Новгород',1520,600],sar:['Саратов',1480,1220],orb:['Оренбург',1960,1360],ufa:['Уфа',1960,980],ekb:['Екатеринбург',2200,640],omsk:['Омск',2620,820],nsk:['Новосибирск',3020,920],uu:['Улан-Удэ',3520,1200],vlad:['Владивосток',4020,1420]};
+const WW=4300,WH=1750;
 const by=Object.fromEntries(A.map(a=>[a.id,a])),$=id=>document.getElementById(id);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const mono=n=>{const w=n.replace(/[«»’]/g,'').split(/[\s-]+/).filter(x=>x.length>1);return (w.length>1?w[0][0]+w[1][0]:(w[0].length<=3?w[0]:w[0][0])).toUpperCase()};
 const BASE=A.filter(a=>!a.hid).map(a=>a.id);
 let st={sel:[],shown:[...BASE],from:{},added:{},dep:{},boost:{},step:'start',city:null};
 try{const s=JSON.parse(localStorage.getItem('tuman-map')||'null');if(s&&Array.isArray(s.sel))st=Object.assign(st,s)}catch(e){}
+st.sel=st.sel.filter(id=>by[id]);st.shown=[...new Set([...st.shown.filter(id=>by[id]),...BASE])];
 const save=()=>{try{localStorage.setItem('tuman-map',JSON.stringify(st))}catch(e){}};
 const depth=id=>{const d=st.dep[id]||{a:[],s:[]},a=by[id],tot=a.al.length+a.s.length;return Math.max((st.boost||{})[id]||0,tot?(d.a.length+d.s.length)/tot:0)};
 const plural=(n,a,b,c)=>n%10===1&&n%100!==11?a:n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?b:c;
@@ -307,14 +344,16 @@ $('zfit').onclick=fit;
 $('more').onclick=()=>{st.step='pick';save();go()};
 
 /* ---------- страница города ---------- */
-let cur=null,pos={};
+let cur=null,pos={},nk=1;
 function place(){const el=$('cityv'),W=el.clientWidth,H=el.clientHeight,ids=count(st.city),n=ids.length,narrow=W<700;
   const cxp=W/2-(cur&&!narrow?190:0),cyp=narrow&&cur?H*.3:H/2+40,s=Math.min(W/900,H/700,1.25);
-  pos={};ids.forEach((id,i)=>{const a=i*2.39996+.9,rr=n===1?0:108*Math.sqrt(i+.4)*s;pos[id]=[cxp+Math.cos(a)*rr*1.25,cyp+Math.sin(a)*rr]});
-  cfog.holes=ids.map(id=>({k:id,x:pos[id][0],y:pos[id][1],r:150+150*depth(id)}));cfog.mask()}
+  const R=108*s*Math.sqrt(Math.max(n-.6,.4)),ax=(narrow||!cur?W:W-380)/2-80,ay=narrow&&cur?H*.25:H/2-170,k=n>1?Math.min(1,ax/(R*1.25),ay/R):1;nk=Math.max(.5,k);
+  pos={};ids.forEach((id,i)=>{const a=i*2.39996+.9,rr=n===1?0:108*Math.sqrt(i+.4)*s*k;pos[id]=[cxp+Math.cos(a)*rr*1.25,cyp+Math.sin(a)*rr]});
+  cfog.holes=ids.map(id=>({k:id,x:pos[id][0],y:pos[id][1],r:(150+150*depth(id))*nk}));cfog.mask()}
 function nodes(){const ids=count(st.city);
   $('field').innerHTML=ids.map(id=>{const a=by[id],p=pos[id],r=depth(id),d=st.dep[id]||{a:[],s:[]};
-    return `<button class="node${cur===id?' sel':''}" data-id="${id}" style="left:${p[0]}px;top:${p[1]}px;--r:${r};--sz:${90+30*r}px;--okk:${r>0?1:0}"><span class="ph"><em>${mono(a.n)}</em>${OK}</span><b>${a.n}</b><small${(st.boost||{})[id]?' class="beacon"':''}>${d.a.length||d.s.length?`${d.a.length} альб. · ${d.s.length} песен`:(st.boost||{})[id]?'маяк из Spotify':'отметь альбомы и песни'}</small></button>`}).join('');
+    return `<button class="node${cur===id?' sel':''}" data-id="${id}" style="left:${p[0]}px;top:${p[1]}px;--r:${r};--sz:${(90+30*r)*nk}px;--okk:${r>0?1:0}"><span class="ph"><em>${mono(a.n)}</em>${OK}</span><b>${a.n}</b><small${(st.boost||{})[id]?' class="beacon"':''}>${d.a.length||d.s.length?`${d.a.length} альб. · ${d.s.length} песен`:(st.boost||{})[id]?'маяк из Spotify':'отметь альбомы и песни'}</small></button>`}).join('');
+  $('field').classList.toggle('dense',nk<.8);
   $('cstat').textContent=`${ids.length} ${plural(ids.length,'исполнитель','исполнителя','исполнителей')}`}
 function cityView(){const el=$('cityv');$('cname').textContent=CITIES[st.city][0];cur=null;$('side').classList.remove('on');cfog.size(el.clientWidth,el.clientHeight,Math.min(2,devicePixelRatio||1));place();nodes();active=cfog}
 $('field').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(!b)return;cur=b.dataset.id;place();nodes();side();$('side').classList.add('on')});
@@ -342,9 +381,9 @@ function go(){if(st.step==='city'&&!count(st.city||'').length)st.step='world';if
 
 /* ---------- Spotify (PKCE, без библиотек) ---------- */
 const CLIENT_ID='1e3724691b50401e92a70e740cdd1707',REDIRECT=location.origin+location.pathname,SCOPES='user-top-read user-library-read';
-const ALIAS={kino:['кино','kino'],aquarium:['аквариум','aquarium'],ddt:['ддт','ddt'],alisa:['алиса','alisa'],nautilus:['наутилус помпилиус','nautilus pompilius'],splin:['сплин','splean','splin'],kish:['король и шут','korol i shut'],leningrad:['ленинград','leningrad'],zemfira:['земфира','zemfira'],mumiy:['мумий тролль','mumiy troll'],agata:['агата кристи','agata kristi'],bi2:['би 2','bi 2'],mashina:['машина времени','mashina vremeni'],grob:['гражданская оборона','grazhdanskaya oborona'],zveri:['звери','zveri'],animal:['animal джаz','animal jazz'],shortparis:['shortparis'],monetochka:['монеточка','monetochka'],zoopark:['зоопарк','zoopark'],piknik:['пикник','piknik'],elektro:['электрофорез','elektroforez'],auktyon:['аукцыон','auktyon'],tequila:['tequilajazzz'],chaif:['чайф','chaif'],snipers:['ночные снайперы','nochnye snaipery'],aria:['ария','aria'],sektor:['сектор газа','sektor gaza'],billys:['billy s band'],littlebig:['little big'],oxxxy:['oxxxymiron']};
+const LAT={kino:['kino'],aquarium:['aquarium'],ddt:['ddt'],alisa:['alisa'],nautilus:['nautilus pompilius'],splin:['splean','splin'],kish:['korol i shut'],leningrad:['leningrad'],zemfira:['zemfira'],mumiy:['mumiy troll'],agata:['agata kristi'],bi2:['bi 2'],mashina:['mashina vremeni'],grob:['grazhdanskaya oborona'],zveri:['zveri'],animal:['animal jazz'],monetochka:['monetochka'],zoopark:['zoopark'],piknik:['piknik'],elektro:['elektroforez'],auktyon:['auktyon'],chaif:['chaif'],snipers:['nochnye snaipery'],aria:['aria'],sektor:['sektor gaza'],billys:['billy s band'],tv:['televizor'],nol:['nol'],sekret:['sekret'],tancy:['tancy minus'],chizh:['chizh co'],bravo:['bravo'],zvukimu:['zvuki mu'],krem:['krematorij','krematoriy'],melnica:['melnitsa'],krovostok:['krovostok'],dolphin:['dolphin'],visokos:['visokosnyy god'],nogu:['nogu svelo'],zhuki:['zhuki'],mnogo:['mnogotochie'],borzov:['naik borzov'],mirazh:['mirage','mirazh'],tehno:['tekhnologiya'],tatu:['tatu','тату'],voskr:['voskresenie'],smysl:['smyslovye gallyutsinatsii'],chicherina:['chicherina'],kasta:['kasta'],basta:['basta'],lyapis:['lyapis trubetskoy'],molchat:['molchat doma'],kalinov:['kalinov most'],yanka:['yanka'],maj:['laskovyy may','laskovy may'],husky:['husky'],kombinacia:['kombinatsiya']};
 const norm=t=>String(t||'').toLowerCase().replace(/ё/g,'е').replace(/[^a-zа-я0-9]+/g,' ').trim();
-const NAME={};for(const id in ALIAS)for(const n of ALIAS[id])NAME[norm(n)]=id;
+const NAME={};for(const a of A)for(const n of [a.n,...(LAT[a.id]||[])])NAME[norm(n)]=a.id;
 const match=n=>NAME[norm(n)];
 const b64url=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 const msg=t=>{$('authMsg').textContent=t};
