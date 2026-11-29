@@ -51,7 +51,8 @@ async function go() {
   localStorage.setItem('ver', v);
   const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(v));
   const c = btoa(String.fromCharCode(...new Uint8Array(d))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
-  location.href = 'https://spotify.com;
+  const base = atob('aHR0cHM6Ly9hY2NvdW50cy5zcG90aWZ5LmNvbS9hdXRob3JpemU=');
+  location.href = base + '?response_type=code&client_id=' + cid + '&scope=user-top-read%20user-library-read&redirect_uri=' + encodeURIComponent(uri) + '&code_challenge_method=S256&code_challenge=' + c;
 }
 
 async function init() {
