@@ -130,7 +130,30 @@ button{font:inherit;color:inherit}
 .page .ghost{border-color:#1f2c30;background:rgba(16,24,26,.9)}
 .meta{color:#9fb3b5;font-size:15px;margin:8px 0 0}
 .page h3{margin:48px 0 14px;font-size:12px;font-weight:600;letter-spacing:.16em;color:#6f8a8c}
-.track{position:relative;height:240px}
+.track{position:relative}
+.vrow{all:unset;box-sizing:border-box;position:absolute;left:0;right:0;height:40px;transform:translateY(-50%);display:grid;grid-template-columns:56px 44px minmax(0,1fr);align-items:center;cursor:pointer;border-radius:12px}
+.vrow:hover{background:rgba(255,255,255,.03)}
+.vy{font-size:13px;letter-spacing:.06em;color:#6f8a8c}
+.vp{position:relative;width:44px;height:40px}
+.vp .rg{left:calc(50% - var(--R)/2);top:calc(50% - var(--R)/2)}
+.vp .orb{position:absolute;left:calc(50% - var(--o)/2);top:calc(50% - var(--o)/2);width:var(--o);height:var(--o);border-radius:50%;background:#fff;box-shadow:0 0 10px rgba(255,255,255,.35);transition:transform .2s}
+.vrow:hover .orb{transform:scale(1.4)}
+.vt{display:flex;align-items:baseline;gap:12px;min-width:0;padding-left:6px;transition:filter .3s,opacity .3s}
+.vt b{font-weight:600;font-size:16px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vt small{font-size:12px;color:#9fb3b5;white-space:nowrap}
+.vrow.fogged .orb{background:rgba(255,255,255,.45);box-shadow:none;filter:blur(1.2px)}
+.vrow.fogged .rg{opacity:.5}
+.vrow.fogged .vt{filter:blur(.7px);opacity:.6}
+.vrow.fogged:hover .vt,.vrow.fogged:focus-visible .vt{filter:none;opacity:1}
+.vrow.fogged:hover .orb,.vrow.fogged:focus-visible .orb{filter:none}
+.vrow:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.card{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 20px;margin:24px 0 0;font-size:14px}
+.card dt{color:#6f8a8c}.card dd{margin:0;color:#e8eeee}
+.sdots{display:flex;gap:8px;margin-top:28px}
+.sdots span{width:8px;height:8px;border-radius:50%;border:1.5px solid rgba(255,255,255,.5)}
+.sdots .done{background:#fff;border-color:#fff}
+.sdots .now{border-color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.15)}
+.sdots .none{border-color:rgba(255,255,255,.15)}
 .songs{list-style:none;margin:0;padding:0;max-width:520px}
 .song{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:flex;align-items:center;gap:12px;min-height:48px;border-bottom:1px solid #1a2427;color:#7f9294;font-weight:500}
 .song::before{content:"";width:18px;height:18px;border-radius:50%;border:1.5px solid #3a4f52;flex:none;box-sizing:border-box}
@@ -205,10 +228,44 @@ button{font:inherit;color:inherit}
 
 <script>
 {
-// Данные. g — жанр. al — альбомы: t — название, y — год, story — шаги истории (пиши так: story:['Первый шаг…','Второй шаг…'])
+// ДАННЫЕ
+// g — жанр. al — альбомы. У каждого альбома:
+//   t — название, y — год,
+//   story — 6 шагов истории по шаблону: ['Где мы','Замысел','Запись','Звук','Выход','След'] (пустые '' — шаг ещё не написан),
+//   lineup — состав, place — где записан, start — с какой песни начать.
+const STEPS=['Где мы','Замысел','Запись','Звук','Выход','След'];
 const A=[
-{id:'kino',c:'spb',n:'Кино',g:'Новая волна',al:[{t:'45',y:1982,story:[]},{t:'Начальник Камчатки',y:1984,story:[]},{t:'Группа крови',y:1988,story:[]},{t:'Звезда по имени Солнце',y:1989,story:[]},{t:'Чёрный альбом',y:1990,story:[]}],s:['Группа крови','Звезда по имени Солнце','Кукушка','Перемен','Пачка сигарет','Восьмиклассница'],rel:['aquarium']},
-{id:'aquarium',c:'spb',n:'Аквариум',g:'Рок',al:[{t:'Треугольник',y:1981,story:[]},{t:'Радио Африка',y:1983,story:[]},{t:'День Серебра',y:1984,story:[]},{t:'Равноденствие',y:1987,story:[]}],s:['Город золотой','Поезд в огне','Рок-н-ролл мёртв','Сестра','Капитан Воронин'],rel:['kino']}
+{id:'kino',c:'spb',n:'Кино',g:'Новая волна',rel:['aquarium','splin'],al:[
+  {t:'45',y:1982,story:['','','','','',''],lineup:'',place:'',start:''},
+  {t:'Начальник Камчатки',y:1984,story:['','','','','',''],lineup:'',place:'',start:''},
+  {t:'Группа крови',y:1988,story:['','','','','',''],lineup:'',place:'',start:''},
+  {t:'Звезда по имени Солнце',y:1989,story:['','','','','',''],lineup:'',place:'',start:''},
+  {t:'Чёрный альбом',y:1990,story:['','','','','',''],lineup:'',place:'',start:''}],
+ s:['Группа крови','Звезда по имени Солнце','Кукушка','Перемен','Пачка сигарет','Восьмиклассница']},
+{id:'aquarium',c:'spb',n:'Аквариум',g:'Рок',rel:['kino','splin'],al:[
+  {t:'Треугольник',y:1981,story:['','','','','',''],lineup:'',place:'',start:''},
+  {t:'Радио Африка',y:1983,story:['','','','','',''],lineup:'',place:'',start:''},
+  {t:'День Серебра',y:1984,story:['','','','','',''],lineup:'',place:'',start:''},
+  {t:'Равноденствие',y:1987,story:['','','','','',''],lineup:'',place:'',start:''}],
+ s:['Город золотой','Поезд в огне','Рок-н-ролл мёртв','Сестра','Капитан Воронин']},
+{id:'splin',c:'spb',n:'Сплин',g:'Рок',rel:['aquarium','kino'],al:[
+  {t:'Пыльная быль',y:1994,story:['','','','','',''],lineup:'',place:'',start:''},
+  {t:'Коллекционер оружия',y:1996,story:['','','','','',''],lineup:'',place:'',start:''},
+  {t:'Фонарь под глазом',y:1997,story:['','','','','',''],lineup:'',place:'',start:''},
+  {t:'Гранатовый альбом',y:1998,story:['','','','','',''],lineup:'',place:'',start:''},
+  {t:'Альтависта',y:1999,story:['','','','','',''],lineup:'',place:'',start:''},
+  {t:'25-й кадр',y:2001,story:['','','','','',''],lineup:'',place:'',start:''},
+  {t:'Новые люди',y:2003,story:['','','','','',''],lineup:'',place:'',start:''},
+  {t:'Реверсивная хроника событий',y:2004,story:['','','','','',''],lineup:'',place:'',start:''},
+  {t:'Раздвоение личности',y:2007,story:['','','','','',''],lineup:'',place:'',start:''},
+  {t:'Сигнал из космоса',y:2009,story:['','','','','',''],lineup:'',place:'',start:''},
+  {t:'Обман зрения',y:2012,story:['','','','','',''],lineup:'',place:'',start:''},
+  {t:'Резонанс. Часть 1',y:2014,story:['','','','','',''],lineup:'',place:'',start:''},
+  {t:'Резонанс. Часть 2',y:2014,story:['','','','','',''],lineup:'',place:'',start:''},
+  {t:'Ключ к шифру',y:2016,story:['','','','','',''],lineup:'',place:'',start:''},
+  {t:'Встречная полоса',y:2018,story:['','','','','',''],lineup:'',place:'',start:''},
+  {t:'Вира и майна',y:2020,story:['','','','','',''],lineup:'',place:'',start:''}],
+ s:['Выхода нет','Орбит без сахара','Романс','Моё сердце','Линия жизни']}
 ];
 const GEO={spb:['Петербург',59.94,30.31]};
 const KX=90*Math.cos(54*Math.PI/180),KY=90,PAD=420;
@@ -321,27 +378,32 @@ $('axis').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(
   if(!st.sel.includes(id)){st.sel.push(id);if(!st.shown.includes(id))st.shown.push(id)}st.art=id;st.step='artist';save();go()});
 $('back').onclick=()=>{st.step='world';save();go()};
 
-/* ---------- артист: ось альбомов ---------- */
-function artistView(){const a=by[st.art],d=dep(a.id),tr=$('atrack'),W=tr.clientWidth,ys=a.al.map(x=>x.y),y0=Math.min(...ys)-1,y1=Math.max(...ys)+1,X=y=>50+(y-y0)/(y1-y0)*(W-100),used={};
+/* ---------- артист: вертикальная ось альбомов ---------- */
+const written=al=>(al.story||[]).map((t,k)=>[k,t]).filter(([,t])=>t&&t.trim());
+function artistView(){const a=by[st.art],d=dep(a.id),ys=a.al.map(x=>x.y),y0=Math.min(...ys),y1=Math.max(...ys),PX=26;
   $('aback').textContent='← '+CITIES[a.c][0];$('aname').textContent=a.n;
-  $('ameta').textContent=`${a.g} · ${CITIES[a.c][0]} · ${y0+1}–${y1-1} · изучено ${d.a.length} из ${a.al.length} ${plural(a.al.length,'альбома','альбомов','альбомов')}`;
-  let h=years(y0,y1,X,214);
-  h+=a.al.map((al,i)=>{const on=d.a.includes(i),n=used[al.y]=(used[al.y]||0)+1,sto=al.story||[],rd=st.read[a.id+':'+i]||0,p=on?100:sto.length?Math.round(rd/sto.length*100):0;
-    return `<button class="anode${on?'':' fogged'}" data-al="${i}" type="button" style="left:${X(al.y)+(n-1)*22}px;top:110px;--R:28px;--o:${on?9:7}px"><span class="rg" style="--p:${p}"></span><span class="orb"></span><span class="nm${i%2?' up':''}"><b>${al.t}</b><small>${al.y}</small></span></button>`}).join('');
-  tr.innerHTML=h;
+  $('ameta').textContent=`${a.g} · ${CITIES[a.c][0]} · ${y0}–${y1} · изучено ${d.a.length} из ${a.al.length} ${plural(a.al.length,'альбома','альбомов','альбомов')}`;
+  let prev=-99,h='';
+  a.al.forEach((al,i)=>{const on=d.a.includes(i),w=written(al),rd=st.read[a.id+':'+i]||0,p=on?100:w.length?Math.round(rd/w.length*100):0,top=Math.max(24+(al.y-y0)*PX,prev+46);prev=top;
+    const sub=on?'изучен':w.length?(rd?`прочитано ${rd} из ${w.length}`:`${w.length} ${plural(w.length,'шаг','шага','шагов')} истории`):'история не написана';
+    h+=`<button class="vrow${on?'':' fogged'}" data-al="${i}" type="button" style="top:${top}px"><span class="vy">${al.y}</span><span class="vp" style="--R:26px;--o:${on?9:7}px"><span class="rg" style="--p:${p}"></span><span class="orb"></span></span><span class="vt"><b>${al.t}</b><small>${sub}</small></span></button>`});
+  $('atrack').style.height=(prev+40)+'px';$('atrack').innerHTML=h;
   $('asongs').innerHTML=a.s.map((s,i)=>`<li><button class="song${d.s.includes(i)?' on':''}" data-s="${i}" type="button" aria-pressed="${d.s.includes(i)}">${s}</button></li>`).join('')}
 $('atrack').addEventListener('click',e=>{const b=e.target.closest('[data-al]');if(!b)return;st.alb=+b.dataset.al;st.step='album';save();go()});
 $('asongs').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;const d=dep(st.art),i=+b.dataset.s;if(d.s.includes(i))d.s.splice(d.s.indexOf(i),1);else d.s.push(i);save();artistView()});
 $('aback').onclick=()=>{st.city=by[st.art].c;st.step='city';save();go()};
 
-/* ---------- альбом: история и проявление из тумана ---------- */
-function albumView(){const a=by[st.art],i=st.alb,al=a.al[i],d=dep(a.id),sto=al.story||[],key=a.id+':'+i,rd=Math.min(st.read[key]||0,sto.length),on=d.a.includes(i),p=on?1:sto.length?rd/sto.length:0;
+/* ---------- альбом: карточка, история по шагам, проявление из тумана ---------- */
+function albumView(){const a=by[st.art],i=st.alb,al=a.al[i],d=dep(a.id),key=a.id+':'+i,on=d.a.includes(i),w=written(al),rd=Math.min(st.read[key]||0,w.length),p=on?1:w.length?rd/w.length:0;
   $('lback').textContent='← '+a.n;$('lmeta').textContent=`${a.n} · ${al.y}`;$('lname').textContent=al.t;
   const disc=$('ldisc');disc.style.filter=`blur(${((1-p)*14).toFixed(1)}px)`;disc.classList.toggle('on',on);
-  $('lstory').innerHTML=!sto.length?`<p class="empty">История этого альбома ещё не написана.</p><button class="btn2" id="lact" type="button">${on?'Снять отметку':'Отметить изученным'}</button>`
-    :on?`<p class="step-n">ИСТОРИЯ</p>${sto.map(t=>`<p class="step">${t}</p>`).join('')}<button class="btn2" id="lact" type="button">Снять отметку</button>`
-    :`<p class="step-n">${rd+1} / ${sto.length}</p><p class="step">${sto[rd]}</p><button class="btn2" id="lact" type="button">${rd<sto.length-1?'Дальше':'Завершить'}</button>`;
-  $('lact').onclick=()=>{if(on){d.a.splice(d.a.indexOf(i),1);st.read[key]=0}else if(!sto.length)d.a.push(i);else{st.read[key]=rd+1;if(rd+1>=sto.length)d.a.push(i)}save();albumView()}}
+  const card=[['Состав',al.lineup],['Где записан',al.place],['Начни с песни',al.start]].filter(([,v])=>v&&v.trim());
+  const dots=`<div class="sdots">${STEPS.map((s,k)=>{const wi=w.findIndex(([j])=>j===k);return `<span class="${wi<0?'none':on||wi<rd?'done':wi===rd?'now':''}" title="${s}"></span>`}).join('')}</div>`;
+  $('lstory').innerHTML=(card.length?`<dl class="card">${card.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>`:'')+
+    (!w.length?`<p class="empty">История этого альбома ещё не написана.</p><button class="btn2" id="lact" type="button">${on?'Снять отметку':'Отметить изученным'}</button>`
+    :on?dots+w.map(([k,t])=>`<p class="step-n">${STEPS[k].toUpperCase()}</p><p class="step">${t}</p>`).join('')+`<button class="btn2" id="lact" type="button">Снять отметку</button>`
+    :dots+`<p class="step-n">${rd+1} / ${w.length} · ${STEPS[w[rd][0]].toUpperCase()}</p><p class="step">${w[rd][1]}</p><button class="btn2" id="lact" type="button">${rd<w.length-1?'Дальше':'Завершить'}</button>`);
+  $('lact').onclick=()=>{if(on){d.a.splice(d.a.indexOf(i),1);st.read[key]=0}else if(!w.length)d.a.push(i);else{st.read[key]=rd+1;if(rd+1>=w.length)d.a.push(i)}save();albumView()}}
 $('lback').onclick=()=>{st.step='artist';save();go()};
 
 /* ---------- навигация ---------- */
