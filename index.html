@@ -83,7 +83,7 @@ button{font:inherit;color:inherit}
 .cityn{all:unset;position:absolute;left:0;top:0;width:0;height:0;pointer-events:auto;cursor:pointer}
 .cityn .orb{position:absolute;left:calc(var(--o)/-2);top:calc(var(--o)/-2);width:var(--o);height:var(--o);border-radius:50%;background:#fff;box-shadow:0 0 10px rgba(255,255,255,.35);transition:transform .2s}
 .cityn:hover .orb{transform:scale(1.4)}
-.cityn .rg{position:absolute;left:calc(var(--R)/-2);top:calc(var(--R)/-2);width:var(--R);height:var(--R);border-radius:50%;background:conic-gradient(#fff calc(var(--p)*1%),rgba(255,255,255,.14) 0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 2.5px),#000 calc(100% - 2px));mask:radial-gradient(farthest-side,transparent calc(100% - 2.5px),#000 calc(100% - 2px))}
+.rg{position:absolute;left:calc(var(--R)/-2);top:calc(var(--R)/-2);width:var(--R);height:var(--R);border-radius:50%;background:conic-gradient(#fff calc(var(--p)*1%),rgba(255,255,255,.14) 0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 2.5px),#000 calc(100% - 2px));mask:radial-gradient(farthest-side,transparent calc(100% - 2.5px),#000 calc(100% - 2px))}
 .cityn.off .rg{opacity:.5}
 .lab{position:absolute;white-space:nowrap;line-height:1.2;transition:opacity .2s,filter .3s}
 .lab b{display:block;font:600 13px/1.2 Onest,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#fff;text-shadow:0 1px 8px #000}
@@ -105,52 +105,48 @@ button{font:inherit;color:inherit}
 .zoom button:hover{border-color:#f28b4b}
 .hint{position:absolute;left:max(3vw,16px);bottom:18px;z-index:8;color:#6f8a8c;font-size:13px;pointer-events:none;text-shadow:0 1px 8px #000}
 .cityv{position:relative;height:100vh;overflow:hidden}
-.field{position:absolute;inset:0;z-index:3;pointer-events:none}
-.node{all:unset;position:absolute;transform:translate(-50%,-50%);pointer-events:auto;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;transition:left .6s cubic-bezier(.3,.8,.2,1),top .6s cubic-bezier(.3,.8,.2,1)}
-.node .dot{width:var(--sz,12px);height:var(--sz,12px);border-radius:50%;background:#fff;margin-bottom:8px;box-shadow:0 0 calc(6px + 14px*var(--r,0)) rgba(255,255,255,calc(.15 + .35*var(--r,0)));transition:transform .2s}
-.node:hover .dot{transform:scale(1.3)}
-.node b{font-weight:600;font-size:15px;color:#fff;text-shadow:0 1px 10px #000}
-.node small{color:#9fb3b5;font-size:12px;text-shadow:0 1px 8px #000}
-.dense .node small{display:none}.dense .node b{font-size:13px}
-.node.sel .dot{box-shadow:0 0 0 5px rgba(255,255,255,.12),0 0 0 6px rgba(255,255,255,.7)}
-.node.fogged .dot{background:rgba(255,255,255,.45);box-shadow:none;filter:blur(1.4px);transition:filter .35s}
-.node.fogged b,.node.fogged small{filter:blur(1.4px);opacity:.5;transition:filter .35s,opacity .35s}
-.node.fogged b{font-weight:500;color:#cfd9da}
-.node.fogged:hover .dot,.node.fogged:focus-visible .dot{filter:none}
-.node.fogged:hover b,.node.fogged:hover small,.node.fogged:focus-visible b,.node.fogged:focus-visible small{filter:none;opacity:1}
-.node:focus-visible,.cityn:focus-visible{outline:2px solid #f28b4b;outline-offset:6px;border-radius:12px}
-.cityv .top h1{font:600 clamp(26px,3vw,40px)/1.1 Unbounded,Onest,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#fff;text-shadow:0 2px 16px #000}
-.side{position:absolute;right:12px;top:96px;bottom:12px;width:min(420px,calc(100% - 24px));z-index:8;background:#10181a;border:1px solid #1f2c30;border-radius:22px;transform:translateX(110%);transition:transform .45s cubic-bezier(.3,.8,.2,1);overflow:auto;padding:24px 22px 34px;box-shadow:0 20px 60px -20px #000}
-.side.on{transform:none}
-.side .x{position:absolute;right:14px;top:14px;width:42px;height:42px;border-radius:50%;border:1px solid #1f2c30;background:#162225;cursor:pointer;font-size:20px}
-.side h2{margin:4px 0 0;font-weight:800;font-size:32px;letter-spacing:-.02em;line-height:1.05;color:#f6e7d7}
-.side .meta{color:#8ea3a5;font-size:14px;margin:4px 0 0}
-.cityv .depth b{background:linear-gradient(90deg,#1f6f73,#f28b4b)}
-.cityv .side a{color:#f28b4b}
-.cityv .song{border-bottom-color:#1a2427}
-.cityv .alb .cv{background:radial-gradient(circle,#0b0f11 0 9%,#1f4246 9.5% 14%,transparent 15%),conic-gradient(from 20deg,#13201f,#1f4246,#13201f,#2a5458,#13201f);box-shadow:inset 0 0 0 1px #1f2c30}
-.cityv .alb.on .cv{background:#f28b4b;box-shadow:0 0 18px rgba(242,139,75,.4)}
-@media(prefers-reduced-motion:reduce){.cam::after,.cityv::after{animation:none}}
-.depth{height:6px;background:#2e2e34;border-radius:3px;margin:16px 0 4px;overflow:hidden}.depth b{display:block;height:100%;background:var(--lime);transition:width .5s}
-.side h3{margin:24px 0 12px;font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--mute)}
-.albums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.alb{all:unset;cursor:pointer;display:grid;justify-items:center;gap:4px;text-align:center}
-.alb .cv{width:100%;aspect-ratio:1;border-radius:50%;position:relative;display:grid;place-items:center;transition:transform .2s;background:radial-gradient(circle,#0e0e10 0 9%,#4a4a50 9.5% 14%,transparent 15%),conic-gradient(from 20deg,#76777c,#b9b9c0,#6c6e74,#a9a5b8,#7d8087,#c7c7ce,#6f7277,#76777c);box-shadow:0 8px 18px -8px rgba(0,0,0,.8)}
-.alb.on .cv{background:radial-gradient(circle at 35% 30%,#4a4a52,#1c1c20 72%);box-shadow:0 0 0 3px var(--green)}
-.alb .cv i{font-style:normal;font-weight:800;font-size:11px;line-height:1.1;color:#ececf0;padding:0 12%;display:none}
-.alb.on .cv i{display:none}
-.alb .ok{width:22px;height:22px;border-width:2px;transform:scale(0);transition:transform .2s}.alb.on .ok{transform:scale(1)}
-.alb b{font-size:12px;font-weight:700;line-height:1.2}
-.alb span{font-size:12px;color:var(--mute)}
-.alb:hover .cv{transform:scale(1.05)}
-.songs{list-style:none;margin:0;padding:0}
-.song{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:flex;align-items:center;gap:12px;min-height:48px;border-bottom:1px solid #26262b;color:#7a7a82;font-weight:600}
-.song::before{content:"";width:20px;height:20px;border-radius:50%;border:2px solid #4a4a52;flex:none;box-sizing:border-box}
-.song.on{color:var(--ink)}.song.on::before{background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2l2.3 2.3 4.7-5' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat;border-color:var(--green)}
-.side a{color:var(--lime);font-size:14px;font-weight:600}
-.note{color:var(--dim);font-size:13px;margin-top:22px}
-@media(max-width:760px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 12px}.ph em{font-size:22px}.stats>div{min-height:120px}.ring{width:70px;height:70px}.logo{font-size:20px}.side{top:auto;height:70vh;transform:translateY(110%)}.side.on{transform:none}}
-@media(prefers-reduced-motion:reduce){.view.on,.art.new{animation:none}.side,.node,.art{transition:none}}
+.axis{position:absolute;inset:0;z-index:3;pointer-events:none}
+.yr{position:absolute;transform:translateX(-50%);font-size:12px;letter-spacing:.08em;color:#6f8a8c;pointer-events:none}
+.tk{position:absolute;width:3px;height:3px;border-radius:50%;background:rgba(255,255,255,.2);transform:translate(-50%,-50%)}
+.lane{position:absolute;transform:translateY(-50%);font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#6f8a8c}
+.anode{all:unset;position:absolute;width:0;height:0;pointer-events:auto;cursor:pointer}
+.anode .orb{position:absolute;left:calc(var(--o)/-2);top:calc(var(--o)/-2);width:var(--o);height:var(--o);border-radius:50%;background:#fff;box-shadow:0 0 10px rgba(255,255,255,.35);transition:transform .2s}
+.anode:hover .orb{transform:scale(1.4)}
+.nm{position:absolute;left:0;top:calc(var(--R)/2 + 8px);transform:translateX(-50%);white-space:nowrap;text-align:center;transition:filter .3s,opacity .3s}
+.nm.up{top:auto;bottom:calc(var(--R)/2 + 8px)}
+.nm b{display:block;font-weight:600;font-size:15px;color:#fff;text-shadow:0 1px 10px #000}
+.nm small{display:block;margin-top:2px;font-size:12px;color:#9fb3b5}
+.anode.fogged .orb{background:rgba(255,255,255,.45);box-shadow:none;filter:blur(1.4px)}
+.anode.fogged .rg{opacity:.5}
+.anode.fogged .nm{filter:blur(1.4px);opacity:.55}
+.anode.fogged:hover .orb,.anode.fogged:focus-visible .orb{filter:none}
+.anode.fogged:hover .nm,.anode.fogged:focus-visible .nm{filter:none;opacity:1}
+.anode:focus-visible,.cityn:focus-visible{outline:2px solid #fff;outline-offset:14px;border-radius:50%}
+.cityv .top h1,.page h1{font:600 clamp(26px,3vw,40px)/1.1 Unbounded,Onest,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#fff;text-shadow:0 2px 16px #000;margin:16px 0 0}
+/* страницы артиста и альбома */
+.page{position:relative;min-height:100vh;overflow:hidden;background:radial-gradient(120% 90% at 30% 20%,#162225 0%,#0f1517 55%,#0b0f11 100%)}
+.page::after{content:"";position:absolute;inset:-60px;z-index:7;pointer-events:none;background:var(--grain);opacity:.09;mix-blend-mode:overlay;animation:grain .9s steps(4) infinite}
+.page .in{position:relative;z-index:2;max-width:1000px;margin:0 auto;padding:120px max(3vw,16px) 80px}
+.page .ghost{border-color:#1f2c30;background:rgba(16,24,26,.9)}
+.meta{color:#9fb3b5;font-size:15px;margin:8px 0 0}
+.page h3{margin:48px 0 14px;font-size:12px;font-weight:600;letter-spacing:.16em;color:#6f8a8c}
+.track{position:relative;height:240px}
+.songs{list-style:none;margin:0;padding:0;max-width:520px}
+.song{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:flex;align-items:center;gap:12px;min-height:48px;border-bottom:1px solid #1a2427;color:#7f9294;font-weight:500}
+.song::before{content:"";width:18px;height:18px;border-radius:50%;border:1.5px solid #3a4f52;flex:none;box-sizing:border-box}
+.song.on{color:#fff}.song.on::before{background:#fff;border-color:#fff}
+.alw{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:56px;align-items:start;margin-top:32px}
+.disc2{display:block;width:100%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#0b0f11 0 8%,#2a4b4f 8.5% 12%,#1a2e31 12.5% 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);transition:filter .6s}
+.disc2.on{background:radial-gradient(circle,#0b0f11 0 8%,#fff 8.5% 11%,#1d3337 11.5% 100%);box-shadow:inset 0 0 0 2px #fff}
+.step-n{font-size:12px;letter-spacing:.16em;color:#6f8a8c;margin:28px 0 8px}
+.step{font-size:18px;line-height:1.6;color:#e8eeee;margin:0 0 14px;max-width:560px}
+.btn2{margin-top:18px;min-height:46px;padding:0 24px;border-radius:23px;border:1px solid #fff;background:transparent;color:#fff;font-weight:600;font-size:15px;cursor:pointer}
+.btn2:hover{background:#fff;color:#0b0f11}
+.page .empty{color:#9fb3b5;margin-top:28px}
+@media(max-width:760px){.alw{grid-template-columns:1fr;gap:28px}.alw .cover{max-width:220px}}
+@media(prefers-reduced-motion:reduce){.page::after{animation:none}}
+@media(max-width:760px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 12px}.ph em{font-size:22px}.stats>div{min-height:120px}.ring{width:70px;height:70px}.logo{font-size:20px}}
+@media(prefers-reduced-motion:reduce){.view.on,.art.new{animation:none}.art{transition:none}.cam::after,.cityv::after{animation:none}}
 </style>
 </head>
 <body>
@@ -159,9 +155,8 @@ button{font:inherit;color:inherit}
 <section class="view" id="vStart">
   <div class="start"><div>
     <h1>Твоя музыкальная карта</h1>
-    <p>Подключи Spotify — и знакомые группы сами загорятся на карте как маяки. Или выбери их вручную.</p>
-    <div class="acts"><button class="btn" id="spLogin" type="button">Войти через Spotify</button><button class="ghost" id="manual" type="button">Выбрать группы вручную</button></div>
-    <p id="authMsg" aria-live="polite"></p>
+    <p>Отметь группы, которые знаешь, — и открывай их историю альбом за альбомом.</p>
+    <div class="acts"><button class="btn" id="manual" type="button">Начать</button></div>
   </div></div>
 </section>
 
@@ -187,32 +182,47 @@ button{font:inherit;color:inherit}
 
 <section class="view" id="vCity">
   <div class="cityv" id="cityv">
-    <div class="field" id="field"></div>
-    <div class="top"><div><button class="ghost" id="back" type="button">← Все города</button><h1 id="cname" style="margin-top:16px"></h1><p id="cstat"></p></div></div>
-    <aside class="side" id="side" aria-live="polite"></aside>
+    <div class="axis" id="axis"></div>
+    <div class="top"><div><button class="ghost" id="back" type="button">← Все города</button><h1 id="cname"></h1><p id="cstat"></p></div></div>
   </div>
+</section>
+
+<section class="view" id="vArtist">
+  <div class="page"><div class="in">
+    <button class="ghost" id="aback" type="button">← Город</button>
+    <h1 id="aname"></h1><p class="meta" id="ameta"></p>
+    <h3>АЛЬБОМЫ</h3><div class="track" id="atrack"></div>
+    <h3>ПЕСНИ</h3><ul class="songs" id="asongs"></ul>
+  </div></div>
+</section>
+
+<section class="view" id="vAlbum">
+  <div class="page"><div class="in">
+    <button class="ghost" id="lback" type="button">← Назад</button>
+    <div class="alw"><div class="cover"><span class="disc2" id="ldisc"></span></div><div><p class="meta" id="lmeta"></p><h1 id="lname"></h1><div id="lstory"></div></div></div>
+  </div></div>
 </section>
 
 <script>
 {
+// Данные. g — жанр. al — альбомы: t — название, y — год, story — шаги истории (пиши так: story:['Первый шаг…','Второй шаг…'])
 const A=[
-{id:'kino',c:'spb',n:'Кино',al:[['45',1982],['Начальник Камчатки',1984],['Группа крови',1988],['Звезда по имени Солнце',1989],['Чёрный альбом',1990]],s:['Группа крови','Звезда по имени Солнце','Кукушка','Перемен','Пачка сигарет','Восьмиклассница'],rel:['aquarium']},
-{id:'aquarium',c:'spb',n:'Аквариум',al:[['Треугольник',1981],['Радио Африка',1983],['День Серебра',1984],['Равноденствие',1987]],s:['Город золотой','Поезд в огне','Рок-н-ролл мёртв','Сестра','Капитан Воронин'],rel:['kino']}
+{id:'kino',c:'spb',n:'Кино',g:'Новая волна',al:[{t:'45',y:1982,story:[]},{t:'Начальник Камчатки',y:1984,story:[]},{t:'Группа крови',y:1988,story:[]},{t:'Звезда по имени Солнце',y:1989,story:[]},{t:'Чёрный альбом',y:1990,story:[]}],s:['Группа крови','Звезда по имени Солнце','Кукушка','Перемен','Пачка сигарет','Восьмиклассница'],rel:['aquarium']},
+{id:'aquarium',c:'spb',n:'Аквариум',g:'Рок',al:[{t:'Треугольник',y:1981,story:[]},{t:'Радио Африка',y:1983,story:[]},{t:'День Серебра',y:1984,story:[]},{t:'Равноденствие',y:1987,story:[]}],s:['Город золотой','Поезд в огне','Рок-н-ролл мёртв','Сестра','Капитан Воронин'],rel:['kino']}
 ];
 const GEO={spb:['Петербург',59.94,30.31]};
 const KX=90*Math.cos(54*Math.PI/180),KY=90,PAD=420;
 const CITIES=Object.fromEntries(Object.entries(GEO).map(([k,[n,la,lo]])=>[k,[n,Math.round(PAD+(lo-27.56)*KX),Math.round(PAD+(60.5-la)*KY)]]));
-const WW=Math.round(PAD*2+(131.89-27.56)*KX),WH=Math.round(PAD*2+(60.5-43.12)*KY);
 const by=Object.fromEntries(A.map(a=>[a.id,a])),$=id=>document.getElementById(id);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const mono=n=>{const w=n.replace(/[«»’]/g,'').split(/[\s-]+/).filter(x=>x.length>1);return (w.length>1?w[0][0]+w[1][0]:(w[0].length<=3?w[0]:w[0][0])).toUpperCase()};
 const BASE=A.filter(a=>!a.hid).map(a=>a.id);
-let st={sel:[],shown:[...BASE],from:{},added:{},dep:{},boost:{},step:'start',city:null};
+let st={sel:[],shown:[...BASE],from:{},added:{},dep:{},read:{},step:'start',city:null,art:null,alb:null};
 try{const s=JSON.parse(localStorage.getItem('tuman-map')||'null');if(s&&Array.isArray(s.sel))st=Object.assign(st,s)}catch(e){}
-st.sel=st.sel.filter(id=>by[id]);st.shown=[...new Set([...st.shown.filter(id=>by[id]),...BASE])];
+st.read=st.read||{};st.sel=st.sel.filter(id=>by[id]);st.shown=[...new Set([...st.shown.filter(id=>by[id]),...BASE])];
 const save=()=>{try{localStorage.setItem('tuman-map',JSON.stringify(st))}catch(e){}};
-const rel2=id=>by[id].rel.slice(0,2);
-const depth=id=>{const d=st.dep[id]||{a:[],s:[]},a=by[id],tot=a.al.length+a.s.length;return Math.max((st.boost||{})[id]||0,tot?(d.a.length+d.s.length)/tot:0)};
+const dep=id=>st.dep[id]||(st.dep[id]={a:[],s:[]});
+const aprog=id=>by[id].al.length?dep(id).a.length/by[id].al.length:0;
 const plural=(n,a,b,c)=>n%10===1&&n%100!==11?a:n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?b:c;
 
 /* ---------- онбординг ---------- */
@@ -295,98 +305,60 @@ $('zout').onclick=()=>zoomAt(camEl.clientWidth/2,camEl.clientHeight/2,1/1.3);
 $('zfit').onclick=fit;
 $('more').onclick=()=>{st.step='pick';save();go()};
 
-/* ---------- страница города ---------- */
-let cur=null,pos={},nk=1,fogIds=[];
-const srcOf=(id,ids)=>ids.find(o=>by[o].rel.includes(id))||ids[0];
-function place(){const el=$('cityv'),W=el.clientWidth,H=el.clientHeight,ids=count(st.city),narrow=W<700;
-  fogIds=[...new Set(ids.flatMap(id=>by[id].rel))].filter(r=>by[r].c===st.city&&!st.sel.includes(r)).slice(0,8);const n=ids.length+fogIds.length;
-  const cxp=W/2-(cur&&!narrow?190:0),cyp=narrow&&cur?H*.3:H/2+40,s=Math.min(W/900,H/700,1.25);
-  const R=108*s*Math.sqrt(Math.max(n-.6,.4)),ax=(narrow||!cur?W:W-380)/2-80,ay=narrow&&cur?H*.25:H/2-170,k=n>1?Math.min(1,ax/(R*1.25),ay/R):1;nk=Math.max(.5,k);
-  pos={};ids.forEach((id,i)=>{const a=i*2.39996+.9,rr=n===1?0:108*Math.sqrt(i+.4)*s*k;pos[id]=[cxp+Math.cos(a)*rr*1.25,cyp+Math.sin(a)*rr]});
-  const sib={},D=185*s*Math.max(k,.6),OFF=[0,.8,-.8,1.6,-1.6,2.4,-2.4,3.1];fogIds.forEach((id,i)=>{const o=srcOf(id,ids),p=pos[o],j=sib[o]=(sib[o]||0)+1,a=ids.length===1?i*6.283/fogIds.length:Math.atan2(p[1]-cyp,p[0]-cxp)+OFF[j-1];pos[id]=[p[0]+Math.cos(a)*D*1.2,p[1]+Math.sin(a)*D]});
-}
-function nodes(){const ids=count(st.city);
-  $('field').innerHTML=fogIds.map(id=>`<button class="node fogged" data-id="${id}" style="left:${pos[id][0]}px;top:${pos[id][1]}px;--sz:8px" aria-label="Открыть: ${by[id].n}"><span class="dot"></span><b>${by[id].n}</b><small>не в фокусе · открыть</small></button>`).join('')+ids.map(id=>{const a=by[id],p=pos[id],r=depth(id),d=st.dep[id]||{a:[],s:[]};
-    return `<button class="node${cur===id?' sel':''}" data-id="${id}" style="left:${p[0]}px;top:${p[1]}px;--r:${r};--sz:${12+8*r}px"><span class="dot"></span><b>${a.n}</b><small${(st.boost||{})[id]?' class="beacon"':''}>${d.a.length||d.s.length?`${d.a.length} альб. · ${d.s.length} песен`:(st.boost||{})[id]?'маяк из Spotify':'отметь альбомы и песни'}</small></button>`}).join('');
-  $('field').classList.toggle('dense',nk<.8);
-  $('cstat').textContent=`${ids.length} ${plural(ids.length,'исполнитель','исполнителя','исполнителей')}`}
-function cityView(){$('cname').textContent=CITIES[st.city][0];cur=null;$('side').classList.remove('on');place();nodes()}
-$('field').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(!b)return;cur=b.dataset.id;
-  if(b.classList.contains('fogged')){st.sel.push(cur);if(!st.shown.includes(cur))st.shown.push(cur);save();$('hcount').textContent=st.sel.length}
-  place();nodes();side();$('side').classList.add('on')});
-function closeSide(){cur=null;$('side').classList.remove('on');place();nodes()}
-function side(){const a=by[cur],d=st.dep[cur]||(st.dep[cur]={a:[],s:[]});
-  $('side').innerHTML=`<button class="x" id="x" type="button" aria-label="Закрыть">×</button><p class="meta">${CITIES[a.c][0]}</p><h2>${a.n}</h2><div class="depth"><b style="width:${depth(cur)*100}%"></b></div><p class="meta">Чем больше отметишь, тем ярче он светится на карте.</p>
-  <h3>АЛЬБОМЫ</h3>${a.al.length?`<div class="albums">${a.al.map(([t,y],i)=>`<button class="alb${d.a.includes(i)?' on':''}" data-a="${i}" aria-pressed="${d.a.includes(i)}"><span class="cv"><i>${t}</i>${OK}</span><b>${t}</b><span>${y}</span></button>`).join('')}</div>`:'<p class="empty">Альбомы для этого исполнителя ещё не добавлены.</p>'}
-  <h3>ПЕСНИ</h3><ul class="songs">${a.s.map((s,i)=>`<li><button class="song${d.s.includes(i)?' on':''}" data-s="${i}" aria-pressed="${d.s.includes(i)}">${s}</button></li>`).join('')}</ul>
-  <p style="margin-top:18px"><a href="https://music.yandex.ru/search?text=${encodeURIComponent(a.n)}" target="_blank" rel="noopener">${a.n} в Яндекс Музыке →</a></p>
-  <p class="note">Прототип. Альбомы и песни — несколько самых известных, черновик.</p>`;
-  $('x').onclick=closeSide}
-$('side').addEventListener('click',e=>{const al=e.target.closest('[data-a]'),so=e.target.closest('[data-s]');if(!al&&!so)return;
-  const d=st.dep[cur],k=al?'a':'s',i=+(al||so).dataset[al?'a':'s'];if(d[k].includes(i))d[k].splice(d[k].indexOf(i),1);else d[k].push(i);save();place();nodes();side()});
+/* ---------- город: ось лет × жанры ---------- */
+const debut=id=>Math.min(...by[id].al.map(x=>x.y));
+const years=(y0,y1,X,top)=>{const sp=y1-y0,step=sp>24?10:sp>12?5:sp>6?2:1;let h='';for(let y=Math.ceil(y0/step)*step;y<=y1;y+=step)h+=`<span class="yr" style="left:${X(y)}px;top:${top}px">${y}</span>`;return h};
+function cityView(){const el=$('cityv'),W=el.clientWidth,H=el.clientHeight,ids=count(st.city);
+  const fog=[...new Set(ids.flatMap(id=>by[id].rel))].filter(r=>by[r].c===st.city&&!st.sel.includes(r));
+  const list=[...ids,...fog],ys=list.map(debut),y0=Math.min(...ys)-2,y1=Math.max(...ys)+3,genres=[...new Set(list.map(id=>by[id].g))];
+  const L=Math.max(220,W*.18),R=W-90,T=Math.max(320,H*.4),B=H-210,X=y=>L+(y-y0)/(y1-y0)*(R-L),Y=i=>genres.length<2?(T+B)/2:T+i*(B-T)/(genres.length-1),used={};
+  let h=genres.map((g,i)=>`<span class="lane" style="left:max(3vw,16px);top:${Y(i)}px">${g}</span>`).join('')+years(y0,y1,X,H-80);
+  for(let y=y0;y<=y1;y++)genres.forEach((g,i)=>{h+=`<span class="tk" style="left:${X(y)}px;top:${Y(i)}px"></span>`});
+  h+=list.map(id=>{const a=by[id],gi=genres.indexOf(a.g),k=gi+':'+debut(id),n=used[k]=(used[k]||0)+1,f=!st.sel.includes(id),d=dep(id);
+    return `<button class="anode${f?' fogged':''}" data-id="${id}" type="button" style="left:${X(debut(id))}px;top:${Y(gi)+(n-1)*64}px;--R:30px;--o:${f?7:9}px"><span class="rg" style="--p:${f?0:Math.round(aprog(id)*100)}"></span><span class="orb"></span><span class="nm"><b>${a.n}</b><small>${f?'не в фокусе · открыть':`с ${debut(id)} · ${d.a.length} из ${a.al.length} альб.`}</small></span></button>`}).join('');
+  $('axis').innerHTML=h;$('cname').textContent=CITIES[st.city][0];$('cstat').textContent=`${ids.length} ${plural(ids.length,'исполнитель','исполнителя','исполнителей')} · по годам и жанрам`}
+$('axis').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(!b)return;const id=b.dataset.id;
+  if(!st.sel.includes(id)){st.sel.push(id);if(!st.shown.includes(id))st.shown.push(id)}st.art=id;st.step='artist';save();go()});
 $('back').onclick=()=>{st.step='world';save();go()};
-addEventListener('keydown',e=>{if(e.key==='Escape'&&cur)closeSide()});
-addEventListener('resize',()=>{if(st.step==='city')cityView();if(st.step==='world')fit()});
 
-function go(){if(st.step==='city'&&!count(st.city||'').length)st.step='world';if((st.step==='world'||st.step==='city')&&st.sel.length<1)st.step='start';
-  for(const [v,s] of [['vStart','start'],['vPick','pick'],['vWorld','world'],['vCity','city']])$(v).classList.toggle('on',st.step===s);
-  $('hcount').textContent=st.sel.length;
-  if(st.step==='start')scrollTo(0,0);
-  if(st.step==='pick'){grid();scrollTo(0,0)}
+/* ---------- артист: ось альбомов ---------- */
+function artistView(){const a=by[st.art],d=dep(a.id),tr=$('atrack'),W=tr.clientWidth,ys=a.al.map(x=>x.y),y0=Math.min(...ys)-1,y1=Math.max(...ys)+1,X=y=>50+(y-y0)/(y1-y0)*(W-100),used={};
+  $('aback').textContent='← '+CITIES[a.c][0];$('aname').textContent=a.n;
+  $('ameta').textContent=`${a.g} · ${CITIES[a.c][0]} · ${y0+1}–${y1-1} · изучено ${d.a.length} из ${a.al.length} ${plural(a.al.length,'альбома','альбомов','альбомов')}`;
+  let h=years(y0,y1,X,214);
+  h+=a.al.map((al,i)=>{const on=d.a.includes(i),n=used[al.y]=(used[al.y]||0)+1,sto=al.story||[],rd=st.read[a.id+':'+i]||0,p=on?100:sto.length?Math.round(rd/sto.length*100):0;
+    return `<button class="anode${on?'':' fogged'}" data-al="${i}" type="button" style="left:${X(al.y)+(n-1)*22}px;top:110px;--R:28px;--o:${on?9:7}px"><span class="rg" style="--p:${p}"></span><span class="orb"></span><span class="nm${i%2?' up':''}"><b>${al.t}</b><small>${al.y}</small></span></button>`}).join('');
+  tr.innerHTML=h;
+  $('asongs').innerHTML=a.s.map((s,i)=>`<li><button class="song${d.s.includes(i)?' on':''}" data-s="${i}" type="button" aria-pressed="${d.s.includes(i)}">${s}</button></li>`).join('')}
+$('atrack').addEventListener('click',e=>{const b=e.target.closest('[data-al]');if(!b)return;st.alb=+b.dataset.al;st.step='album';save();go()});
+$('asongs').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;const d=dep(st.art),i=+b.dataset.s;if(d.s.includes(i))d.s.splice(d.s.indexOf(i),1);else d.s.push(i);save();artistView()});
+$('aback').onclick=()=>{st.city=by[st.art].c;st.step='city';save();go()};
+
+/* ---------- альбом: история и проявление из тумана ---------- */
+function albumView(){const a=by[st.art],i=st.alb,al=a.al[i],d=dep(a.id),sto=al.story||[],key=a.id+':'+i,rd=Math.min(st.read[key]||0,sto.length),on=d.a.includes(i),p=on?1:sto.length?rd/sto.length:0;
+  $('lback').textContent='← '+a.n;$('lmeta').textContent=`${a.n} · ${al.y}`;$('lname').textContent=al.t;
+  const disc=$('ldisc');disc.style.filter=`blur(${((1-p)*14).toFixed(1)}px)`;disc.classList.toggle('on',on);
+  $('lstory').innerHTML=!sto.length?`<p class="empty">История этого альбома ещё не написана.</p><button class="btn2" id="lact" type="button">${on?'Снять отметку':'Отметить изученным'}</button>`
+    :on?`<p class="step-n">ИСТОРИЯ</p>${sto.map(t=>`<p class="step">${t}</p>`).join('')}<button class="btn2" id="lact" type="button">Снять отметку</button>`
+    :`<p class="step-n">${rd+1} / ${sto.length}</p><p class="step">${sto[rd]}</p><button class="btn2" id="lact" type="button">${rd<sto.length-1?'Дальше':'Завершить'}</button>`;
+  $('lact').onclick=()=>{if(on){d.a.splice(d.a.indexOf(i),1);st.read[key]=0}else if(!sto.length)d.a.push(i);else{st.read[key]=rd+1;if(rd+1>=sto.length)d.a.push(i)}save();albumView()}}
+$('lback').onclick=()=>{st.step='artist';save();go()};
+
+/* ---------- навигация ---------- */
+addEventListener('resize',()=>{if(st.step==='city')cityView();if(st.step==='world')fit();if(st.step==='artist')artistView()});
+function go(){if(st.step!=='start'&&st.step!=='pick'&&!st.sel.length)st.step='start';
+  if(st.step==='city'&&!count(st.city||'').length)st.step='world';
+  if((st.step==='artist'||st.step==='album')&&!(by[st.art]&&st.sel.includes(st.art)))st.step='world';
+  if(st.step==='album'&&!by[st.art].al[st.alb])st.step='artist';
+  for(const [v,s] of [['vStart','start'],['vPick','pick'],['vWorld','world'],['vCity','city'],['vArtist','artist'],['vAlbum','album']])$(v).classList.toggle('on',st.step===s);
+  $('hcount').textContent=st.sel.length;scrollTo(0,0);
+  if(st.step==='pick')grid();
   if(st.step==='world'){worldView();fit()}
-  if(st.step==='city')cityView()}
-
-/* ---------- Spotify (PKCE, без библиотек) ---------- */
-const CLIENT_ID='1e3724691b50401e92a70e740cdd1707',REDIRECT=location.origin+location.pathname,SCOPES='user-top-read user-library-read user-follow-read playlist-read-private';
-const LAT={kino:['kino'],aquarium:['aquarium']};
-const norm=t=>String(t||'').toLowerCase().replace(/ё/g,'е').replace(/[^a-zа-я0-9]+/g,' ').trim();
-const NAME={};for(const a of A)for(const n of [a.n,...(LAT[a.id]||[])])NAME[norm(n)]=a.id;
-const match=n=>NAME[norm(n)];
-const b64url=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
-const msg=t=>{$('authMsg').textContent=t};
-async function login(){
-  if(!crypto.subtle){msg('Вход через Spotify работает только по https.');return}
-  const v=b64url(crypto.getRandomValues(new Uint8Array(48)));
-  try{localStorage.setItem('tuman-verifier',v)}catch(e){}
-  const ch=b64url(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)));
-  location.href='https://accounts.spotify.com/authorize?'+new URLSearchParams({client_id:CLIENT_ID,response_type:'code',redirect_uri:REDIRECT,code_challenge_method:'S256',code_challenge:ch,scope:SCOPES});
-}
-async function handleRedirect(){
-  const q=new URLSearchParams(location.search),code=q.get('code'),err=q.get('error');
-  if(!code&&!err)return;
-  history.replaceState(null,'',REDIRECT);st.step='start';go();
-  if(err){msg('Вход отменён. Можно выбрать группы вручную.');return}
-  msg('Загружаем твою музыку…');
-  let ver='';try{ver=localStorage.getItem('tuman-verifier')||''}catch(e){}
-  const tok=await fetch('https://accounts.spotify.com/api/token',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},
-    body:new URLSearchParams({client_id:CLIENT_ID,grant_type:'authorization_code',code,redirect_uri:REDIRECT,code_verifier:ver})}).then(r=>r.json()).catch(()=>({}));
-  if(!tok.access_token){msg('Не удалось войти через Spotify. Попробуй ещё раз или выбери группы вручную.');return}
-  const api=u=>fetch('https://api.spotify.com/v1'+u,{headers:{Authorization:'Bearer '+tok.access_token}}).then(r=>r.ok?r.json():{}).catch(()=>({}));
-  const all=async(u,pick)=>{let out=[],n=u;while(n){const b=pick(await api(n))||{};out=out.concat(b.items||[]);n=b.next?b.next.replace('https://api.spotify.com/v1',''):null}return out};
-  const [lt,mt,first,pl]=await Promise.all([api('/me/top/artists?time_range=long_term&limit=50'),api('/me/top/artists?time_range=medium_term&limit=50'),api('/me/tracks?limit=50'),all('/me/playlists?limit=50',r=>r)]);
-  let tr=first.items||[];const total=Math.min(first.total||0,10000);
-  for(let o=50;o<total;o+=500){msg(`Загружаем лайки: ${o} из ${total}…`);const part=await Promise.all(Array.from({length:Math.min(10,Math.ceil((total-o)/50))},(_,j)=>api(`/me/tracks?limit=50&offset=${o+j*50}`)));for(const p of part)tr=tr.concat(p.items||[])}
-  const fol=await all('/me/following?type=artist&limit=50',r=>r.artists);
-  importSpotify(lt.items||[],mt.items||[],tr,fol,pl);
-}
-function importSpotify(lt,mt,tr,fol=[],pl=[]){
-  const score={},add=(id,v)=>{score[id]=(score[id]||0)+v};
-  lt.forEach((a,i)=>{const id=match(a.name);if(id)add(id,1-i/50)});
-  mt.forEach((a,i)=>{const id=match(a.name);if(id)add(id,.8*(1-i/50))});
-  fol.forEach(a=>{const id=match(a&&a.name);if(id)add(id,.5)});
-  pl.forEach(p=>{const id=match(p&&p.name);if(id)add(id,.5)});
-  tr.forEach(it=>{const t=it&&it.track;if(!t)return;for(const ar of t.artists||[]){const id=match(ar.name);if(!id)continue;add(id,.15);
-    const si=by[id].s.findIndex(x=>norm(x)===norm(t.name));if(si>=0){const d=st.dep[id]||(st.dep[id]={a:[],s:[]});if(!d.s.includes(si))d.s.push(si)}}});
-  const ids=Object.keys(score).sort((a,b)=>score[b]-score[a]);
-  if(!ids.length){msg('В твоём Spotify не нашлось групп из нашей базы. Выбери их вручную.');return}
-  const top=score[ids[0]];st.boost=st.boost||{};
-  ids.forEach(id=>{st.boost[id]=+(.2+.6*score[id]/top).toFixed(2);if(!st.shown.includes(id))st.shown.push(id)});
-  st.sel=[...new Set([...ids,...st.sel])];st.step='world';save();go();
-}
-$('spLogin').onclick=login;
+  if(st.step==='city')cityView();
+  if(st.step==='artist')artistView();
+  if(st.step==='album')albumView()}
 $('manual').onclick=()=>{st.step='pick';save();go()};
 go();
-handleRedirect();
 }
 </script>
 </body>
